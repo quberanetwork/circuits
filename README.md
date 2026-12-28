@@ -15,11 +15,13 @@ $ node circuits run bell --seed 1
 11  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
+`--seed 1` gives you the same counts as on the page.
+
 <h2></h2>
 
 ### The circuits
 
-The first ones are the easiest. With `--seed 1` you get the same counts as on the page. Every page ends with a change to try: edit the file it names and run the same command again.
+The first ones are the easiest. Every page ends with a change to try: edit the file it names and run the same command again.
 
 | Circuit | What it shows |
 |:--|:--|
