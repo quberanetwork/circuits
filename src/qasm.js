@@ -36,7 +36,7 @@ const TRANSLATED = {
   U: { n: 1, p: 3, to: ([t, f, l], [q]) => general(t, f, l, q) },
   sxdg: { n: 1, p: 0, to: (_, [q]) => [op("rx", [q], -h)] },
   cy: { n: 2, p: 0, to: (_, [a, b]) => [op("sdg", [b]), op("cx", [a, b]), op("s", [b])] },
-  ch: { n: 2, p: 0, to: (_, [a, b]) => [op("ry", [b], Math.PI / 4), op("cz", [a, b]), op("ry", [b], -Math.PI / 4)] },
+  ch: { n: 2, p: 0, to: (_, [a, b]) => [op("ry", [b], -Math.PI / 4), op("cz", [a, b]), op("ry", [b], Math.PI / 4)] },
   cp: { n: 2, p: 1, to: ([l], [a, b]) => controlledPhase(l, a, b) },
   cu1: { n: 2, p: 1, to: ([l], [a, b]) => controlledPhase(l, a, b) },
   crz: { n: 2, p: 1, to: ([l], [a, b]) => [op("rz", [b], l / 2), op("cx", [a, b]), op("rz", [b], -l / 2), op("cx", [a, b])] },
@@ -125,21 +125,27 @@ function statements(source) {
 }
 
 const NAME = "[A-Za-z_]\\w*";
-const GATE = new RegExp(`^(${NAME}) ?(\\(.*\\))? ?(${NAME}[^()]*)$`);
+const GATE = new RegExp(`^(${NAME}) ?(\\(.*\\))? ?((?:${NAME}|\\$)[^()]*)$`);
 const OWN_GATE = new RegExp(`^gate (${NAME}) ?(?:\\(([^)]*)\\))? ?([^{]*?) ?\\{(.*)\\}$`);
-const IGNORED = /^(OPENQASM [\d.]+|include ".*"|barrier\b.*|creg .*|bit ?(\[ ?\d+ ?\])? ?\w+)$/;
+const IGNORED = /^(OPENQASM [\d.]+|include ".*"|barrier\b.*)$/;
+const REGISTER = /^(?:([qc])reg (\w+) ?\[ ?(\d+) ?\]|(qu)?bit(?: ?\[ ?(\d+) ?\] ?| )(\w+))$/;
+const MEASURE = /^(?:(.+?) ?= ?)?measure ([^>=]+?)(?: ?-> ?(.+))?$/;
+/** Parts of OpenQASM that do more than list gates. */
+const PROGRAM = /^(?:for|while|if|else|switch|def|let|const|input|output|reset|delay|box|extern|opaque)\b|^(?:ctrl|negctrl|inv|pow)\b.*?@/;
 
 /**
  * Reads an OpenQASM 2 or 3 program into { qubits, circuit }. It takes qubits, gates, own gates, barriers and the
- * measurements at the end. Anything else, such as a loop, is refused with the line it stands on.
+ * measurements at the end. Anything else, such as a loop, is refused with the line it stands on. An outcome shows the
+ * qubits in order, so when a program measures them into bits in another order, each qubit gets the number of its bit.
  */
 export function fromQasm(text) {
   const source = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).replace(/\/\/[^\n]*/g, "");
-  const registers = new Map();
+  const registers = { qubits: new Map(), bits: new Map() };
+  const total = { qubits: 0, bits: 0 };
   const own = new Map();
   const measured = new Set();
+  const places = [];
   const circuit = [];
-  let qubits = 0;
   let line = 1;
   const stop = (why) => {
     throw new SyntaxError(`line ${line}: ${why}`);
@@ -151,11 +157,31 @@ export function fromQasm(text) {
       return stop(error.message);
     }
   };
-  /** The qubits that a name such as q or q[2] stands for. */
-  const find = (name) => {
+  /** Adds a register of qubits or bits when these words make one, and gives its name. */
+  const declare = (words) => {
+    const m = words.match(REGISTER);
+    if (!m) return undefined;
+    const kind = m[1] === "q" || m[4] ? "qubits" : "bits";
+    const name = m[2] ?? m[6];
+    if (registers.qubits.has(name) || registers.bits.has(name)) stop(`${name} exists already`);
+    if (kind === "qubits" && total.qubits && !registers.qubits.size) stop(`${name} next to qubits with a number`);
+    const size = Number(m[3] ?? m[5] ?? 1);
+    registers[kind].set(name, { start: total[kind], size });
+    total[kind] += size;
+    return name;
+  };
+  /** The qubits or bits that a name such as q, q[2] or $2 stands for. */
+  const find = (name, kind = "qubits") => {
+    const wire = kind === "qubits" && name.trim().match(/^\$(\d+)$/);
+    if (wire) {
+      // Qubits of a machine have a number and no register: Qiskit writes them after it fits a circuit to a machine.
+      if (registers.qubits.size) return stop(`${name.trim()} next to qubits with a name`);
+      total.qubits = Math.max(total.qubits, Number(wire[1]) + 1);
+      return [Number(wire[1])];
+    }
     const m = name.trim().match(new RegExp(`^(${NAME})\\s*(?:\\[\\s*(\\d+)\\s*\\])?$`));
-    const r = m && registers.get(m[1]);
-    if (!r) return stop(`no qubits with the name ${name.trim()}`);
+    const r = m && registers[kind].get(m[1]);
+    if (!r) return stop(`no ${kind} with the name ${name.trim()}`);
     if (m[2] === undefined) return Array.from({ length: r.size }, (_, i) => r.start + i);
     if (Number(m[2]) >= r.size) return stop(`${name.trim()} does not exist`);
     return [r.start + Number(m[2])];
@@ -195,25 +221,40 @@ export function fromQasm(text) {
     return { name: m[1], angles: split((m[2] ?? "()").slice(1, -1)), operands: split(m[3]).map((x) => x.trim()) };
   };
 
+  /** Writes down that a qubit is measured, and into which bit. */
+  const measure = (from, to) => {
+    const q = find(from);
+    for (const x of q) measured.add(x);
+    if (to === undefined) return;
+    const bits = find(declare(to) ?? to, "bits");
+    if (bits.length !== q.length) stop("these registers have different sizes");
+    q.forEach((qubit, i) => {
+      if (places.some((place) => place.qubit === qubit || place.bit === bits[i])) stop("a qubit or bit is measured twice");
+      places.push({ qubit, bit: bits[i] });
+    });
+  };
+  /** The number that each qubit gets: its own, or the number of its bit when the bits are in another order. */
+  const numbers = () => {
+    const order = places.toSorted((a, b) => a.bit - b.bit).map((place) => place.qubit);
+    if (order.every((q, i) => i === 0 || q > order[i - 1])) return (q) => q;
+    if (order.length < total.qubits) stop("the bits are in another order than the qubits, and some qubits have no bit");
+    return (q) => order.indexOf(q);
+  };
+
   for (const statement of statements(source)) {
     line = statement.line;
     const { text: words } = statement;
     let m;
-    if (IGNORED.test(words)) continue;
-    if ((m = words.match(/^qreg (\w+) ?\[ ?(\d+) ?\]$/)) || (m = words.match(/^qubit ?(?:\[ ?(\d+) ?\])? ?(\w+)$/))) {
-      const [name, size] = words.startsWith("qreg") ? [m[1], Number(m[2])] : [m[2], Number(m[1] ?? 1)];
-      if (registers.has(name)) stop(`${name} exists already`);
-      registers.set(name, { start: qubits, size });
-      qubits += size;
-    } else if ((m = words.match(OWN_GATE))) {
+    if (IGNORED.test(words) || declare(words)) continue;
+    if ((m = words.match(PROGRAM))) stop(`this program does not read ${m[0]}`);
+    if ((m = words.match(OWN_GATE))) {
       const list = (part) => split(part ?? "").map((x) => x.trim());
       const body = m[4].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith("barrier")).map(gate);
       own.set(m[1], { angles: list(m[2]), qubits: list(m[3]), body });
-    } else if ((m = words.match(/^(?:.*= ?)?measure ([^>=]+?)(?: ?-> ?.*)?$/))) {
-      for (const q of find(m[1])) measured.add(q);
-    } else {
+    } else if ((m = words.match(MEASURE))) measure(m[2], m[1] ?? m[3]);
+    else {
       const { name, angles, operands } = gate(words);
-      const lists = operands.map(find);
+      const lists = operands.map((name) => find(name));
       const a = angles.map((x) => angle(x));
       const times = Math.max(...lists.map((l) => l.length));
       if (lists.some((l) => l.length !== times && l.length !== 1)) stop("these registers have different sizes");
@@ -224,6 +265,7 @@ export function fromQasm(text) {
       }
     }
   }
-  if (!qubits) stop("there are no qubits");
-  return { qubits, circuit };
+  if (!total.qubits) stop("there are no qubits");
+  const number = numbers();
+  return { qubits: total.qubits, circuit: circuit.map((gate) => ({ ...gate, q: gate.q.map(number) })) };
 }

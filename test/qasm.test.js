@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { CIRCUITS, fromQasm, load, probabilities, toQasm } from "../src/index.js";
+import { amplitudes, CIRCUITS, fromQasm, load, probabilities, toQasm } from "../src/index.js";
 
 const same = (a, b) => a.forEach((p, i) => assert.ok(Math.abs(p - b[i]) < 1e-9, `outcome ${i}: ${p} and ${b[i]}`));
 
@@ -12,9 +12,10 @@ test("every circuit is the same after writing and reading OpenQASM", () => {
   }
 });
 
-test("a file that Qiskit wrote gives the chances that Qiskit calculates", () => {
-  const text = readFileSync(new URL("from-qiskit.qasm", import.meta.url), "utf8");
-  same(probabilities(fromQasm(text)), JSON.parse(readFileSync(new URL("from-qiskit.json", import.meta.url), "utf8")));
+test("the programs that Qiskit wrote give the chances that Qiskit calculates", () => {
+  const programs = JSON.parse(readFileSync(new URL("from-qiskit.json", import.meta.url), "utf8"));
+  assert.ok(programs.some((p) => p.qasm.includes("$1")) && programs.some((p) => p.qasm.includes("OPENQASM 2.0")));
+  for (const { qasm, chances } of programs) same(probabilities(fromQasm(qasm)), chances);
 });
 
 test("version 2 is read, with registers, comments and angles", () => {
@@ -27,7 +28,7 @@ test("version 2 is read, with registers, comments and angles", () => {
     rx(2*(pi/8)+.5) b[0];
     barrier a, b;
     measure a[0] -> c[0];
-    measure b -> c;`);
+    measure b[0] -> c[2];`);
   assert.equal(qubits, 3);
   assert.deepEqual(circuit, [
     { g: "h", q: [0] }, { g: "h", q: [1] }, { g: "cx", q: [0, 2] },
@@ -35,15 +36,76 @@ test("version 2 is read, with registers, comments and angles", () => {
   ]);
 });
 
-test("gates that the Task API does not have become gates that it has", () => {
-  const chances = (text) => probabilities(fromQasm(`qubit[3] q; ${text}`));
-  same(chances("x q[0]; x q[1]; ccx q[0], q[1], q[2];"), chances("x q;"));
-  same(chances("h q[0]; sxdg q[0]; sx q[0]; h q[0]; id q[1];"), chances("x q[0]; x q[0];"));
-  same(chances("x q[0]; h q[1]; cp(pi) q[0], q[1]; h q[1];"), chances("x q[0]; x q[1];"));
-  same(chances("x q[0]; ch q[0], q[1];"), chances("x q[0]; h q[1];"));
-  same(chances("x q[0]; h q[1]; crz(pi) q[0], q[1]; h q[1];"), chances("x q[0]; x q[1];"));
-  same(chances("u(pi/2, 0, pi) q[0];"), chances("h q[0];"));
-  same(chances("x q[0]; cy q[0], q[1];"), chances("x q[0]; y q[1];"));
+test("a gate that the Task API does not have does what OpenQASM says it does", () => {
+  const { cos, sin, PI, SQRT1_2 } = Math;
+  const i = (angle) => [cos(angle), sin(angle)];
+  const times = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c];
+  const real = (rows) => rows.map((row) => row.map((x) => [x, 0]));
+  const u = (t, f, l) => [
+    [[cos(t / 2), 0], times([-sin(t / 2), 0], i(l))],
+    [times([sin(t / 2), 0], i(f)), times([cos(t / 2), 0], i(f + l))],
+  ];
+  const turn = (l) => u(0, 0, l);
+  const rz = (l) => [[i(-l / 2), [0, 0]], [[0, 0], i(l / 2)]];
+  const h = real([[SQRT1_2, SQRT1_2], [SQRT1_2, -SQRT1_2]]);
+  // Qubit 0 decides whether the matrix works on qubit 1. Qubit 0 is the last bit of a position.
+  const controlled = (m) => [0, 1, 2, 3].map((to) => [0, 1, 2, 3].map((from) =>
+    (to & 1) !== (from & 1) ? [0, 0] : from & 1 ? m[to >> 1][from >> 1] : [Number(to === from), 0]));
+  const [a, b, c] = [0.7, -1.9, 2.6];
+  const gates = {
+    id: real([[1, 0], [0, 1]]),
+    [`p(${a})`]: turn(a), [`u1(${a})`]: turn(a), [`u2(${a}, ${b})`]: u(PI / 2, a, b),
+    [`u3(${a}, ${b}, ${c})`]: u(a, b, c), [`u(${a}, ${b}, ${c})`]: u(a, b, c), [`U(${a}, ${b}, ${c})`]: u(a, b, c),
+    sxdg: [[[0.5, -0.5], [0.5, 0.5]], [[0.5, 0.5], [0.5, -0.5]]],
+    cy: controlled([[[0, 0], [0, -1]], [[0, 1], [0, 0]]]), ch: controlled(h),
+    [`cp(${a})`]: controlled(turn(a)), [`cu1(${a})`]: controlled(turn(a)), [`crz(${a})`]: controlled(rz(a)),
+    [`rzz(${a})`]: [0, 1, 2, 3].map((to) => [0, 1, 2, 3].map((from) => (to !== from ? [0, 0] : i(to === 0 || to === 3 ? -a / 2 : a / 2)))),
+    ccx: real(Array.from({ length: 8 }, (_, to) => Array.from({ length: 8 }, (_, from) => Number(to === ((from & 3) === 3 ? from ^ 4 : from))))),
+  };
+  for (const [gate, wanted] of Object.entries(gates)) {
+    const qubits = Math.log2(wanted.length);
+    const all = [...Array(qubits).keys()].map((q) => `q[${q}]`);
+    const found = wanted.map((_, from) => {
+      const start = all.filter((_, q) => (from >> q) & 1).map((q) => `x ${q};`).join(" ");
+      return amplitudes(fromQasm(`qubit[${qubits}] q; id q; ${start} ${gate} ${all.join(", ")}; x q[0]; x q[0];`));
+    });
+    // Nobody can measure one phase for the whole matrix, so the first number that is not 0 sets it.
+    const [to, from] = wanted.flatMap((row, r) => row.map((x, k) => [r, k, x])).find(([, , x]) => Math.hypot(...x) > 0.1);
+    const phase = times([found[from].re[to], found[from].im[to]], [wanted[to][from][0], -wanted[to][from][1]]);
+    const size = Math.hypot(...phase);
+    wanted.forEach((row, r) => row.forEach((x, k) => {
+      const [re, im] = times(x, phase.map((y) => y / size));
+      assert.ok(Math.hypot(found[k].re[r] - re, found[k].im[r] - im) < 1e-9, `${gate}, from ${k} to ${r}`);
+    }));
+  }
+});
+
+test("an outcome reads like the bits of the program", () => {
+  const start = "qubit[2] q; x q[0];\n";
+  const one = (text) => fromQasm(start + text).circuit;
+  for (const text of [
+    "bit[2] c; c = measure q;", "bit[2] c; c[0] = measure q[0]; c[1] = measure q[1];", "bit[2] c = measure q;", "measure q;",
+    "creg a[1]; creg b[1]; measure q[0] -> a[0]; measure q[1] -> b[0];",
+    "creg c[2]; creg meas[2]; measure q[0] -> meas[0]; measure q[1] -> meas[1];", // what measure_all of Qiskit adds
+    "bit c; c = measure q[1];",
+  ]) assert.deepEqual(one(text), [{ g: "x", q: [0] }], text);
+  for (const text of ["bit[2] c; c[1] = measure q[0]; c[0] = measure q[1];", "creg c[2]; measure q[1] -> c[0]; measure q[0] -> c[1];"])
+    assert.deepEqual(one(text), [{ g: "x", q: [1] }], text);
+  const refuse = (text, reason) => assert.throws(() => one(text), reason, text);
+  refuse("creg c[2]; measure q[0] -> c[0]; measure q[1] -> c[0];", /line 2: a qubit or bit is measured twice/);
+  refuse("bit[3] c; c = measure q;", /line 2: these registers have different sizes/);
+  refuse("c = measure q;", /line 2: no bits with the name c/);
+  refuse("bit[2] c; c[2] = measure q[0];", /line 2: c\[2\] does not exist/);
+  refuse("bit[2] q;", /line 2: q exists already/);
+  assert.throws(() => fromQasm("qubit[3] q; bit[2] c; c[0] = measure q[2]; c[1] = measure q[0];"), /some qubits have no bit/);
+});
+
+test("the numbered qubits of a machine are read", () => {
+  const { qubits, circuit } = fromQasm("bit[2] c; h $1; cx $1, $3; c[0] = measure $1; c[1] = measure $3;");
+  assert.equal(qubits, 4);
+  assert.deepEqual(circuit, [{ g: "h", q: [1] }, { g: "cx", q: [1, 3] }]);
+  assert.throws(() => fromQasm("qubit q; h $0;"), /\$0 next to qubits with a name/);
+  assert.throws(() => fromQasm("h $0; qubit q;"), /q next to qubits with a number/);
 });
 
 test("an own gate becomes the gates it consists of", () => {
@@ -67,7 +129,9 @@ test("what it cannot read is refused with the line", () => {
   refuse("qubit q; rx(pi/) q;", /cannot read the angle/);
   refuse("qubit q; rx(1/0) q;", /cannot read the angle/);
   refuse("qubit[2] q; cx q[0];", /cx needs 2 qubits/);
-  refuse("qubit[2] q; if (c == 1) x q[0];", /line 1/);
+  refuse("qubit[2] q; if (c == 1) x q[0];", /line 1: this program does not read if/);
+  refuse("qubit[2] q;\nfor int i in [0:1] { h q[i]; }", /line 2: this program does not read for/);
+  refuse("qubit[2] q; ctrl @ x q[0], q[1];", /line 1: this program does not read ctrl @/);
   refuse("qubit[2] q; cx q[0], q[0];", /cx needs different qubits/);
   refuse("gate a x { a x; } qubit q; a q;", /too many gates/);
   refuse("gate a x { h y; } qubit q; a q;", /uses y, which it does not have/);

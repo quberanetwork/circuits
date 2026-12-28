@@ -1,4 +1,5 @@
-"""Calculates the chances in test/reference.json with Qiskit, a different program than the simulator here.
+"""Calculates the chances in test/reference.json and test/from-qiskit.json with Qiskit, a different program than the
+simulator here.
 
     pip install qiskit
     python3 scripts/reference.py
@@ -9,7 +10,7 @@ import random
 from pathlib import Path
 
 import qiskit
-from qiskit import QuantumCircuit, qasm3
+from qiskit import QuantumCircuit, qasm2, qasm3, transpile
 from qiskit.quantum_info import Statevector
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,18 +58,29 @@ names = ",\n".join(f"    {json.dumps(name)}: {json.dumps(values, separators=(','
     f'{{\n  "madeWith": "Qiskit {qiskit.__version__}",\n  "library": {{\n{names}\n  }},\n  "random": [\n{rows}\n  ]\n}}\n'
 )
 
-# OpenQASM as Qiskit writes it, to test that this repository reads it.
-example = QuantumCircuit(3)
-example.h(0)
-example.cp(0.75, 0, 1)
-example.ccx(0, 1, 2)
-example.u(0.3, 0.2, 0.1, 2)
-example.barrier()
-example.cy(1, 2)
-example.rzz(0.4, 0, 2)
-example.measure_all()
-(ROOT / "test" / "from-qiskit.qasm").write_text(qasm3.dumps(example))
-(ROOT / "test" / "from-qiskit.json").write_text(
-    json.dumps([round(float(p), 12) for p in Statevector(example.remove_final_measurements(inplace=False)).probabilities()]) + "\n"
-)
-print(f"Qiskit {qiskit.__version__}: {len(library)} circuits and {len(cases)} random ones")
+# OpenQASM as Qiskit writes it, to test that this repository reads it: every common gate, in versions 2 and 3. Some
+# programs are fitted to a machine first, which moves the qubits to other places.
+def random_program(rng, qubits, gates):
+    circuit = QuantumCircuit(qubits)
+    names = ONE + ["sxdg", "id", "ch", "cy", "ccx"] + TURN + ["p", "u"] + TWO + ["cp", "crz", "rzz"]
+    angles = {"rx": 1, "ry": 1, "rz": 1, "p": 1, "u": 3, "cp": 1, "crz": 1, "rzz": 1}
+    size = {"ch": 2, "cy": 2, "cx": 2, "cz": 2, "swap": 2, "cp": 2, "crz": 2, "rzz": 2, "ccx": 3}
+    for name in rng.choices(names, k=gates):
+        turns = [round(rng.uniform(-3, 3), 6) for _ in range(angles.get(name, 0))]
+        getattr(circuit, name)(*turns, *rng.sample(range(qubits), size.get(name, 1)))
+    return circuit
+
+
+programs = []
+for number in range(16):
+    circuit = random_program(rng, 3 + number % 2, 20)
+    measured = circuit.copy()
+    measured.measure_all()
+    if number % 4 > 1:
+        line = [[q, q + 1] for q in range(circuit.num_qubits - 1)]
+        measured = transpile(measured, basis_gates=["rz", "sx", "x", "cx"], coupling_map=line, optimization_level=1, seed_transpiler=number)
+    write = qasm2.dumps if number % 8 > 3 else qasm3.dumps
+    chance = [round(float(p), 12) for p in Statevector(circuit).probabilities()]
+    programs.append({"qasm": write(measured), "chances": chance})
+(ROOT / "test" / "from-qiskit.json").write_text("[\n" + ",\n".join("  " + json.dumps(p) for p in programs) + "\n]\n")
+print(f"Qiskit {qiskit.__version__}: {len(library)} circuits, {len(cases)} random ones and {len(programs)} programs")
