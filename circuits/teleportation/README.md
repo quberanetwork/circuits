@@ -2,7 +2,7 @@
 
 Qubit 0 starts in a state that gives 1 in 75% of the runs. At the end qubit 2 is in that state instead.
 
-![Three qubits with seven gates](circuit.svg)
+![Three qubits: qubits 1 and 2 become a Bell pair, qubit 0 meets qubit 1, and the last two gates correct qubit 2](circuit.svg)
 
 ```console
 $ node circuits run teleportation --seed 1

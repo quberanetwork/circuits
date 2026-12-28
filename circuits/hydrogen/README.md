@@ -2,7 +2,7 @@
 
 Two atoms that share two electrons make a hydrogen molecule. This circuit puts two qubits in the state of those electrons and measures their energy. Scientists use the same method to study larger molecules and new materials.
 
-![Three qubits with ten gates](circuit.svg)
+![Three qubits: qubits 0 and 1 get the state of the electrons, and qubit 2 chooses the measurement](circuit.svg)
 
 ```console
 $ node circuits run hydrogen --seed 1
