@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // OpenQASM is the common file format for quantum circuits. This file writes OpenQASM 3 and reads versions 2 and 3.
 
 import { GATES } from "./rules.js";

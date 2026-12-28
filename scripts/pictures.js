@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Draws circuit.svg for every circuit in this repository.
 // node scripts/pictures.js
 

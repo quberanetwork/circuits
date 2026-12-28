@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Draws a circuit as text: one line for each qubit, time from left to right.
 
 const NAMES = { sdg: "S†", tdg: "T†", sx: "√X" };

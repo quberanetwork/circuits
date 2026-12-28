@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 export type Gate = {
   /** The name of the gate. */
   g: "h" | "x" | "y" | "z" | "s" | "sdg" | "t" | "tdg" | "sx" | "rx" | "ry" | "rz" | "cx" | "cz" | "swap";

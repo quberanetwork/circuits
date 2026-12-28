@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Writes circuits/<name>/circuit.json, so you can see where each gate comes from.
 // node scripts/library.js                      every circuit
 // node scripts/library.js phase-estimation     only that one

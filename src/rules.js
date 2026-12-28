@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // The rules for a circuit in the Qubera Task API, as its documentation gives them.
 
 /** Every gate with its number of qubits and of angles. */

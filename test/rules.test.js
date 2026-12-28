@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import assert from "node:assert/strict";
 import test from "node:test";
 import { CIRCUITS, load, problems } from "../src/index.js";

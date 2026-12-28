@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // The circuits in this repository, in the order in which they are easiest to learn.
 
 import { existsSync, readFileSync } from "node:fs";

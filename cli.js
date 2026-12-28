@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { bars, CIRCUITS, draw, load, problems, READINGS, resultText, simulate, toQasm } from "./src/index.js";

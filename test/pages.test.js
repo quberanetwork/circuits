@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Runs every command on the pages of this repository and compares what it prints with what the page says.
 
 import assert from "node:assert/strict";

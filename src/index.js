@@ -1,4 +1,7 @@
-// Everything here works in your own program, for example:
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// The functions behind the commands, for example:
 //
 //   import { load, simulate } from "./circuits/src/index.js";
 //

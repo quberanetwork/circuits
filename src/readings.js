@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // What the counts of a circuit mean. Every function gets the counts and the circuit, and gives one or two sentences.
 
 /** The average of f over the runs that `where` picks, or NaN when it picks none. Both get a function that gives the value of a qubit. */

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Qubera
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // A state-vector simulator for the gates of the Qubera Task API. It has no dependencies.
 //
 // The state of n qubits is a list of 2^n complex numbers, one for each outcome. Bit k of the position in that list
