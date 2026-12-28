@@ -92,4 +92,4 @@ node circuits export bell > bell.qasm
 
 ### License
 
-[MIT](LICENSE). Use it, change it, and build your own product with it.
+© 2026 Qubera. [GPL-3.0 or later](LICENSE). If you publish software that contains this code, publish its source under the same license.
