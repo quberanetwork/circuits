@@ -26,18 +26,18 @@ The first ones are the easiest. Every page ends with a change to try: edit the f
 | Circuit | What it shows |
 |:--|:--|
 | [coin](circuits/coin) | One qubit as a fair coin |
-| [interference](circuits/interference) | Two ways to the same answer that add up or cancel out |
-| [bell](circuits/bell) | Two qubits that always give the same answer |
-| [ghz](circuits/ghz) | Five qubits that all give the same answer |
-| [chsh](circuits/chsh) | The test that shows entanglement |
-| [teleportation](circuits/teleportation) | The state of one qubit moves to another |
+| [interference](circuits/interference) | Two ways to one answer that add up or cancel out |
+| [bell](circuits/bell) | Two qubits that always agree |
+| [ghz](circuits/ghz) | Five qubits that all agree |
+| [chsh](circuits/chsh) | Test that shows entanglement |
+| [teleportation](circuits/teleportation) | State of one qubit moves to another |
 | [bit-flip-code](circuits/bit-flip-code) | One error, found and repaired |
 | [bernstein-vazirani](circuits/bernstein-vazirani) | Five hidden bits, found with one question |
 | [grover](circuits/grover) | One right answer out of eight, found in two rounds |
-| [phase-estimation](circuits/phase-estimation) | The angle of a gate, read as a number |
+| [phase-estimation](circuits/phase-estimation) | Angle of a gate, read as a number |
 | [maxcut](circuits/maxcut) | Six people at a round table, in two teams |
 | [ising](circuits/ising) | Eight small magnets in a sideways field |
-| [hydrogen](circuits/hydrogen) | The energy of a hydrogen molecule |
+| [hydrogen](circuits/hydrogen) | Energy of a hydrogen molecule |
 
 <h2></h2>
 

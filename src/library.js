@@ -9,18 +9,18 @@ const FOLDER = fileURLToPath(new URL("../circuits", import.meta.url));
 
 export const CIRCUITS = {
   coin: "One qubit as a fair coin",
-  interference: "Two ways to the same answer that add up or cancel out",
-  bell: "Two qubits that always give the same answer",
-  ghz: "Five qubits that all give the same answer",
-  chsh: "The test that shows entanglement",
-  teleportation: "The state of one qubit moves to another",
+  interference: "Two ways to one answer that add up or cancel out",
+  bell: "Two qubits that always agree",
+  ghz: "Five qubits that all agree",
+  chsh: "Test that shows entanglement",
+  teleportation: "State of one qubit moves to another",
   "bit-flip-code": "One error, found and repaired",
   "bernstein-vazirani": "Five hidden bits, found with one question",
   grover: "One right answer out of eight, found in two rounds",
-  "phase-estimation": "The angle of a gate, read as a number",
+  "phase-estimation": "Angle of a gate, read as a number",
   maxcut: "Six people at a round table, in two teams",
   ising: "Eight small magnets in a sideways field",
-  hydrogen: "The energy of a hydrogen molecule",
+  hydrogen: "Energy of a hydrogen molecule",
 };
 
 /** Reads a circuit by its name in this repository, or from a .json or .qasm file. */
