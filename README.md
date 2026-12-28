@@ -77,7 +77,7 @@ In an outcome, qubit 0 is the rightmost character. The simulator runs circuits o
 | `list` | Lists every circuit in this repository |
 | `show <circuit>` | Draws a circuit |
 | `run <circuit>` | Simulates a circuit and counts the outcomes |
-| `check <circuit>` | Tells whether Qubera takes a circuit, and what is wrong if it does not |
+| `check <circuit>` | Tells whether a circuit fits the format of Qubera, and what is wrong if it does not |
 | `export <circuit>` | Writes a circuit as OpenQASM 3 |
 
 `run` takes `--shots` for how often the circuit runs, `--seed` for the same counts every time, and `--json` for the result as JSON.
@@ -110,7 +110,7 @@ console.log(counts);
 
 ### On Qubera
 
-[Qubera](https://qubera.network) is a decentralized compute network. Its simulator takes every `circuit.json` in this repository as it is. `check` tells you the same about a circuit of your own.
+[Qubera](https://qubera.network) is a decentralized compute network. The `circuit.json` files here use the format of its quantum simulator, and `check` tells you whether a circuit of your own fits.
 
 <h2></h2>
 

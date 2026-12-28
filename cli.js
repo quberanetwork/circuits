@@ -8,7 +8,7 @@ const HELP = `Quantum circuits with their explanation, and a simulator to run th
   list               every circuit in this repository
   show <circuit>     draw a circuit
   run <circuit>      simulate a circuit and count the outcomes
-  check <circuit>    tell whether Qubera takes a circuit
+  check <circuit>    tell whether a circuit fits the format of Qubera
   export <circuit>   write a circuit as OpenQASM 3
 
 For <circuit>, give a name from the list or your own .json or .qasm file.
