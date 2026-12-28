@@ -1,5 +1,8 @@
 <p>
-<img alt="Two qubits, an H gate and a CX gate, and the counts 00 and 11 that come out" src=".github/images/top.webp" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/cover-dark.webp">
+  <img alt="Gold instrument with three rings and an arrow, the sphere on which one qubit is drawn" src=".github/images/cover-light.webp" width="100%">
+</picture>
 </p>
 
 # Circuits
@@ -21,18 +24,18 @@ $ node circuits run bell --seed 1
 
 ## The circuits
 
-Each name opens a page with the drawing, the result and how it works. The order is the easiest one to learn them in.
+Each name opens a page with the drawing, the result and the reason behind it. The first ones are the easiest.
 
 | | |
 |:--|:--|
-| [coin](circuits/coin) | A fair coin, thrown with one qubit |
+| [coin](circuits/coin) | One qubit as a fair coin |
 | [interference](circuits/interference) | Two ways to the same answer that add up or cancel out |
 | [bell](circuits/bell) | Two qubits that always give the same answer |
 | [ghz](circuits/ghz) | Five qubits that all give the same answer |
 | [chsh](circuits/chsh) | The test that ordinary coins fail and qubits pass |
 | [teleportation](circuits/teleportation) | The state of one qubit moves to another |
-| [bit-flip-code](circuits/bit-flip-code) | An error that repairs itself |
-| [bernstein-vazirani](circuits/bernstein-vazirani) | A hidden number, found with one question |
+| [bit-flip-code](circuits/bit-flip-code) | One error, found and repaired |
+| [bernstein-vazirani](circuits/bernstein-vazirani) | Five hidden bits, found with one question |
 | [grover](circuits/grover) | One right answer out of eight, found in two steps |
 | [phase-estimation](circuits/phase-estimation) | The angle of a gate, read as a number |
 | [maxcut](circuits/maxcut) | Six people at a round table, in two teams |
@@ -41,7 +44,7 @@ Each name opens a page with the drawing, the result and how it works. The order 
 
 ## Your own circuit
 
-A circuit is a list of gates in a JSON file. Save this as `mine.json`:
+Your circuit is a list of gates in a JSON file. Save this as `mine.json`:
 
 ```json
 {
@@ -102,11 +105,11 @@ console.log(counts);
 
 ## On Qubera
 
-[Qubera](https://qubera.network) is a decentralized compute network. A `circuit.json` from this repository is what its Task API takes as the `parameters` of a simulation, up to 100 qubits. The [SDK](https://github.com/quberanetwork/sdk) orders one from Python or JavaScript, and has a test server to try that on your own computer.
+[Qubera](https://qubera.network) is a decentralized compute network. Its Task API takes every `circuit.json` in this repository as the `parameters` of a simulation. The [SDK](https://github.com/quberanetwork/sdk) orders one from Python or JavaScript, and has a test server to try that on your own computer.
 
 ## Tests
 
-`node --test` in this folder calculates every circuit, and compares the simulator with [Qiskit](https://github.com/Qiskit/qiskit), for these circuits and for 60 random ones. It also runs every command on this page and on the pages of the circuits.
+`node --test` in this folder compares the simulator with [Qiskit](https://github.com/Qiskit/qiskit), for these circuits and for 60 random ones. It also runs every command on this page and on the pages of the circuits, and everything those pages suggest to try.
 
 ## License
 

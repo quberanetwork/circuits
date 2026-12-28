@@ -1,6 +1,6 @@
-# An error that repairs itself
+# Find and repair an error
 
-Three qubits carry the state of one. An error turns qubit 0 around, and the circuit finds and repairs it without looking at the state itself.
+Three qubits carry the state of one. One error turns qubit 0 around, and the circuit finds and repairs it without looking at the state itself.
 
 <p>
 <picture>
@@ -14,11 +14,11 @@ $ node circuits run bit-flip-code --seed 1
 110  ━━━━━━━               252
 111  ━━━━━━━━━━━━━━━━━━━━  748
 
-Qubits 2 and 1 read 11, so the error was on qubit 0. Repaired, it is 1 in 74.8% of the runs.
+Qubits 2 and 1 read 11, so the error was on qubit 0. Qubit 0 is 1 in 74.8% of the runs.
 ```
 
-**What you see:** qubits 2 and 1 always read 11, which means that the error was on qubit 0. Qubit 0 still gives 1 in about 75% of the runs, as it did before the error.
+**Result:** qubits 2 and 1 always read 11, so the error was on qubit 0. After the repair qubit 0 gives 1 in about 75% of the runs, as it did before the error.
 
-**How it works:** two CX gates spread the state over three qubits. After the error the same two gates compare qubit 0 with the others. When both of them differ from qubit 0, the last step turns qubit 0 back. Real quantum computers repair their errors with larger versions of this idea.
+**Why:** two CX gates spread the state over three qubits. After the error the same two gates compare qubit 0 with the others. When both of them differ from qubit 0, the last step turns qubit 0 back. Quantum computers that repair their own errors build on this idea, with many more qubits.
 
-**Try this:** move the X gate to qubit 1 or 2, or remove it. Qubit 0 stays right every time.
+**Try:** move the X gate to qubit 1 or 2, or remove it. Qubit 0 stays right every time.

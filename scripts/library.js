@@ -37,8 +37,8 @@ function search() {
   return [...all(h), ...mark, ...lift, ...mark, ...lift];
 }
 
-function readAngle() {
-  const turn = 2 * PI * (5 / 16);
+export function readAngle(part = 5 / 16) {
+  const turn = 2 * PI * part;
   const steps = [x(4), ...range(4).map((q) => h(q))];
   for (const q of range(4)) steps.push(...cphase(turn * 2 ** q, q, 4));
   // The inverse Fourier transform turns the angles of the four qubits into a number.

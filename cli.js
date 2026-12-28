@@ -11,7 +11,7 @@ const HELP = `Quantum circuits with their explanation, and a simulator to run th
   check <circuit>    test a circuit against the rules of the Task API
   export <circuit>   write a circuit as OpenQASM 3
 
-A circuit is a name from the list, or a .json or .qasm file of your own.
+For <circuit>, give a name from the list or your own .json or .qasm file.
 
   --shots <number>   how often it runs, from 1 to 100,000
   --seed <number>    the same number gives the same counts again
@@ -66,7 +66,7 @@ const commands = {
     for (const { key, bar, count } of lines) console.log(`${key}  ${gold(bar)}  ${count}`);
     if (hidden) console.log(`and ${plural(hidden, "other outcome")}`);
     const reading = READINGS[circuit.name];
-    if (reading) console.log(`\n${reading(result.counts)}`);
+    if (reading) console.log(`\n${reading(result.counts, spec)}`);
   },
   check(name) {
     const { spec } = open(name);

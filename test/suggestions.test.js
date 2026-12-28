@@ -1,0 +1,111 @@
+// Every page ends with something to try. These tests do it, and see what the page says you will see.
+
+import assert from "node:assert/strict";
+import test from "node:test";
+import { LIBRARY } from "../scripts/library.js";
+import { READINGS, simulate } from "../src/index.js";
+import { energy, score } from "../src/readings.js";
+
+const { PI } = Math;
+const seed = 1;
+const copy = (name) => structuredClone(LIBRARY[name]);
+const run = (spec, shots = 10_000) => simulate({ ...spec, shots, seed }).counts;
+const share = (counts, where) => {
+  const all = Object.entries(counts);
+  const sum = (list) => list.reduce((total, [, n]) => total + n, 0);
+  return sum(all.filter(([key]) => where(key))) / sum(all);
+};
+const near = (value, wanted, room) => assert.ok(Math.abs(value - wanted) < room, `${value} is not near ${wanted}`);
+
+test("coin: eight qubits give a random number from 0 to 255", () => {
+  const spec = { qubits: 8, circuit: [0, 1, 2, 3, 4, 5, 6, 7].map((q) => ({ g: "h", q: [q] })) };
+  const [[key]] = Object.entries(run(spec, 1));
+  assert.match(key, /^[01]{8}$/);
+  assert.equal(Object.keys(run(spec, 100_000)).length, 256);
+});
+
+test("interference: an angle of 0 always gives 0, and π always gives 1", () => {
+  const spec = copy("interference");
+  spec.circuit[1].a = [0];
+  assert.deepEqual(run(spec), { 0: 10_000 });
+  spec.circuit[1].a = [3.14159265];
+  assert.deepEqual(run(spec), { 1: 10_000 });
+});
+
+test("bell: with an X gate at the end the two qubits always differ", () => {
+  const spec = copy("bell");
+  spec.circuit.push({ g: "x", q: [1] });
+  assert.deepEqual(Object.keys(run(spec)).sort(), ["01", "10"]);
+});
+
+test("ghz: the chain goes on to 20 qubits", () => {
+  const spec = copy("ghz");
+  spec.qubits = 20;
+  for (let q = 4; q < 19; q++) spec.circuit.push({ g: "cx", q: [q, q + 1] });
+  assert.deepEqual(Object.keys(run(spec)).sort(), ["0".repeat(20), "1".repeat(20)]);
+});
+
+test("chsh: without the second gate the score drops to 0", () => {
+  const spec = copy("chsh");
+  near(score(run(spec, 100_000)), 2.83, 0.03);
+  spec.circuit.splice(1, 1);
+  near(score(run(spec, 100_000)), 0, 0.03);
+});
+
+test("teleportation: qubit 2 follows the angle of the first gate", () => {
+  const spec = copy("teleportation");
+  for (const angle of [0, 1, 2, PI]) {
+    spec.circuit[0].a = [angle];
+    near(share(run(spec), (key) => key[0] === "1"), Math.sin(angle / 2) ** 2, 0.02);
+  }
+});
+
+test("bit-flip-code: qubit 0 stays right with the error on any qubit, or without one", () => {
+  const spec = copy("bit-flip-code");
+  const place = spec.circuit.findIndex((step) => step.g === "x");
+  const says = { 0: "the error was on qubit 0", 1: "the error was on qubit 1", 2: "the error was on qubit 2" };
+  for (const q of [0, 1, 2]) {
+    spec.circuit[place].q = [q];
+    const counts = run(spec);
+    near(share(counts, (key) => key[2] === "1"), 0.75, 0.02);
+    assert.ok(READINGS["bit-flip-code"](counts, spec).includes(says[q]));
+  }
+  spec.circuit.splice(place, 1);
+  const counts = run(spec);
+  near(share(counts, (key) => key[2] === "1"), 0.75, 0.02);
+  assert.ok(READINGS["bit-flip-code"](counts, spec).includes("there was no error"));
+});
+
+test("bernstein-vazirani: other CX gates hide another number", () => {
+  const spec = copy("bernstein-vazirani");
+  spec.circuit = spec.circuit.filter((step) => !(step.g === "cx" && step.q[0] === 2));
+  assert.deepEqual(Object.keys(run(spec)), ["110010"]);
+});
+
+test("grover: X gates on another qubit choose another answer", () => {
+  const spec = copy("grover");
+  const marks = spec.circuit.filter((step) => step.g === "x" && step.q[0] === 1);
+  // The first and last pair belong to Mark. The pairs in between belong to Lift.
+  for (const step of [marks[0], marks[1], marks[4], marks[5]]) step.q = [2];
+  near(share(run(spec), (key) => key === "011"), 0.945, 0.02);
+});
+
+test("phase-estimation: an angle between two numbers gives the nearest one in about 68% of the runs", async () => {
+  const { readAngle } = await import("../scripts/library.js");
+  near(share(run({ qubits: 5, circuit: readAngle(1 / 3) }, 100_000), (key) => key.slice(1) === "0101"), 0.68, 0.01);
+});
+
+test("maxcut: without the last Compare and Mix the right answers still lead, with wrong ones next to them", () => {
+  const spec = copy("maxcut");
+  spec.circuit = spec.circuit.slice(0, -24);
+  const counts = Object.entries(run(spec)).sort((a, b) => b[1] - a[1]);
+  assert.deepEqual(counts.slice(0, 2).map(([key]) => key).sort(), ["010101", "101010"]);
+  assert.ok(counts.length > 10);
+});
+
+test("hydrogen: with an angle of 0 the energy rises to about -1.117", () => {
+  const spec = copy("hydrogen");
+  near(energy(run(spec, 100_000)), -1.137, 0.004);
+  spec.circuit[1].a = [0];
+  near(energy(run(spec, 100_000)), -1.117, 0.004);
+});

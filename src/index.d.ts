@@ -44,7 +44,7 @@ export declare const CIRCUITS: Record<string, string>;
 /** Reads a circuit of this repository by name, or from a .json or .qasm file. */
 export declare function load(nameOrFile: string): { name: string; about: string; spec: Circuit };
 /** What the counts of a circuit of this repository mean. */
-export declare const READINGS: Record<string, (counts: Result["counts"]) => string>;
+export declare const READINGS: Record<string, (counts: Result["counts"], circuit: Circuit) => string>;
 
 /** Draws a circuit as text. */
 export declare function draw(circuit: Circuit, options?: { width?: number; most?: number }): string;

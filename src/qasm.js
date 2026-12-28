@@ -98,7 +98,7 @@ function split(text) {
   return part.trim() || parts.length ? [...parts, part] : [];
 }
 
-/** The statements of a program with the line on which each one starts. A block between braces stays in one piece. */
+/** The statements of a program with the line on which each one starts. Blocks between braces stay in one piece. */
 function statements(source) {
   const result = [];
   let line = 1;
@@ -160,7 +160,7 @@ export function fromQasm(text) {
     if (Number(m[2]) >= r.size) return stop(`${name.trim()} does not exist`);
     return [r.start + Number(m[2])];
   };
-  /** Adds one gate. An own gate adds the gates it consists of. */
+  /** Adds one gate. Gates of your own add the gates they consist of. */
   const add = (name, a, q, depth = 0) => {
     if (circuit.length > 1_000_000 || depth > 50) stop(`${name} becomes too many gates`);
     if (new Set(q).size !== q.length) stop(`${name} needs different qubits`);

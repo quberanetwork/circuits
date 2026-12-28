@@ -1,6 +1,6 @@
 # Read an angle
 
-A gate turns a qubit by an unknown angle, and this circuit reads that angle as a number. Programs that calculate the energy of a molecule or take a large number apart have this circuit inside them.
+One gate turns a qubit by an unknown angle, and this circuit reads that angle as a number. Programs that calculate the energy of a molecule or take a large number apart have this circuit inside them.
 
 <p>
 <picture>
@@ -16,8 +16,8 @@ $ node circuits run phase-estimation --seed 1
 Qubits 3 to 0 read 0101, which is 5. The gate makes 5/16 of a turn.
 ```
 
-**What you see:** the same outcome in every run. The first character is qubit 4, on which the gate works. The other four read 0101, which is 5, so the gate makes 5/16 of a turn.
+**Result:** the same outcome in every run. The first character is qubit 4, on which the gate works. The other four read 0101, which is 5, so the gate makes 5/16 of a turn.
 
-**How it works:** the gate runs once for qubit 0, twice for qubit 1, four times for qubit 2 and eight times for qubit 3. That gives four qubits that are turned further and further. *Read* is the inverse quantum Fourier transform, which turns those four angles into the digits of a number.
+**Why:** the gate runs once for qubit 0, twice for qubit 1, four times for qubit 2 and eight times for qubit 3. That gives four qubits that are turned further and further. *Read* is the inverse quantum Fourier transform, which turns those four angles into the digits of a number.
 
-**Try this:** change the angle in `scripts/library.js` to a third of a turn. It lies between 5/16 and 6/16, and 5 comes out in about 68% of the runs.
+**Try:** in `scripts/library.js`, change the 5/16 of a turn to 1/3 and run that file. The angle now lies between 5/16 and 6/16, and 5 comes out in about 68% of the runs.

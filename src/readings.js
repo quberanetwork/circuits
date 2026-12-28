@@ -1,4 +1,4 @@
-// What the counts of a circuit mean. Every function gets the counts and gives one or two sentences.
+// What the counts of a circuit mean. Every function gets the counts and the circuit, and gives one or two sentences.
 
 /** The average of f over all runs, where f gets a function that gives the value of a qubit. */
 function average(counts, f, where = () => true) {
@@ -47,10 +47,13 @@ export const direction = (counts) =>
 
 export const READINGS = {
   chsh: (counts) => `The score is ${score(counts).toFixed(2)}. Without entanglement it stays at 2 or below.`,
-  teleportation: (counts) =>
-    `Qubit 2 is 1 in ${percent(average(counts, (bit) => bit(2)))} of the runs. Qubit 0 started with 75%.`,
-  "bit-flip-code": (counts) =>
-    `Qubits 2 and 1 read ${mostSeen(counts).slice(0, 2)}, so the error was on qubit 0. Repaired, it is 1 in ${percent(average(counts, (bit) => bit(0)))} of the runs.`,
+  teleportation: (counts, { circuit }) =>
+    `Qubit 2 is 1 in ${percent(average(counts, (bit) => bit(2)))} of the runs. Qubit 0 started with ${percent(Math.sin(circuit[0].a[0] / 2) ** 2)}.`,
+  "bit-flip-code": (counts) => {
+    const read = mostSeen(counts).slice(0, 2);
+    const error = { "00": "there was no error", "01": "the error was on qubit 1", 10: "the error was on qubit 2", 11: "the error was on qubit 0" };
+    return `Qubits 2 and 1 read ${read}, so ${error[read]}. Qubit 0 is 1 in ${percent(average(counts, (bit) => bit(0)))} of the runs.`;
+  },
   "bernstein-vazirani": (counts) => `The hidden number is ${mostSeen(counts).slice(1)}.`,
   grover: (counts) => `The answer is ${mostSeen(counts)}.`,
   "phase-estimation": (counts) => {
@@ -59,8 +62,10 @@ export const READINGS = {
   },
   maxcut: (counts) => {
     const key = mostSeen(counts);
-    const team = (value) => [0, 1, 2, 3, 4, 5].filter((q) => key[5 - q] === value).join(", ");
-    return `One team is ${team("0")} and the other is ${team("1")}, so neighbours are never in the same team.`;
+    const people = [0, 1, 2, 3, 4, 5];
+    const team = (value) => people.filter((q) => key[5 - q] === value).join(", ");
+    const pairs = people.filter((q) => key[5 - q] === key[5 - ((q + 1) % 6)]).length;
+    return `One team is ${team("0")} and the other is ${team("1")}. Neighbours in the same team: ${pairs || "none"}.`;
   },
   ising: (counts) => `The average direction is ${direction(counts).toFixed(2)}. It started at 1, with every magnet up.`,
   hydrogen: (counts) => `The energy is ${energy(counts).toFixed(3)} hartree. The exact answer of this model is -1.137.`,

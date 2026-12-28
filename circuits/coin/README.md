@@ -1,4 +1,4 @@
-# A fair coin
+# Fair coin
 
 One qubit and one gate. The H gate puts the qubit halfway between 0 and 1, and only the measurement decides which of the two it becomes.
 
@@ -15,8 +15,8 @@ $ node circuits run coin --seed 1
 1  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
-**What you see:** about as many zeros as ones, and other counts every time you leave out the seed.
+**Result:** about as many zeros as ones, and other counts every time you leave out the seed.
 
-**How it works:** a quantum computer has no program that picks the number. Before the measurement both answers are equally possible, and nothing in the qubit says which one comes out. On this simulator a random number takes over that last step.
+**Why:** a quantum computer has no program that picks the number. Before the measurement both answers are equally possible, and nothing in the qubit says which one comes out. On this simulator a random number takes over that last step.
 
-**Try this:** copy `circuit.json`, set `qubits` to 8 and add an H gate for each qubit. With `--shots 1` you get a random number from 0 to 255.
+**Try:** copy `circuit.json`, set `qubits` to 8 and add an H gate for each qubit. With `--shots 1` you get a random number from 0 to 255.

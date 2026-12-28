@@ -15,8 +15,8 @@ $ node circuits run interference --seed 1
 1  ━━━━━━━               262
 ```
 
-**What you see:** 0 in about 75% of the runs.
+**Result:** 0 in about 75% of the runs.
 
-**How it works:** the first H gate opens two ways to every answer, one through 0 and one through 1. The Rz gate turns one of the ways by an angle. At the second H gate the two ways to 0 mostly add up, and the two ways to 1 mostly cancel out. Every quantum algorithm works like this: it lets the wrong answers cancel out.
+**Why:** the first H gate opens two ways to every answer, one through 0 and one through 1. The Rz gate turns one of the ways by an angle. At the second H gate the two ways to 0 mostly add up, and the two ways to 1 mostly cancel out. Every quantum algorithm works like this: it lets the wrong answers cancel out.
 
-**Try this:** change the angle in `circuit.json`. With 0 the answer is always 0, and with π (3.14159265) it is always 1.
+**Try:** change the angle in `circuit.json`. With 0 the answer is always 0, and with π (3.14159265) it is always 1.

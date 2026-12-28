@@ -7,14 +7,14 @@ import { fromQasm } from "./qasm.js";
 const FOLDER = join(import.meta.dirname, "..", "circuits");
 
 export const CIRCUITS = {
-  coin: "A fair coin, thrown with one qubit",
+  coin: "One qubit as a fair coin",
   interference: "Two ways to the same answer that add up or cancel out",
   bell: "Two qubits that always give the same answer",
   ghz: "Five qubits that all give the same answer",
   chsh: "The test that ordinary coins fail and qubits pass",
   teleportation: "The state of one qubit moves to another",
-  "bit-flip-code": "An error that repairs itself",
-  "bernstein-vazirani": "A hidden number, found with one question",
+  "bit-flip-code": "One error, found and repaired",
+  "bernstein-vazirani": "Five hidden bits, found with one question",
   grover: "One right answer out of eight, found in two steps",
   "phase-estimation": "The angle of a gate, read as a number",
   maxcut: "Six people at a round table, in two teams",
