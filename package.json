@@ -1,0 +1,21 @@
+{
+  "name": "qubera-circuits",
+  "version": "0.1.0",
+  "description": "Quantum circuits with their explanation, and a simulator to run them",
+  "license": "MIT",
+  "type": "module",
+  "main": "./cli.js",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" }
+  },
+  "bin": { "qubera-circuits": "./cli.js" },
+  "engines": { "node": ">=20" },
+  "files": ["cli.js", "src", "circuits"],
+  "scripts": {
+    "test": "node --test",
+    "pictures": "node scripts/pictures.js"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/quberanetwork/circuits.git" },
+  "homepage": "https://qubera.network",
+  "keywords": ["quantum", "quantum-computing", "quantum-circuits", "simulator", "openqasm", "qubera"]
+}
