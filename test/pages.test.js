@@ -41,7 +41,8 @@ const examples = (text) =>
 
 test("the page of every circuit shows what its command prints", () => {
   const cwd = folder();
-  assert.deepEqual(readdirSync(join(root, "circuits")).filter((n) => !n.startsWith(".")).sort(), Object.keys(CIRCUITS).sort());
+  const folders = readdirSync(join(root, "circuits"), { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  assert.deepEqual(folders.map((entry) => entry.name).sort(), Object.keys(CIRCUITS).sort());
   for (const name of Object.keys(CIRCUITS)) {
     const found = examples(page(`circuits/${name}/README.md`));
     assert.equal(found.length, 1, name);
@@ -61,6 +62,10 @@ test("the first page shows what its commands print", () => {
   assert.match(run("node mine.mjs", cwd), /'00': 2\d\d\d/);
   writeFileSync(join(cwd, "bell.qasm"), run("node circuits export bell", cwd));
   assert.equal(run("node circuits check bell.qasm", cwd), "Valid: 2 qubits, 2 gates.\n");
+});
+
+test("the commands also work inside the repository, after cd circuits", () => {
+  assert.match(run("node circuits run bell --seed 1", root), /^00 .+ 503\n11 .+ 497\n$/);
 });
 
 test("the first page lists every circuit", () => {
