@@ -1,6 +1,6 @@
 # Fair coin
 
-One qubit and one gate. The H gate puts the qubit halfway between 0 and 1, and only the measurement decides which of the two it becomes.
+A qubit is the bit of a quantum computer, and a gate is a step that changes it. This circuit has one of each. The H gate gives the qubit an equal chance of 0 and 1, and the measurement decides which of the two it becomes.
 
 ![One qubit with an H gate](circuit.svg)
 
@@ -10,8 +10,8 @@ $ node circuits run coin --seed 1
 1  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
-**Result:** about as many zeros as ones. Leave out the seed, and the counts differ from run to run.
+**Result:** about as many zeros as ones. Run `node circuits run coin` for a new draw every time.
 
-**Why:** a quantum computer has no program that picks the number. Before the measurement both answers are equally possible, and nothing in the qubit says which one comes out. On this simulator a random number takes over that last step.
+**Why:** until you measure, both answers are equally possible. The measurement picks one of them, and on a quantum computer that choice is random by nature. This simulator draws a random number for it.
 
-**Try:** set `qubits` in `circuit.json` to 8 and add an H gate for each of the qubits 1 to 7. With `--shots 1` you get a random number from 0 to 255, in binary.
+**Try:** in `circuit.json`, set `qubits` to 8 and add an H gate for each of the qubits 1 to 7. Then `node circuits run coin --shots 1` gives a random number from 0 to 255, in binary.

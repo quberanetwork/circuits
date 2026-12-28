@@ -8,12 +8,12 @@ const HELP = `Quantum circuits with their explanation, and a simulator to run th
   list               every circuit in this repository
   show <circuit>     draw a circuit
   run <circuit>      simulate a circuit and count the outcomes
-  check <circuit>    tell whether a circuit fits the format of Qubera
+  check <circuit>    check a circuit against the format of Qubera
   export <circuit>   write a circuit as OpenQASM 3
 
 For <circuit>, give a name from the list or your own .json or .qasm file.
 
-  --shots <number>   how often it runs, from 1 to 100,000
+  --shots <number>   how many times it runs, from 1 to 100,000
   --seed <number>    the same number gives the same counts again
   --json             print the counts as JSON
   --version          print the version`;

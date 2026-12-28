@@ -10,8 +10,8 @@ $ node circuits run ghz --seed 1
 11111  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
-**Result:** all zeros or all ones, and nothing in between.
+**Result:** all zeros in about half of the runs, and all ones in the other half.
 
-**Why:** each CX gate passes the value of one qubit on to the next. When one qubit in the chain turns around by mistake, the answer is mixed, such as 00111. That makes this circuit a common first test for a new quantum computer.
+**Why:** each CX gate passes the value of one qubit on to the next. When noise flips a qubit halfway along the chain, the answer is a mix of zeros and ones, such as 00111. That makes this circuit a common first test for a new quantum computer.
 
-**Try:** make the chain longer. This simulator holds 26 qubits, and each extra qubit doubles the memory it needs.
+**Try:** in `circuit.json`, set `qubits` higher and add a CX gate for each new qubit. This simulator holds 26 qubits, and each extra qubit doubles the memory it needs.

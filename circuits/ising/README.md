@@ -19,8 +19,8 @@ and 202 other outcomes
 The average direction is 0.24. It started at 1, with every magnet up.
 ```
 
-**Result:** a few outcomes that come out often and many that are rare. The average direction starts at 1 and is about 0.24 at the end.
+**Result:** in an outcome, 0 is up and 1 is down. Up counts as 1 and down as -1, so the average direction starts at 1. At the end it is about 0.24.
 
-**Why:** two things happen in the material at the same time: the field turns each magnet, and neighbours try to point the same way. The circuit takes turns in ten small steps. The exact value is 0.239, and this circuit gives 0.246 when you count every possibility. Smaller steps bring it closer. For eight magnets this simulator keeps 256 numbers, one for each pattern of up and down. For fifty magnets that is more than a million billion numbers. A quantum computer needs fifty qubits.
+**Why:** two things happen in the material at the same time: the field turns each magnet, and neighbours try to point the same way. The circuit does them one after the other, in ten small steps. The exact answer is 0.239. This circuit gives 0.246 on average, and smaller steps bring it closer. For eight magnets this simulator keeps 256 numbers, one for each pattern of up and down. For fifty magnets that is more than a million billion numbers. A quantum computer needs fifty qubits.
 
-**Try:** in `scripts/library.js`, change `zz(-2 * step, q, q + 1)` to `zz(0, q, q + 1)`, so that neighbours no longer feel each other. Then `node circuits/scripts/library.js ising` writes the new `circuit.json`. Every magnet now turns alone, and the average direction goes to about -0.42.
+**Try:** in `circuits/scripts/library.js`, change `zz(-2 * step, q, q + 1)` to `zz(0, q, q + 1)`. Then `node circuits/scripts/library.js ising` writes the new `circuit.json`. The field now turns every magnet on its own, and the average direction goes to about -0.42.

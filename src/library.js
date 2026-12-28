@@ -12,14 +12,14 @@ export const CIRCUITS = {
   interference: "Two ways to the same answer that add up or cancel out",
   bell: "Two qubits that always give the same answer",
   ghz: "Five qubits that all give the same answer",
-  chsh: "The test that ordinary coins fail and qubits pass",
+  chsh: "The test that shows entanglement",
   teleportation: "The state of one qubit moves to another",
   "bit-flip-code": "One error, found and repaired",
   "bernstein-vazirani": "Five hidden bits, found with one question",
-  grover: "One right answer out of eight, found in two steps",
+  grover: "One right answer out of eight, found in two rounds",
   "phase-estimation": "The angle of a gate, read as a number",
   maxcut: "Six people at a round table, in two teams",
-  ising: "Eight small magnets that turn each other around",
+  ising: "Eight small magnets in a sideways field",
   hydrogen: "The energy of a hydrogen molecule",
 };
 

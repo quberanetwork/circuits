@@ -1,6 +1,6 @@
 # Read an angle
 
-One gate turns a qubit by an unknown angle, and this circuit reads that angle as a number. Programs that calculate the energy of a molecule or take a large number apart have this circuit inside them.
+One gate turns a qubit by an angle, and this circuit reads that angle as a number. Shor's algorithm, which splits a large number into its factors, has this circuit inside it.
 
 ![Five qubits: four turns of growing size, then Read](circuit.svg)
 
@@ -15,4 +15,4 @@ Qubits 3 to 0 read 0101 most often, which is 5. That is 5/16 of a turn.
 
 **Why:** qubit 0 gets the turn of the gate once, qubit 1 twice, qubit 2 four times and qubit 3 eight times. *Read* is the inverse quantum Fourier transform, which turns those four angles into the digits of a number.
 
-**Try:** in `scripts/library.js`, change `5 / 16` to `1 / 3`. Then `node circuits/scripts/library.js phase-estimation` writes the new `circuit.json`. The angle now lies between 5/16 and 6/16, and 5 comes out in about 68% of the runs.
+**Try:** in `circuits/scripts/library.js`, change `5 / 16` to `1 / 3`. Then `node circuits/scripts/library.js phase-estimation` writes the new `circuit.json`. The angle now lies between 5/16 and 6/16, and 5 comes out in about 68% of the runs.

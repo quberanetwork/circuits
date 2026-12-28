@@ -58,14 +58,27 @@ test("the first page shows what its commands print", () => {
   const found = examples(text);
   assert.equal(found.length, 3);
   for (const { command, output } of found) assert.equal(run(command, cwd).trimEnd(), output, command);
-  writeFileSync(join(cwd, "mine.mjs"), text.match(/```js\n([\s\S]*?)```/)[1]);
-  assert.match(run("node mine.mjs", cwd), /'00': 2\d\d\d/);
+  assert.ok(text.includes("`node circuits check mine.json`"));
+  assert.equal(run("node circuits check mine.json", cwd), "Valid: 3 qubits, 3 gates.\n");
+  assert.ok(text.includes("\nnode circuits export bell > bell.qasm\n"));
   writeFileSync(join(cwd, "bell.qasm"), run("node circuits export bell", cwd));
   assert.equal(run("node circuits check bell.qasm", cwd), "Valid: 2 qubits, 2 gates.\n");
 });
 
 test("the commands also work inside the repository, after cd circuits", () => {
   assert.match(run("node circuits run bell --seed 1", root), /^00 .+ 503\n11 .+ 497\n$/);
+});
+
+test("the example in src/index.js runs in your own program", () => {
+  const cwd = folder();
+  const example = page("src/index.js").split("\n").filter((line) => line.startsWith("//   ")).map((line) => line.slice(5));
+  writeFileSync(join(cwd, "mine.mjs"), example.join("\n"));
+  assert.match(run("node mine.mjs", cwd), /'00': 2\d\d\d/);
+});
+
+test("every page names the file to change", () => {
+  for (const name of Object.keys(CIRCUITS))
+    assert.match(page(`circuits/${name}/README.md`), /^\*\*Try:\*\* in `(circuit\.json|circuits\/scripts\/library\.js)`, /m, name);
 });
 
 test("the first page lists every circuit", () => {

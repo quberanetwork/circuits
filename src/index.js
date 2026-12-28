@@ -1,3 +1,11 @@
+// Everything here works in your own program, for example:
+//
+//   import { load, simulate } from "./circuits/src/index.js";
+//
+//   const { spec } = load("bell");
+//   const { counts } = simulate({ ...spec, shots: 5000 });
+//   console.log(counts);
+
 export { bars, draw } from "./draw.js";
 export { format, resultText } from "./format.js";
 export { CIRCUITS, load } from "./library.js";

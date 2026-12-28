@@ -1,6 +1,6 @@
 # Bell pair
 
-Two qubits that always give the same answer, although neither of them has an answer before you measure. This is the smallest example of entanglement.
+Each of these two qubits is as random as a coin, and they always give the same answer. This is the smallest example of entanglement.
 
 ![Two qubits: an H gate, then a CX gate from qubit 0 to qubit 1](circuit.svg)
 
@@ -10,8 +10,8 @@ $ node circuits run bell --seed 1
 11  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
-**Result:** only 00 and 11, each in about half of the runs.
+**Result:** 00 in about half of the runs, and 11 in the other half.
 
-**Why:** the H gate makes qubit 0 a fair coin. The next gate, CX, turns qubit 1 around when qubit 0 is 1. From then on the pair is in one state together: both 0 or both 1.
+**Why:** the H gate makes qubit 0 a fair coin. The next gate, CX, flips qubit 1 when qubit 0 is 1. From then on the two qubits share one state, made of 00 and 11 in equal parts.
 
-**Try:** add `{ "g": "x", "q": [1] }` at the end. Now the two qubits always differ.
+**Try:** in `circuit.json`, add `{ "g": "x", "q": [1] }` at the end of the list. The two qubits now always differ, and you get 01 and 10.

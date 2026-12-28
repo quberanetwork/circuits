@@ -79,21 +79,13 @@ test("bit-flip-code: qubit 0 stays right with the error on any qubit, or without
   spec.circuit.splice(place, 1);
   const counts = run(spec);
   near(share(counts, (key) => key[2] === "1"), 0.75, 0.02);
-  assert.ok(READINGS["bit-flip-code"](counts, spec).includes("there was no error"));
+  assert.ok(READINGS["bit-flip-code"](counts, spec).includes("all three qubits agreed"));
 });
 
 test("bernstein-vazirani: other CX gates hide another number", () => {
   const spec = copy("bernstein-vazirani");
   spec.circuit = spec.circuit.filter((step) => !(step.g === "cx" && step.q[0] === 2));
   assert.deepEqual(Object.keys(run(spec)), ["110010"]);
-});
-
-test("grover: X gates on another qubit choose another answer", () => {
-  const spec = copy("grover");
-  const marks = spec.circuit.filter((step) => step.g === "x" && step.q[0] === 1);
-  // The first and last pair belong to Mark. The pairs in between belong to Lift.
-  for (const step of [marks[0], marks[1], marks[4], marks[5]]) step.q = [2];
-  near(share(run(spec), (key) => key === "011"), 0.945, 0.02);
 });
 
 test("phase-estimation: an angle between two numbers gives the nearest one in about 68% of the runs", async () => {
@@ -141,12 +133,17 @@ test("a change in circuit.json shows in the next run, and the generator writes o
   assert.match(node("circuits/scripts/library.js", "phase-estimation"), /^phase-estimation: 5 qubits, 61 gates\n$/);
   assert.match(node("circuits", "run", "phase-estimation", "--seed", "1"), /Qubits 3 to 0 read 0101 most often, which is 5\./);
   assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), spec);
+  const line = readFileSync(generator, "utf8").match(/^ *const mark .*$/m)[0];
+  assert.equal(line.split("x(1)").length, 3);
+  writeFileSync(generator, readFileSync(generator, "utf8").replace(line, line.replaceAll("x(1)", "x(2)")));
+  node("circuits/scripts/library.js", "grover");
+  assert.match(node("circuits", "run", "grover", "--seed", "1"), /^011 .+ 9[3-6]\d$/m);
   writeFileSync(generator, readFileSync(generator, "utf8").replace("zz(-2 * step, q, q + 1)", "zz(0, q, q + 1)"));
   node("circuits/scripts/library.js", "ising");
   assert.match(node("circuits", "run", "ising", "--seed", "1"), /The average direction is -0\.4\d\./);
 });
 
 test("too few runs for a score or an energy give a sentence, not a number", () => {
-  assert.match(READINGS.chsh({ "0000": 1 }), /there is no score/);
-  assert.match(READINGS.hydrogen({ "001": 3 }), /there is no energy/);
+  assert.match(READINGS.chsh({ "0000": 1 }), /The score needs all four pairs/);
+  assert.match(READINGS.hydrogen({ "001": 3 }), /The energy needs both measurements/);
 });
