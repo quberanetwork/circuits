@@ -4,7 +4,7 @@ One gate turns a qubit by an angle, and this circuit reads that angle as a numbe
 
 ![Five qubits: four turns of growing size, then Read](circuit.svg)
 
-```console
+```text
 $ node circuits run phase-estimation --seed 1
 10101  ━━━━━━━━━━━━━━━━━━━━  1000
 

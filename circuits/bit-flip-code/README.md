@@ -4,7 +4,7 @@ Qubit 0 gives 1 in 75% of the runs, and three qubits carry that state together. 
 
 ![Three qubits: spread, error, compare and repair](circuit.svg)
 
-```console
+```text
 $ node circuits run bit-flip-code --seed 1
 110  ━━━━━━━               252
 111  ━━━━━━━━━━━━━━━━━━━━  748

@@ -33,9 +33,9 @@ const run = (command, cwd) => {
     env: { ...process.env, NO_COLOR: "1" },
   });
 };
-/** Every command in the console blocks of a page, with the text that has to come out. */
+/** Every command after a $ in the blocks of a page, with the text that has to come out. */
 const examples = (text) =>
-  [...text.matchAll(/```console\n([\s\S]*?)```/g)].flatMap(([, block]) =>
+  [...text.matchAll(/```text\n(\$ [\s\S]*?)```/g)].flatMap(([, block]) =>
     block.split(/^\$ /m).slice(1).map((part) => {
       const [command, ...lines] = part.trimEnd().split("\n");
       return { command, output: lines.join("\n") };
@@ -57,7 +57,7 @@ test("the page of every circuit shows what its command prints", () => {
 test("the first page shows what its commands print", () => {
   const cwd = folder();
   const text = page("README.md");
-  writeFileSync(join(cwd, "mine.json"), text.match(/```json\n([\s\S]*?)```/)[1]);
+  writeFileSync(join(cwd, "mine.json"), text.match(/```text\n(\{[\s\S]*?)```/)[1]);
   const found = examples(text);
   assert.equal(found.length, 3);
   for (const { command, output } of found) assert.equal(run(command, cwd).trimEnd(), output, command);

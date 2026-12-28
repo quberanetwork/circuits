@@ -2,14 +2,14 @@
 
 Thirteen quantum circuits with explanations, from a coin flip to a hydrogen molecule, and a simulator to run them on your own computer. You need [Node.js](https://nodejs.org) 20 or newer and git.
 
-```sh
+```text
 git clone https://github.com/quberanetwork/circuits
 node circuits run bell --seed 1
 ```
 
 The two qubits agree in all 1,000 runs:
 
-```console
+```text
 $ node circuits run bell --seed 1
 00  ━━━━━━━━━━━━━━━━━━━━  503
 11  ━━━━━━━━━━━━━━━━━━━━  497
@@ -45,7 +45,7 @@ The first ones are the easiest. Every page ends with a change to try: edit the f
 
 Your circuit is a list of gates in a JSON file. Save this as `mine.json`:
 
-```json
+```text
 {
   "qubits": 3,
   "circuit": [
@@ -58,7 +58,7 @@ Your circuit is a list of gates in a JSON file. Save this as `mine.json`:
 
 `g` is the gate, `q` the qubits it works on and `a` the angle in radians. The gates are h, x, y, z, s, sdg, t, tdg, sx, rx, ry, rz, cx, cz and swap.
 
-```console
+```text
 $ node circuits show mine.json
 q0 ──────H──────●──
                 │
@@ -76,7 +76,7 @@ In an outcome, qubit 0 is the rightmost character. The simulator runs circuits o
 
 OpenQASM files work too, in version 2 and 3, with the measurements at the end. [Qiskit](https://github.com/Qiskit/qiskit) and other quantum programs read and write this format. This command writes the Bell pair in version 3:
 
-```sh
+```text
 node circuits export bell > bell.qasm
 ```
 

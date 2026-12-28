@@ -4,7 +4,7 @@ The Bell pair, with five qubits. Physicists call this a GHZ state, after Greenbe
 
 ![Five qubits: an H gate, then a chain of four CX gates](circuit.svg)
 
-```console
+```text
 $ node circuits run ghz --seed 1
 00000  ━━━━━━━━━━━━━━━━━━━━  503
 11111  ━━━━━━━━━━━━━━━━━━━━  497

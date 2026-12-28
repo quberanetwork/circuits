@@ -4,7 +4,7 @@ A qubit is the bit of a quantum computer, and a gate is a step that changes it. 
 
 ![One qubit with an H gate](circuit.svg)
 
-```console
+```text
 $ node circuits run coin --seed 1
 0  ━━━━━━━━━━━━━━━━━━━━  503
 1  ━━━━━━━━━━━━━━━━━━━━  497

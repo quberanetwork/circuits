@@ -4,7 +4,7 @@ The number 10110 is hidden in the middle of the circuit, and you find it by aski
 
 ![Six qubits with H gates on both sides of three CX gates](circuit.svg)
 
-```console
+```text
 $ node circuits run bernstein-vazirani --seed 1
 110110  ━━━━━━━━━━━━━━━━━━━━  1000
 

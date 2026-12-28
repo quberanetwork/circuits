@@ -4,7 +4,7 @@ Eight magnets stand in a row and all point up, in a field that pulls them sidewa
 
 ![Eight qubits: the field and the neighbours take turns](circuit.svg)
 
-```console
+```text
 $ node circuits run ising --seed 1
 00000000  ━━━━━━━━━━━━━━━━━━━━  924
 00000001  ━━━━━━━━━━━━          532

@@ -4,7 +4,7 @@ In a hydrogen molecule, two atoms share two electrons. This circuit puts two qub
 
 ![Three qubits: qubits 0 and 1 get the state of the electrons, and qubit 2 chooses the measurement](circuit.svg)
 
-```console
+```text
 $ node circuits run hydrogen --seed 1
 001  ━━━━━━━━━━━━━━━━━━━━  49482
 010  ━                       623

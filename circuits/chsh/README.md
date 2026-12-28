@@ -4,7 +4,7 @@ Two players in separate rooms each get a question at the same moment. Questions 
 
 ![Four qubits: a Bell pair, two coins, and three turns](circuit.svg)
 
-```console
+```text
 $ node circuits run chsh --seed 1
 0011  ━━━━━━━━━━━━━━━━━━━━  1129
 1110  ━━━━━━━━━━━━━━━━━━━   1090

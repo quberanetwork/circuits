@@ -4,7 +4,7 @@ One of eight answers is the right one, and the circuit has a step that recognise
 
 ![Three qubits: H gates, then Mark and Lift, twice](circuit.svg)
 
-```console
+```text
 $ node circuits run grover --seed 1
 000  ━                       7
 001  ━                       6

@@ -4,7 +4,7 @@ Six people sit at a round table. Divide them into two teams, so that neighbours 
 
 ![Six qubits: H gates, then Compare and Mix, three times](circuit.svg)
 
-```console
+```text
 $ node circuits run maxcut --seed 1
 010101  ━━━━━━━━━━━━━━━━━━━━  503
 101010  ━━━━━━━━━━━━━━━━━━━━  497

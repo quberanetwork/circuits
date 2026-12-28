@@ -4,7 +4,7 @@ The H gate from the coin circuit comes twice, with a small turn in between, and 
 
 ![One qubit with an H gate, an Rz gate and an H gate](circuit.svg)
 
-```console
+```text
 $ node circuits run interference --seed 1
 0  ━━━━━━━━━━━━━━━━━━━━  738
 1  ━━━━━━━               262

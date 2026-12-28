@@ -4,7 +4,7 @@ Each of these two qubits is as random as a coin, and they always give the same a
 
 ![Two qubits: an H gate, then a CX gate from qubit 0 to qubit 1](circuit.svg)
 
-```console
+```text
 $ node circuits run bell --seed 1
 00  ━━━━━━━━━━━━━━━━━━━━  503
 11  ━━━━━━━━━━━━━━━━━━━━  497
