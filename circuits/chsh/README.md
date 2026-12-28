@@ -28,4 +28,4 @@ The score is 2.83. Without entanglement it stays at 2 or below.
 
 **Why:** qubits 0 and 1 are the Bell pair, one for each player. Qubits 2 and 3 are coins that choose the questions. Every question turns the qubit of its player by another angle before the measurement. For three pairs of questions the players then agree in 85% of the runs, and for the fourth pair they differ in 85%. No plan made in advance reaches that.
 
-**Try:** remove the second gate, the CX that connects the players. The score drops to 0.
+**Try:** remove the second gate from `circuit.json`, the CX that connects the players. The score drops to about 0.

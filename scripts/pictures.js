@@ -2,7 +2,6 @@
 // node scripts/pictures.js
 
 import { writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { angleText, symbols } from "../src/draw.js";
 import { label, probabilities } from "../src/simulator.js";
 import { LIBRARY } from "./library.js";
@@ -144,4 +143,4 @@ function picture(name, theme) {
 
 for (const name of Object.keys(LIBRARY))
   for (const theme of Object.keys(THEMES))
-    writeFileSync(join(import.meta.dirname, "..", "circuits", name, `circuit-${theme}.svg`), picture(name, theme));
+    writeFileSync(new URL(`../circuits/${name}/circuit-${theme}.svg`, import.meta.url), picture(name, theme));

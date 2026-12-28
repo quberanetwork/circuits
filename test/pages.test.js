@@ -6,11 +6,12 @@ import { mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } fr
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { CIRCUITS } from "../src/index.js";
 import { LIBRARY } from "../scripts/library.js";
 import { format } from "../src/format.js";
 
-const root = join(import.meta.dirname, "..");
+const root = fileURLToPath(new URL("..", import.meta.url));
 const page = (path) => readFileSync(join(root, path), "utf8").replaceAll("\r\n", "\n");
 
 /** An empty folder in which this repository is called circuits, as after git clone. */

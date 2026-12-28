@@ -19,4 +19,4 @@ $ node circuits run coin --seed 1
 
 **Why:** a quantum computer has no program that picks the number. Before the measurement both answers are equally possible, and nothing in the qubit says which one comes out. On this simulator a random number takes over that last step.
 
-**Try:** copy `circuit.json`, set `qubits` to 8 and add an H gate for each qubit. With `--shots 1` you get a random number from 0 to 255.
+**Try:** set `qubits` in `circuit.json` to 8 and add an H gate for each of the qubits 1 to 7. With `--shots 1` you get a random number from 0 to 255, in binary.

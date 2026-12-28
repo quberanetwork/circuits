@@ -1,8 +1,9 @@
-// Writes circuits/<name>/circuit.json for every circuit in this repository, so you can see where each gate comes from.
-// node scripts/library.js
+// Writes circuits/<name>/circuit.json, so you can see where each gate comes from.
+// node scripts/library.js                      every circuit
+// node scripts/library.js phase-estimation     only that one
 
-import { writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { realpathSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { format } from "../src/format.js";
 
 const { PI } = Math;
@@ -22,6 +23,8 @@ const ccx = (a, b, c) => [h(c), ...ccz(a, b, c), h(c)];
 const cphase = (angle, a, b) => [rz(a, angle / 2), cx(a, b), rz(b, -angle / 2), cx(a, b), rz(b, angle / 2)];
 /** Turns qubit b by an angle when a is 1. */
 const cry = (angle, a, b) => [ry(b, angle / 2), cx(a, b), ry(b, -angle / 2), cx(a, b)];
+/** An H gate on qubit b when a is 1. */
+const ch = (a, b) => [ry(b, -PI / 4), cz(a, b), ry(b, PI / 4)];
 /** The energy between two neighbours: turns the state by whether a and b are equal. */
 const zz = (angle, a, b) => [cx(a, b), rz(b, angle), cx(a, b)];
 
@@ -95,18 +98,19 @@ export const LIBRARY = {
   hydrogen: {
     qubits: 3,
     circuit: [
-      x(0), ry(1, -0.223536998), cx(1, 0), h(2),
-      ...range(2).flatMap((q) => [ry(q, PI / 4), cz(2, q), ry(q, -PI / 4)]),
+      x(0), ry(1, -0.223536998), cx(1, 0), h(2), ...ch(2, 0), ...ch(2, 1),
     ],
   },
 };
 
 const SHOTS = { hydrogen: 100_000, ising: 10_000, chsh: 10_000 };
 
-if (process.argv[1] === import.meta.filename) {
-  for (const [name, { qubits, circuit }] of Object.entries(LIBRARY)) {
-    const file = join(import.meta.dirname, "..", "circuits", name, "circuit.json");
-    writeFileSync(file, format({ qubits, shots: SHOTS[name] ?? 1000, circuit }));
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const names = process.argv.slice(2);
+  for (const name of names.length ? names : Object.keys(LIBRARY)) {
+    if (!Object.hasOwn(LIBRARY, name)) throw new Error(`There is no circuit with the name ${name}`);
+    const { qubits, circuit } = LIBRARY[name];
+    writeFileSync(new URL(`../circuits/${name}/circuit.json`, import.meta.url), format({ qubits, shots: SHOTS[name] ?? 1000, circuit }));
     console.log(`${name}: ${qubits} qubits, ${circuit.length} gates`);
   }
 }

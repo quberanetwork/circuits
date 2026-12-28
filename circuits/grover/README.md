@@ -20,7 +20,7 @@ $ node circuits run grover --seed 1
 110  ━                       6
 111  ━                       9
 
-The answer is 101.
+101 came out most often.
 ```
 
 **Result:** 101 in about 95% of the runs, and the seven wrong answers now and then.

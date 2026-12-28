@@ -1,10 +1,15 @@
 // Every page ends with something to try. These tests do it, and see what the page says you will see.
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { LIBRARY } from "../scripts/library.js";
 import { READINGS, simulate } from "../src/index.js";
-import { energy, score } from "../src/readings.js";
+import { direction, energy, score } from "../src/readings.js";
 
 const { PI } = Math;
 const seed = 1;
@@ -18,7 +23,8 @@ const share = (counts, where) => {
 const near = (value, wanted, room) => assert.ok(Math.abs(value - wanted) < room, `${value} is not near ${wanted}`);
 
 test("coin: eight qubits give a random number from 0 to 255", () => {
-  const spec = { qubits: 8, circuit: [0, 1, 2, 3, 4, 5, 6, 7].map((q) => ({ g: "h", q: [q] })) };
+  const spec = { ...copy("coin"), qubits: 8 };
+  for (const q of [1, 2, 3, 4, 5, 6, 7]) spec.circuit.push({ g: "h", q: [q] });
   const [[key]] = Object.entries(run(spec, 1));
   assert.match(key, /^[01]{8}$/);
   assert.equal(Object.keys(run(spec, 100_000)).length, 256);
@@ -45,7 +51,7 @@ test("ghz: the chain goes on to 20 qubits", () => {
   assert.deepEqual(Object.keys(run(spec)).sort(), ["0".repeat(20), "1".repeat(20)]);
 });
 
-test("chsh: without the second gate the score drops to 0", () => {
+test("chsh: without the second gate the score drops to about 0", () => {
   const spec = copy("chsh");
   near(score(run(spec, 100_000)), 2.83, 0.03);
   spec.circuit.splice(1, 1);
@@ -103,9 +109,44 @@ test("maxcut: without the last Compare and Mix the right answers still lead, wit
   assert.ok(counts.length > 10);
 });
 
+test("ising: magnets that do not feel each other turn to about -0.42", () => {
+  const spec = copy("ising");
+  near(direction(run(spec, 100_000)), 0.246, 0.01);
+  // The generator writes zz(angle) as cx, rz(angle), cx, and these are the only rz gates.
+  for (const step of spec.circuit) if (step.g === "rz") step.a = [0];
+  near(direction(run(spec, 100_000)), -0.42, 0.01);
+});
+
 test("hydrogen: with an angle of 0 the energy rises to about -1.117", () => {
   const spec = copy("hydrogen");
   near(energy(run(spec, 100_000)), -1.137, 0.004);
   spec.circuit[1].a = [0];
   near(energy(run(spec, 100_000)), -1.117, 0.004);
+});
+
+test("a change in circuit.json shows in the next run, and the generator writes only the circuit you name", (t) => {
+  const folder = mkdtempSync(join(tmpdir(), "circuits-"));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  for (const part of ["cli.js", "package.json", "src", "scripts", "circuits"]) cpSync(join(root, part), join(folder, "circuits", part), { recursive: true });
+  const node = (...words) => execFileSync(process.execPath, words, { cwd: folder, encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
+  const file = join(folder, "circuits", "circuits", "chsh", "circuit.json");
+  const spec = JSON.parse(readFileSync(file, "utf8"));
+  spec.circuit.splice(1, 1);
+  writeFileSync(file, JSON.stringify(spec));
+  near(Number(node("circuits", "run", "chsh", "--seed", "1").match(/The score is (-?[\d.]+)\./)[1]), 0, 0.1);
+
+  const generator = join(folder, "circuits", "scripts", "library.js");
+  writeFileSync(generator, readFileSync(generator, "utf8").replace("5 / 16", "1 / 3"));
+  assert.match(node("circuits/scripts/library.js", "phase-estimation"), /^phase-estimation: 5 qubits, 61 gates\n$/);
+  assert.match(node("circuits", "run", "phase-estimation", "--seed", "1"), /Qubits 3 to 0 read 0101 most often, which is 5\./);
+  assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), spec);
+  writeFileSync(generator, readFileSync(generator, "utf8").replace("zz(-2 * step, q, q + 1)", "zz(0, q, q + 1)"));
+  node("circuits/scripts/library.js", "ising");
+  assert.match(node("circuits", "run", "ising", "--seed", "1"), /The average direction is -0\.4\d\./);
+});
+
+test("too few runs for a score or an energy give a sentence, not a number", () => {
+  assert.match(READINGS.chsh({ "0000": 1 }), /there is no score/);
+  assert.match(READINGS.hydrogen({ "001": 3 }), /there is no energy/);
 });

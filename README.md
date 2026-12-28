@@ -17,9 +17,9 @@ $ node circuits run bell --seed 1
 
 ## The circuits
 
-Each name opens a page with the drawing, the result and the reason behind it. The first ones are the easiest.
+Each name opens a page with the drawing, the result and the reason behind it. The first ones are the easiest. Every page ends with something to try: change the circuit, run it again and see what happens.
 
-| | |
+| Circuit | What it shows |
 |:--|:--|
 | [coin](circuits/coin) | One qubit as a fair coin |
 | [interference](circuits/interference) | Two ways to the same answer that add up or cancel out |
@@ -68,23 +68,25 @@ $ node circuits run mine.json --seed 1
 
 Qubit 0 is the rightmost character of an outcome. The simulator holds 26 qubits.
 
-| Command | |
+| Command | What it does |
 |:--|:--|
-| `list` | every circuit in this repository |
-| `show <circuit>` | draw a circuit |
-| `run <circuit>` | simulate a circuit and count the outcomes |
-| `check <circuit>` | test a circuit against the rules of the Task API |
-| `export <circuit>` | write a circuit as OpenQASM 3 |
+| `list` | Lists every circuit in this repository |
+| `show <circuit>` | Draws a circuit |
+| `run <circuit>` | Simulates a circuit and counts the outcomes |
+| `check <circuit>` | Tests a circuit against the rules of the Task API |
+| `export <circuit>` | Writes a circuit as OpenQASM 3 |
 
 `run` takes `--shots` for how often the circuit runs, `--seed` for the same counts every time, and `--json` for the result as JSON.
 
 ## Other quantum software
 
-OpenQASM is the common file format for quantum circuits. `export` writes version 3, and every command reads files in version 2 and 3. This takes the Bell pair to another program:
+OpenQASM is the common file format for quantum circuits. `export` writes version 3, and this takes the Bell pair to another program:
 
 ```sh
 node circuits export bell > bell.qasm
 ```
+
+Every command also reads `.qasm` files in version 2 and 3, the way [Qiskit](https://github.com/Qiskit/qiskit) writes them. The measurements have to be at the end, and there can be no loops or conditions.
 
 ## In your own program
 
@@ -102,7 +104,7 @@ console.log(counts);
 
 ## Tests
 
-`node --test` in this folder compares the simulator with [Qiskit](https://github.com/Qiskit/qiskit), for these circuits and for 60 random ones. It also runs every command on this page and on the pages of the circuits, and everything those pages suggest to try.
+`node --test` in this folder compares the simulator with results from Qiskit: for these circuits, for 60 random ones and for 16 programs that Qiskit wrote. It also runs every command on this page and on the pages of the circuits, and tries what those pages suggest.
 
 ## License
 

@@ -2,9 +2,10 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { fromQasm } from "./qasm.js";
 
-const FOLDER = join(import.meta.dirname, "..", "circuits");
+const FOLDER = fileURLToPath(new URL("../circuits", import.meta.url));
 
 export const CIRCUITS = {
   coin: "One qubit as a fair coin",
