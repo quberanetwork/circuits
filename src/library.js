@@ -1,0 +1,45 @@
+// The circuits in this repository, in the order in which they are easiest to learn.
+
+import { existsSync, readFileSync } from "node:fs";
+import { extname, join } from "node:path";
+import { fromQasm } from "./qasm.js";
+
+const FOLDER = join(import.meta.dirname, "..", "circuits");
+
+export const CIRCUITS = {
+  coin: "A fair coin, thrown with one qubit",
+  interference: "Two ways to the same answer that add up or cancel out",
+  bell: "Two qubits that always give the same answer",
+  ghz: "Five qubits that all give the same answer",
+  chsh: "The test that ordinary coins fail and qubits pass",
+  teleportation: "The state of one qubit moves to another",
+  "bit-flip-code": "An error that repairs itself",
+  "bernstein-vazirani": "A hidden number, found with one question",
+  grover: "One right answer out of eight, found in two steps",
+  "phase-estimation": "The angle of a gate, read as a number",
+  maxcut: "Six people at a round table, in two teams",
+  ising: "Eight small magnets that turn each other around",
+  hydrogen: "The energy of a hydrogen molecule",
+};
+
+/** Reads a circuit by its name in this repository, or from a .json or .qasm file. */
+export function load(nameOrFile) {
+  if (Object.hasOwn(CIRCUITS, nameOrFile))
+    return { name: nameOrFile, about: CIRCUITS[nameOrFile], ...read(join(FOLDER, nameOrFile, "circuit.json")) };
+  if (!existsSync(nameOrFile))
+    throw new Error(`There is no circuit or file with the name ${nameOrFile}. The command list shows every circuit.`);
+  return { name: nameOrFile, about: "", ...read(nameOrFile) };
+}
+
+function read(file) {
+  const text = readFileSync(file, "utf8");
+  if (extname(file) === ".qasm") return { spec: fromQasm(text) };
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    throw new Error(`${file} is not JSON: ${error.message}`);
+  }
+  // An order for the Task API holds the circuit under "parameters".
+  return { spec: data?.kind === "QUANTUM_SIM" && data.parameters ? data.parameters : data };
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="358" viewBox="0 0 728 358" fill="none" font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="32" y="39" text-anchor="end" font-size="14" fill="#7D5F2C">q0</text>
+<path d="M44 34H438" stroke="#B08D4C" stroke-width="1.5"/>
+<text x="32" y="97" text-anchor="end" font-size="14" fill="#7D5F2C">q1</text>
+<path d="M44 92H438" stroke="#B08D4C" stroke-width="1.5"/>
+<text x="32" y="155" text-anchor="end" font-size="14" fill="#7D5F2C">q2</text>
+<path d="M44 150H438" stroke="#B08D4C" stroke-width="1.5"/>
+<text x="32" y="213" text-anchor="end" font-size="14" fill="#7D5F2C">q3</text>
+<path d="M44 208H438" stroke="#B08D4C" stroke-width="1.5"/>
+<text x="32" y="271" text-anchor="end" font-size="14" fill="#7D5F2C">q4</text>
+<path d="M44 266H438" stroke="#B08D4C" stroke-width="1.5"/>
+<text x="32" y="329" text-anchor="end" font-size="14" fill="#7D5F2C">q5</text>
+<path d="M44 324H438" stroke="#B08D4C" stroke-width="1.5"/>
+<path d="M75 304H97L106 313V335L97 344H75L66 335V313Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="86" y="329.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">X</text>
+<path d="M75 14H97L106 23V45L97 54H75L66 45V23Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="86" y="39.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M75 72H97L106 81V103L97 112H75L66 103V81Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="86" y="97.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M75 130H97L106 139V161L97 170H75L66 161V139Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="86" y="155.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M75 188H97L106 197V219L97 228H75L66 219V197Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="86" y="213.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M75 246H97L106 255V277L97 286H75L66 277V255Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="86" y="271.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M137 304H159L168 313V335L159 344H137L128 335V313Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="148" y="329.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M210 92V324" stroke="#97773C" stroke-width="1.5"/>
+<circle cx="210" cy="92" r="5.5" fill="#97773C"/>
+<circle cx="210" cy="324" r="12" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/><path d="M198 324H222M210 312V336" stroke="#97773C" stroke-width="1.5"/>
+<path d="M272 150V324" stroke="#97773C" stroke-width="1.5"/>
+<circle cx="272" cy="150" r="5.5" fill="#97773C"/>
+<circle cx="272" cy="324" r="12" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/><path d="M260 324H284M272 312V336" stroke="#97773C" stroke-width="1.5"/>
+<path d="M334 266V324" stroke="#97773C" stroke-width="1.5"/>
+<circle cx="334" cy="266" r="5.5" fill="#97773C"/>
+<circle cx="334" cy="324" r="12" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/><path d="M322 324H346M334 312V336" stroke="#97773C" stroke-width="1.5"/>
+<path d="M137 14H159L168 23V45L159 54H137L128 45V23Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="148" y="39.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M261 72H283L292 81V103L283 112H261L252 103V81Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="272" y="97.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M323 130H345L354 139V161L345 170H323L314 161V139Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="334" y="155.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M323 188H345L354 197V219L345 228H323L314 219V197Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="334" y="213.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M385 246H407L416 255V277L407 286H385L376 277V255Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="396" y="271.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<path d="M385 304H407L416 313V335L407 344H385L376 335V313Z" fill="#FBF1D9" stroke="#97773C" stroke-width="1.5"/>
+<text x="396" y="329.5" text-anchor="middle" font-size="16" font-weight="500" fill="#40311B">H</text>
+<text x="478" y="184" font-size="14.5" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" fill="#40311B">110110</text>
+<path d="M549.2 171H671.2L675.2 175V183L671.2 187H549.2L545.2 183V175Z" fill="#C19C53"/>
+<text x="684.2" y="183.5" font-size="13" fill="#7D5F2C">100%</text>
+</svg>

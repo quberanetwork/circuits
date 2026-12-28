@@ -1,0 +1,112 @@
+// Writes circuits/<name>/circuit.json for every circuit in this repository, so you can see where each gate comes from.
+// node scripts/library.js
+
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { format } from "../src/format.js";
+
+const { PI } = Math;
+const one = (g) => (q, a) => (a === undefined ? { g, q: [q] } : { g, q: [q], a: [a] });
+const two = (g) => (a, b) => ({ g, q: [a, b] });
+const [h, x, z, t, tdg, rx, ry, rz] = ["h", "x", "z", "t", "tdg", "rx", "ry", "rz"].map(one);
+const [cx, cz] = ["cx", "cz"].map(two);
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+/** Changes the sign of the state where qubits a, b and c are all 1. */
+const ccz = (a, b, c) => [
+  cx(b, c), tdg(c), cx(a, c), t(c), cx(b, c), tdg(c), cx(a, c), t(b), t(c), cx(a, b), t(a), tdg(b), cx(a, b),
+];
+/** Turns qubit c around when a and b are both 1. */
+const ccx = (a, b, c) => [h(c), ...ccz(a, b, c), h(c)];
+/** Turns the state by an angle where a and b are both 1. */
+const cphase = (angle, a, b) => [rz(a, angle / 2), cx(a, b), rz(b, -angle / 2), cx(a, b), rz(b, angle / 2)];
+/** Turns qubit b by an angle when a is 1. */
+const cry = (angle, a, b) => [ry(b, angle / 2), cx(a, b), ry(b, -angle / 2), cx(a, b)];
+/** The energy between two neighbours: turns the state by whether a and b are equal. */
+const zz = (angle, a, b) => [cx(a, b), rz(b, angle), cx(a, b)];
+
+function hiddenNumber() {
+  const ones = [1, 2, 4]; // 10110, with qubit 0 on the right
+  return [x(5), ...range(6).map((q) => h(q)), ...ones.map((q) => cx(q, 5)), ...range(6).map((q) => h(q))];
+}
+
+function search() {
+  const mark = [x(1), ...ccz(0, 1, 2), x(1)]; // 101
+  const all = (gate) => range(3).map((q) => gate(q));
+  const lift = [...all(h), ...all(x), ...ccz(0, 1, 2), ...all(x), ...all(h)];
+  return [...all(h), ...mark, ...lift, ...mark, ...lift];
+}
+
+function readAngle() {
+  const turn = 2 * PI * (5 / 16);
+  const steps = [x(4), ...range(4).map((q) => h(q))];
+  for (const q of range(4)) steps.push(...cphase(turn * 2 ** q, q, 4));
+  // The inverse Fourier transform turns the angles of the four qubits into a number.
+  steps.push({ g: "swap", q: [0, 3] }, { g: "swap", q: [1, 2] });
+  for (const q of range(4)) {
+    for (const before of range(q)) steps.push(...cphase(-PI / 2 ** (q - before), before, q));
+    steps.push(h(q));
+  }
+  return steps;
+}
+
+function ring() {
+  const first = 0.94237267;
+  const second = 1.23451273;
+  const third = 1.18358144;
+  const layer = (cost, mix) => [
+    ...range(6).flatMap((q) => zz(cost, q, (q + 1) % 6)),
+    ...range(6).map((q) => rx(q, -mix)),
+  ];
+  return [...range(6).map((q) => h(q)), ...layer(first, third), ...layer(second, second), ...layer(third, first)];
+}
+
+function magnets() {
+  const step = 0.1; // ten steps of 0.1 make time 1
+  const field = (time) => range(8).map((q) => rx(q, -2 * time));
+  const neighbours = range(7).flatMap((q) => zz(-2 * step, q, q + 1));
+  const steps = [...field(step / 2)];
+  for (const n of range(10)) steps.push(...neighbours, ...field(n < 9 ? step : step / 2));
+  return steps;
+}
+
+export const LIBRARY = {
+  coin: { qubits: 1, circuit: [h(0)] },
+  interference: { qubits: 1, circuit: [h(0), rz(0, PI / 3), h(0)] },
+  bell: { qubits: 2, circuit: [h(0), cx(0, 1)] },
+  ghz: { qubits: 5, circuit: [h(0), cx(0, 1), cx(1, 2), cx(2, 3), cx(3, 4)] },
+  chsh: {
+    qubits: 4,
+    circuit: [h(0), cx(0, 1), h(2), h(3), ...cry(-PI / 2, 2, 0), ry(1, -PI / 4), ...cry(PI / 2, 3, 1)],
+  },
+  teleportation: {
+    qubits: 3,
+    circuit: [ry(0, (2 * PI) / 3), h(1), cx(1, 2), cx(0, 1), h(0), cx(1, 2), cz(0, 2)],
+  },
+  "bit-flip-code": {
+    qubits: 3,
+    circuit: [ry(0, (2 * PI) / 3), cx(0, 1), cx(0, 2), x(0), cx(0, 1), cx(0, 2), ...ccx(1, 2, 0)],
+  },
+  "bernstein-vazirani": { qubits: 6, circuit: hiddenNumber() },
+  grover: { qubits: 3, circuit: search() },
+  "phase-estimation": { qubits: 5, circuit: readAngle() },
+  maxcut: { qubits: 6, circuit: ring() },
+  ising: { qubits: 8, circuit: magnets() },
+  hydrogen: {
+    qubits: 3,
+    circuit: [
+      x(0), ry(1, -0.223536998), cx(1, 0), h(2),
+      ...range(2).flatMap((q) => [ry(q, PI / 4), cz(2, q), ry(q, -PI / 4)]),
+    ],
+  },
+};
+
+const SHOTS = { hydrogen: 100_000, ising: 10_000, chsh: 10_000 };
+
+if (process.argv[1] === import.meta.filename) {
+  for (const [name, { qubits, circuit }] of Object.entries(LIBRARY)) {
+    const file = join(import.meta.dirname, "..", "circuits", name, "circuit.json");
+    writeFileSync(file, format({ qubits, shots: SHOTS[name] ?? 1000, circuit }));
+    console.log(`${name}: ${qubits} qubits, ${circuit.length} gates`);
+  }
+}
