@@ -2,12 +2,7 @@
 
 Qubit 0 starts in a state that gives 1 in 75% of the runs. At the end qubit 2 is in that state instead.
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="circuit-dark.svg">
-  <img alt="Three qubits with seven gates" src="circuit-light.svg">
-</picture>
-</p>
+![Three qubits with seven gates](circuit.svg)
 
 ```console
 $ node circuits run teleportation --seed 1

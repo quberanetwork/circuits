@@ -1,4 +1,4 @@
-// Draws circuit-dark.svg and circuit-light.svg for every circuit in this repository.
+// Draws circuit.svg for every circuit in this repository.
 // node scripts/pictures.js
 
 import { writeFileSync } from "node:fs";
@@ -6,13 +6,12 @@ import { angleText, symbols } from "../src/draw.js";
 import { label, probabilities } from "../src/simulator.js";
 import { LIBRARY } from "./library.js";
 
-const THEMES = {
-  dark: { wire: "#8A6D3B", edge: "#E7C87D", fill: "#2B2218", text: "#FFF4D6", quiet: "#C9A968", bar: "#E0B955", ground: "#2B2218" },
-  light: { wire: "#B08D4C", edge: "#97773C", fill: "#FBF1D9", text: "#40311B", quiet: "#7D5F2C", bar: "#C19C53", ground: "#FBF1D9" },
-};
+// The picture brings its own background, so it reads the same on a light and on a dark page.
+const COLOURS = { ground: "#1E1710", wire: "#8A6D3B", edge: "#E7C87D", fill: "#2F2519", text: "#FFF4D6", quiet: "#C9A968", bar: "#E0B955" };
 const FONT = `font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"`;
 const ROW = 58;
 const BOX = 40;
+const SPACE = 24;
 
 const block = (text, from, to, small) => ({ block: text, from, to, small });
 const gates = (name, from, to) => LIBRARY[name].circuit.slice(from, to);
@@ -53,9 +52,9 @@ function parts(item) {
   return { low: Math.min(...item.q), high: Math.max(...item.q), width: wide };
 }
 
-function picture(name, theme) {
+function picture(name) {
   const spec = LIBRARY[name];
-  const c = THEMES[theme];
+  const c = COLOURS;
   const items = STEPS[name] ?? spec.circuit;
   const free = new Array(spec.qubits).fill(0);
   const placed = [];
@@ -138,9 +137,9 @@ function picture(name, theme) {
     });
     width = start + keys + longest + 52;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(width)}" height="${height}" viewBox="0 0 ${Math.ceil(width)} ${height}" fill="none" ${FONT}>\n${out.join("\n")}\n</svg>\n`;
+  const wide = Math.ceil(width) + 2 * SPACE;
+  const high = height + SPACE;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" viewBox="0 0 ${wide} ${high}" fill="none" ${FONT}>\n<rect width="${wide}" height="${high}" rx="12" fill="${c.ground}"/>\n<g transform="translate(${SPACE} ${SPACE / 2})">\n${out.join("\n")}\n</g>\n</svg>\n`;
 }
 
-for (const name of Object.keys(LIBRARY))
-  for (const theme of Object.keys(THEMES))
-    writeFileSync(new URL(`../circuits/${name}/circuit-${theme}.svg`, import.meta.url), picture(name, theme));
+for (const name of Object.keys(LIBRARY)) writeFileSync(new URL(`../circuits/${name}/circuit.svg`, import.meta.url), picture(name));

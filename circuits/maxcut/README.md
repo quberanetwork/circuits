@@ -2,12 +2,7 @@
 
 Six people sit at a round table. Divide them into two teams, so that neighbours are never in the same team. There are 64 ways to divide them, and two are right.
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="circuit-dark.svg">
-  <img alt="Six qubits: H gates, then Compare and Mix, three times" src="circuit-light.svg">
-</picture>
-</p>
+![Six qubits: H gates, then Compare and Mix, three times](circuit.svg)
 
 ```console
 $ node circuits run maxcut --seed 1

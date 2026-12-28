@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="463" height="266" viewBox="0 0 463 266" fill="none" font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="463" height="266" rx="12" fill="#1E1710"/>
+<g transform="translate(24 12)">
+<text x="32" y="39" text-anchor="end" font-size="14" fill="#C9A968">q0</text>
+<path d="M44 34H400.80000000000007" stroke="#8A6D3B" stroke-width="1.5"/>
+<text x="32" y="97" text-anchor="end" font-size="14" fill="#C9A968">q1</text>
+<path d="M44 92H400.80000000000007" stroke="#8A6D3B" stroke-width="1.5"/>
+<text x="32" y="155" text-anchor="end" font-size="14" fill="#C9A968">q2</text>
+<path d="M44 150H400.80000000000007" stroke="#8A6D3B" stroke-width="1.5"/>
+<text x="32" y="213" text-anchor="end" font-size="14" fill="#C9A968">q3</text>
+<path d="M44 208H400.80000000000007" stroke="#8A6D3B" stroke-width="1.5"/>
+<path d="M75 14H97L106 23V45L97 54H75L66 45V23Z" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/>
+<text x="86" y="39.5" text-anchor="middle" font-size="16" font-weight="500" fill="#FFF4D6">H</text>
+<path d="M148 34V92" stroke="#E7C87D" stroke-width="1.5"/>
+<circle cx="148" cy="34" r="5.5" fill="#E7C87D"/>
+<circle cx="148" cy="92" r="12" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/><path d="M136 92H160M148 80V104" stroke="#E7C87D" stroke-width="1.5"/>
+<path d="M75 130H97L106 139V161L97 170H75L66 161V139Z" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/>
+<text x="86" y="155.5" text-anchor="middle" font-size="16" font-weight="500" fill="#FFF4D6">H</text>
+<path d="M75 188H97L106 197V219L97 228H75L66 219V197Z" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/>
+<text x="86" y="213.5" text-anchor="middle" font-size="16" font-weight="500" fill="#FFF4D6">H</text>
+<path d="M215.4 34V150" stroke="#E7C87D" stroke-width="1.5"/>
+<circle cx="215.4" cy="150" r="5.5" fill="#E7C87D"/>
+<path d="M199 14H231.8L240.8 23V45L231.8 54H199L190 45V23Z" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/>
+<text x="215.4" y="33" text-anchor="middle" font-size="14" font-weight="500" fill="#FFF4D6">Ry</text>
+<text x="215.4" y="47" text-anchor="middle" font-size="11.5" font-weight="400" fill="#C9A968">-π/2</text>
+<path d="M271.8 72H304.2L313.2 81V103L304.2 112H271.8L262.8 103V81Z" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/>
+<text x="288" y="91" text-anchor="middle" font-size="14" font-weight="500" fill="#FFF4D6">Ry</text>
+<text x="288" y="105" text-anchor="middle" font-size="11.5" font-weight="400" fill="#C9A968">-π/4</text>
+<path d="M357.00000000000006 92V208" stroke="#E7C87D" stroke-width="1.5"/>
+<circle cx="357.00000000000006" cy="208" r="5.5" fill="#E7C87D"/>
+<path d="M344.20000000000005 72H369.80000000000007L378.80000000000007 81V103L369.80000000000007 112H344.20000000000005L335.20000000000005 103V81Z" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/>
+<text x="357.00000000000006" y="91" text-anchor="middle" font-size="14" font-weight="500" fill="#FFF4D6">Ry</text>
+<text x="357.00000000000006" y="105" text-anchor="middle" font-size="11.5" font-weight="400" fill="#C9A968">π/2</text>
+</g>
+</svg>

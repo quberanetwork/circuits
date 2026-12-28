@@ -1,13 +1,8 @@
 # Hidden number in one question
 
-The number 10110 is hidden in the middle of the circuit. Ordinary programs ask for one bit at a time and need five questions. This circuit needs one.
+The number 10110 is hidden in the middle of the circuit, and you find it by asking questions. A question is five bits of your choice. The answer says whether your bits and the hidden number both have a 1 in an odd number of places. An ordinary program learns one bit from each answer and needs five questions. This circuit needs one.
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="circuit-dark.svg">
-  <img alt="Six qubits with H gates on both sides of three CX gates" src="circuit-light.svg">
-</picture>
-</p>
+![Six qubits with H gates on both sides of three CX gates](circuit.svg)
 
 ```console
 $ node circuits run bernstein-vazirani --seed 1

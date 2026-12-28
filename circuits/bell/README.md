@@ -2,12 +2,7 @@
 
 Two qubits that always give the same answer, although neither of them has an answer before you measure. This is the smallest example of entanglement.
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="circuit-dark.svg">
-  <img alt="Two qubits: an H gate, then a CX gate from qubit 0 to qubit 1" src="circuit-light.svg">
-</picture>
-</p>
+![Two qubits: an H gate, then a CX gate from qubit 0 to qubit 1](circuit.svg)
 
 ```console
 $ node circuits run bell --seed 1

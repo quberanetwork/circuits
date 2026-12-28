@@ -2,12 +2,7 @@
 
 The Bell pair, with five qubits. Physicists call this a GHZ state, after Greenberger, Horne and Zeilinger.
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="circuit-dark.svg">
-  <img alt="Five qubits: an H gate, then a chain of four CX gates" src="circuit-light.svg">
-</picture>
-</p>
+![Five qubits: an H gate, then a chain of four CX gates](circuit.svg)
 
 ```console
 $ node circuits run ghz --seed 1
@@ -17,6 +12,6 @@ $ node circuits run ghz --seed 1
 
 **Result:** all zeros or all ones, and nothing in between.
 
-**Why:** each CX gate passes the value of one qubit on to the next. One error in the chain gives mixed answers such as 00111, and that makes this circuit a common first test for a new quantum computer.
+**Why:** each CX gate passes the value of one qubit on to the next. When one qubit in the chain turns around by mistake, the answer is mixed, such as 00111. That makes this circuit a common first test for a new quantum computer.
 
 **Try:** make the chain longer. This simulator holds 26 qubits, and each extra qubit doubles the memory it needs.

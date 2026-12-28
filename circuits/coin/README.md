@@ -2,12 +2,7 @@
 
 One qubit and one gate. The H gate puts the qubit halfway between 0 and 1, and only the measurement decides which of the two it becomes.
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="circuit-dark.svg">
-  <img alt="One qubit with an H gate" src="circuit-light.svg">
-</picture>
-</p>
+![One qubit with an H gate](circuit.svg)
 
 ```console
 $ node circuits run coin --seed 1
@@ -15,7 +10,7 @@ $ node circuits run coin --seed 1
 1  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
-**Result:** about as many zeros as ones, and other counts every time you leave out the seed.
+**Result:** about as many zeros as ones. Leave out the seed, and the counts differ from run to run.
 
 **Why:** a quantum computer has no program that picks the number. Before the measurement both answers are equally possible, and nothing in the qubit says which one comes out. On this simulator a random number takes over that last step.
 

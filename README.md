@@ -15,9 +15,11 @@ $ node circuits run bell --seed 1
 11  ━━━━━━━━━━━━━━━━━━━━  497
 ```
 
-## The circuits
+<h2></h2>
 
-Each name opens a page with the drawing, the result and the reason behind it. The first ones are the easiest. Every page ends with something to try: change the circuit, run it again and see what happens.
+### The circuits
+
+Each name opens a page with the drawing, the result and the reason behind it. The first ones are the easiest. Every page ends with a change to try: edit the file it names and run the same command again.
 
 | Circuit | What it shows |
 |:--|:--|
@@ -35,7 +37,9 @@ Each name opens a page with the drawing, the result and the reason behind it. Th
 | [ising](circuits/ising) | Eight small magnets that turn each other around |
 | [hydrogen](circuits/hydrogen) | The energy of a hydrogen molecule |
 
-## Your own circuit
+<h2></h2>
+
+### Your own circuit
 
 Your circuit is a list of gates in a JSON file. Save this as `mine.json`:
 
@@ -66,19 +70,21 @@ $ node circuits run mine.json --seed 1
 111  ━━━━━━━               131
 ```
 
-Qubit 0 is the rightmost character of an outcome. The simulator holds 26 qubits.
+In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
 
 | Command | What it does |
 |:--|:--|
 | `list` | Lists every circuit in this repository |
 | `show <circuit>` | Draws a circuit |
 | `run <circuit>` | Simulates a circuit and counts the outcomes |
-| `check <circuit>` | Tests a circuit against the rules of the Task API |
+| `check <circuit>` | Tells whether Qubera takes a circuit, and what is wrong if it does not |
 | `export <circuit>` | Writes a circuit as OpenQASM 3 |
 
 `run` takes `--shots` for how often the circuit runs, `--seed` for the same counts every time, and `--json` for the result as JSON.
 
-## Other quantum software
+<h2></h2>
+
+### Other quantum software
 
 OpenQASM is the common file format for quantum circuits. `export` writes version 3, and this takes the Bell pair to another program:
 
@@ -86,9 +92,11 @@ OpenQASM is the common file format for quantum circuits. `export` writes version
 node circuits export bell > bell.qasm
 ```
 
-Every command also reads `.qasm` files in version 2 and 3, the way [Qiskit](https://github.com/Qiskit/qiskit) writes them. The measurements have to be at the end, and there can be no loops or conditions.
+`show`, `run`, `check` and `export` also read `.qasm` files in version 2 and 3, the way [Qiskit](https://github.com/Qiskit/qiskit) writes them. The measurements have to be at the end, and there can be no loops or conditions.
 
-## In your own program
+<h2></h2>
+
+### In your own program
 
 ```js
 import { load, simulate } from "./circuits/src/index.js";
@@ -98,14 +106,20 @@ const { counts } = simulate({ ...spec, shots: 5000 });
 console.log(counts);
 ```
 
-## On Qubera
+<h2></h2>
 
-[Qubera](https://qubera.network) is a decentralized compute network. Its Task API takes every `circuit.json` in this repository as the `parameters` of a simulation. The [SDK](https://github.com/quberanetwork/sdk) orders one from Python or JavaScript, and has a test server to try that on your own computer.
+### On Qubera
 
-## Tests
+[Qubera](https://qubera.network) is a decentralized compute network. Its simulator takes every `circuit.json` in this repository as it is. `check` tells you the same about a circuit of your own.
 
-`node --test` in this folder compares the simulator with results from Qiskit: for these circuits, for 60 random ones and for 16 programs that Qiskit wrote. It also runs every command on this page and on the pages of the circuits, and tries what those pages suggest.
+<h2></h2>
 
-## License
+### Tests
+
+`node --test` in this folder compares the simulator with results from Qiskit: for these circuits, for 60 random ones and for 18 programs that Qiskit wrote. It also runs every command on this page and on the pages of the circuits, and tries what those pages suggest.
+
+<h2></h2>
+
+### License
 
 [MIT](LICENSE). The Qubera name and logo are not part of it.
