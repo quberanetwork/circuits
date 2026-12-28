@@ -1,0 +1,229 @@
+// OpenQASM is the common file format for quantum circuits. This file writes OpenQASM 3 and reads versions 2 and 3.
+
+import { GATES } from "./rules.js";
+
+/** The circuit as an OpenQASM 3 program that measures every qubit at the end. */
+export function toQasm(spec) {
+  const lines = ["OPENQASM 3.0;", 'include "stdgates.inc";', `qubit[${spec.qubits}] q;`, `bit[${spec.qubits}] c;`];
+  for (const { g, q, a } of spec.circuit)
+    lines.push(`${g}${a?.length ? `(${a.map(String).join(", ")})` : ""} ${q.map((x) => `q[${x}]`).join(", ")};`);
+  lines.push("c = measure q;");
+  return `${lines.join("\n")}\n`;
+}
+
+const op = (g, q, a) => (a === undefined ? { g, q } : { g, q, a: [a] });
+const h = Math.PI / 2;
+
+/** cz with an angle: turns the state by `angle` when both qubits are 1. Exact up to a phase that nobody can measure. */
+const controlledPhase = (angle, a, b) => [
+  op("rz", [a], angle / 2), op("cx", [a, b]), op("rz", [b], -angle / 2), op("cx", [a, b]), op("rz", [b], angle / 2),
+];
+/** Turns qubit c around when a and b are both 1. */
+const toffoli = (a, b, c) => [
+  op("h", [c]), op("cx", [b, c]), op("tdg", [c]), op("cx", [a, c]), op("t", [c]), op("cx", [b, c]), op("tdg", [c]),
+  op("cx", [a, c]), op("t", [b]), op("t", [c]), op("h", [c]), op("cx", [a, b]), op("t", [a]), op("tdg", [b]), op("cx", [a, b]),
+];
+const general = (theta, phi, lambda, q) => [op("rz", [q], lambda), op("ry", [q], theta), op("rz", [q], phi)];
+
+/** Gates that other programs write often, as gates of the Task API. `n` is qubits, `p` is angles. */
+const TRANSLATED = {
+  id: { n: 1, p: 0, to: () => [] },
+  p: { n: 1, p: 1, to: ([l], [q]) => [op("rz", [q], l)] },
+  u1: { n: 1, p: 1, to: ([l], [q]) => [op("rz", [q], l)] },
+  u2: { n: 1, p: 2, to: ([f, l], [q]) => general(h, f, l, q) },
+  u3: { n: 1, p: 3, to: ([t, f, l], [q]) => general(t, f, l, q) },
+  u: { n: 1, p: 3, to: ([t, f, l], [q]) => general(t, f, l, q) },
+  U: { n: 1, p: 3, to: ([t, f, l], [q]) => general(t, f, l, q) },
+  sxdg: { n: 1, p: 0, to: (_, [q]) => [op("rx", [q], -h)] },
+  cy: { n: 2, p: 0, to: (_, [a, b]) => [op("sdg", [b]), op("cx", [a, b]), op("s", [b])] },
+  ch: { n: 2, p: 0, to: (_, [a, b]) => [op("ry", [b], Math.PI / 4), op("cz", [a, b]), op("ry", [b], -Math.PI / 4)] },
+  cp: { n: 2, p: 1, to: ([l], [a, b]) => controlledPhase(l, a, b) },
+  cu1: { n: 2, p: 1, to: ([l], [a, b]) => controlledPhase(l, a, b) },
+  crz: { n: 2, p: 1, to: ([l], [a, b]) => [op("rz", [b], l / 2), op("cx", [a, b]), op("rz", [b], -l / 2), op("cx", [a, b])] },
+  rzz: { n: 2, p: 1, to: ([l], [a, b]) => [op("cx", [a, b]), op("rz", [b], l), op("cx", [a, b])] },
+  ccx: { n: 3, p: 0, to: (_, [a, b, c]) => toffoli(a, b, c) },
+};
+
+/** The value of an angle such as `-3*pi/4`. `names` holds the angles of the own gate it stands in. */
+function value(text, names = {}) {
+  const parts = text.match(/\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?|[A-Za-zπτ_]\w*|[-+*/()]/g) ?? [];
+  const wrong = () => new SyntaxError(`cannot read the angle ${text.trim()}`);
+  if (parts.join("") !== text.replace(/\s+/g, "")) throw wrong();
+  let at = 0;
+  const sum = () => {
+    let left = product();
+    while (parts[at] === "+" || parts[at] === "-") left = parts[at++] === "+" ? left + product() : left - product();
+    return left;
+  };
+  const product = () => {
+    let left = signed();
+    while (parts[at] === "*" || parts[at] === "/") left = parts[at++] === "*" ? left * signed() : left / signed();
+    return left;
+  };
+  const signed = () => {
+    if (parts[at] === "-") return at++, -signed();
+    if (parts[at] === "+") return at++, signed();
+    return single();
+  };
+  const single = () => {
+    const part = parts[at++];
+    if (part === undefined) throw wrong();
+    if (part === "(") {
+      const inside = sum();
+      if (parts[at++] !== ")") throw wrong();
+      return inside;
+    }
+    if (Object.hasOwn(names, part)) return names[part];
+    if (part === "pi" || part === "π") return Math.PI;
+    if (part === "tau" || part === "τ") return 2 * Math.PI;
+    if (/^[\d.]/.test(part)) return Number(part);
+    throw wrong();
+  };
+  const result = sum();
+  if (at !== parts.length || !Number.isFinite(result)) throw wrong();
+  return result;
+}
+
+/** Splits on commas that are not between brackets. */
+function split(text) {
+  const parts = [];
+  let depth = 0;
+  let part = "";
+  for (const c of text) {
+    if (c === "(") depth++;
+    if (c === ")") depth--;
+    if (c === "," && depth === 0) parts.push(part), (part = "");
+    else part += c;
+  }
+  return part.trim() || parts.length ? [...parts, part] : [];
+}
+
+/** The statements of a program with the line on which each one starts. A block between braces stays in one piece. */
+function statements(source) {
+  const result = [];
+  let line = 1;
+  let first = 1;
+  let text = "";
+  let depth = 0;
+  const end = () => {
+    if (text.trim()) result.push({ line: first, text: text.trim().replace(/\s+/g, " ") });
+    text = "";
+  };
+  for (const c of source) {
+    if (!text.trim() && c.trim()) first = line;
+    if (c === "\n") line++;
+    if (c === "{") depth++;
+    if (c === "}") depth--;
+    if (c === ";" && depth === 0) end();
+    else {
+      text += c;
+      if (c === "}" && depth === 0) end();
+    }
+  }
+  end();
+  return result;
+}
+
+const NAME = "[A-Za-z_]\\w*";
+const GATE = new RegExp(`^(${NAME}) ?(\\(.*\\))? ?(${NAME}[^()]*)$`);
+const OWN_GATE = new RegExp(`^gate (${NAME}) ?(?:\\(([^)]*)\\))? ?([^{]*?) ?\\{(.*)\\}$`);
+const IGNORED = /^(OPENQASM [\d.]+|include ".*"|barrier\b.*|creg .*|bit ?(\[ ?\d+ ?\])? ?\w+)$/;
+
+/**
+ * Reads an OpenQASM 2 or 3 program into { qubits, circuit }. It takes qubits, gates, own gates, barriers and the
+ * measurements at the end. Anything else, such as a loop, is refused with the line it stands on.
+ */
+export function fromQasm(text) {
+  const source = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).replace(/\/\/[^\n]*/g, "");
+  const registers = new Map();
+  const own = new Map();
+  const measured = new Set();
+  const circuit = [];
+  let qubits = 0;
+  let line = 1;
+  const stop = (why) => {
+    throw new SyntaxError(`line ${line}: ${why}`);
+  };
+  const angle = (part, names) => {
+    try {
+      return value(part, names);
+    } catch (error) {
+      return stop(error.message);
+    }
+  };
+  /** The qubits that a name such as q or q[2] stands for. */
+  const find = (name) => {
+    const m = name.trim().match(new RegExp(`^(${NAME})\\s*(?:\\[\\s*(\\d+)\\s*\\])?$`));
+    const r = m && registers.get(m[1]);
+    if (!r) return stop(`no qubits with the name ${name.trim()}`);
+    if (m[2] === undefined) return Array.from({ length: r.size }, (_, i) => r.start + i);
+    if (Number(m[2]) >= r.size) return stop(`${name.trim()} does not exist`);
+    return [r.start + Number(m[2])];
+  };
+  /** Adds one gate. An own gate adds the gates it consists of. */
+  const add = (name, a, q, depth = 0) => {
+    if (circuit.length > 1_000_000 || depth > 50) stop(`${name} becomes too many gates`);
+    if (new Set(q).size !== q.length) stop(`${name} needs different qubits`);
+    const count = (n, angles) => {
+      if (q.length !== n) stop(`${name} needs ${n} qubit${n === 1 ? "" : "s"}`);
+      if (a.length !== angles) stop(`${name} has the wrong number of angles`);
+    };
+    const made = own.get(name);
+    if (made) {
+      count(made.qubits.length, made.angles.length);
+      const names = Object.fromEntries(made.angles.map((n, i) => [n, a[i]]));
+      for (const part of made.body) {
+        const operands = part.operands.map((n) => {
+          const at = made.qubits.indexOf(n);
+          return at < 0 ? stop(`${name} uses ${n}, which it does not have`) : q[at];
+        });
+        add(part.name, part.angles.map((x) => angle(x, names)), operands, depth + 1);
+      }
+    } else if (Object.hasOwn(GATES, name) || name === "CX") {
+      const gate = name === "CX" ? "cx" : name;
+      count(GATES[gate].qubits, GATES[gate].angles);
+      circuit.push(a.length ? { g: gate, q, a } : { g: gate, q });
+    } else if (Object.hasOwn(TRANSLATED, name)) {
+      count(TRANSLATED[name].n, TRANSLATED[name].p);
+      circuit.push(...TRANSLATED[name].to(a, q));
+    } else stop(`the gate ${name} is not one of the gates this program reads`);
+  };
+  /** Takes `rx(pi/2) q[0]` apart. */
+  const gate = (statement) => {
+    const m = statement.match(GATE);
+    if (!m) return stop(`cannot read ${statement.slice(0, 60)}`);
+    return { name: m[1], angles: split((m[2] ?? "()").slice(1, -1)), operands: split(m[3]).map((x) => x.trim()) };
+  };
+
+  for (const statement of statements(source)) {
+    line = statement.line;
+    const { text: words } = statement;
+    let m;
+    if (IGNORED.test(words)) continue;
+    if ((m = words.match(/^qreg (\w+) ?\[ ?(\d+) ?\]$/)) || (m = words.match(/^qubit ?(?:\[ ?(\d+) ?\])? ?(\w+)$/))) {
+      const [name, size] = words.startsWith("qreg") ? [m[1], Number(m[2])] : [m[2], Number(m[1] ?? 1)];
+      if (registers.has(name)) stop(`${name} exists already`);
+      registers.set(name, { start: qubits, size });
+      qubits += size;
+    } else if ((m = words.match(OWN_GATE))) {
+      const list = (part) => split(part ?? "").map((x) => x.trim());
+      const body = m[4].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith("barrier")).map(gate);
+      own.set(m[1], { angles: list(m[2]), qubits: list(m[3]), body });
+    } else if ((m = words.match(/^(?:.*= ?)?measure ([^>=]+?)(?: ?-> ?.*)?$/))) {
+      for (const q of find(m[1])) measured.add(q);
+    } else {
+      const { name, angles, operands } = gate(words);
+      const lists = operands.map(find);
+      const a = angles.map((x) => angle(x));
+      const times = Math.max(...lists.map((l) => l.length));
+      if (lists.some((l) => l.length !== times && l.length !== 1)) stop("these registers have different sizes");
+      for (let i = 0; i < times; i++) {
+        const q = lists.map((l) => l[l.length === 1 ? 0 : i]);
+        if (q.some((x) => measured.has(x))) stop("a gate after a measurement");
+        add(name, a, q);
+      }
+    }
+  }
+  if (!qubits) stop("there are no qubits");
+  return { qubits, circuit };
+}
