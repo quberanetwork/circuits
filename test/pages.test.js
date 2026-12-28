@@ -1,0 +1,87 @@
+// Runs every command on the pages of this repository and compares what it prints with what the page says.
+
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { CIRCUITS } from "../src/index.js";
+import { LIBRARY } from "../scripts/library.js";
+import { format } from "../src/format.js";
+
+const root = join(import.meta.dirname, "..");
+const page = (path) => readFileSync(join(root, path), "utf8").replaceAll("\r\n", "\n");
+
+/** An empty folder in which this repository is called circuits, as after git clone. */
+function folder() {
+  const empty = mkdtempSync(join(tmpdir(), "circuits-"));
+  symlinkSync(root, join(empty, "circuits"), "junction");
+  return empty;
+}
+const run = (command, cwd) => {
+  const [program, ...words] = command.split(" ");
+  assert.equal(program, "node", command);
+  return execFileSync(process.execPath, words, {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, NO_COLOR: "1" },
+  });
+};
+/** Every command in the console blocks of a page, with the text that has to come out. */
+const examples = (text) =>
+  [...text.matchAll(/```console\n([\s\S]*?)```/g)].flatMap(([, block]) =>
+    block.split(/^\$ /m).slice(1).map((part) => {
+      const [command, ...lines] = part.trimEnd().split("\n");
+      return { command, output: lines.join("\n") };
+    }),
+  );
+
+test("the page of every circuit shows what its command prints", () => {
+  const cwd = folder();
+  assert.deepEqual(readdirSync(join(root, "circuits")).filter((n) => !n.startsWith(".")).sort(), Object.keys(CIRCUITS).sort());
+  for (const name of Object.keys(CIRCUITS)) {
+    const found = examples(page(`circuits/${name}/README.md`));
+    assert.equal(found.length, 1, name);
+    assert.equal(found[0].command, `node circuits run ${name} --seed 1`);
+    assert.equal(run(found[0].command, cwd).trimEnd(), found[0].output, name);
+  }
+});
+
+test("the first page shows what its commands print", () => {
+  const cwd = folder();
+  const text = page("README.md");
+  writeFileSync(join(cwd, "mine.json"), text.match(/```json\n([\s\S]*?)```/)[1]);
+  const found = examples(text);
+  assert.equal(found.length, 3);
+  for (const { command, output } of found) assert.equal(run(command, cwd).trimEnd(), output, command);
+  writeFileSync(join(cwd, "mine.mjs"), text.match(/```js\n([\s\S]*?)```/)[1]);
+  assert.match(run("node mine.mjs", cwd), /'00': 2\d\d\d/);
+  writeFileSync(join(cwd, "bell.qasm"), run("node circuits export bell", cwd));
+  assert.equal(run("node circuits check bell.qasm", cwd), "Valid: 2 qubits, 2 gates.\n");
+});
+
+test("the first page lists every circuit", () => {
+  const rows = [...page("README.md").matchAll(/^\| \[(.+?)\]\(circuits\/(.+?)\) \| (.+?) \|$/gm)].map((m) => [m[1], m[3]]);
+  assert.deepEqual(rows, Object.entries(CIRCUITS));
+});
+
+test("circuit.json holds what scripts/library.js writes", () => {
+  for (const [name, { qubits, circuit }] of Object.entries(LIBRARY)) {
+    const { shots } = JSON.parse(page(`circuits/${name}/circuit.json`));
+    assert.equal(page(`circuits/${name}/circuit.json`), format({ qubits, shots, circuit }), name);
+  }
+});
+
+test("a mistake gives one clear line and exit code 1", () => {
+  const cwd = folder();
+  for (const [command, reason] of [
+    ["node circuits run nothing", /no circuit or file with the name nothing/],
+    ["node circuits run", /Which circuit/],
+    ["node circuits fly", /no command fly/],
+    ["node circuits run bell --shots many", /--shots needs a whole number/],
+    ["node circuits run bell --shots 0", /shots: must be a whole number from 1/],
+  ])
+    assert.throws(() => run(command, cwd), (error) => error.status === 1 && reason.test(error.stderr) && !/ {4}at /.test(error.stderr));
+});
