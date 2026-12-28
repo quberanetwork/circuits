@@ -1,13 +1,6 @@
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/images/cover-dark.webp">
-  <img alt="Gold instrument with three rings and an arrow, the sphere on which one qubit is drawn" src=".github/images/cover-light.webp" width="100%">
-</picture>
-</p>
-
 # Circuits
 
-Quantum circuits with their explanation, and a simulator to run them on your own computer. There is nothing to install: you need [Node.js](https://nodejs.org) 20 or newer, and git.
+Thirteen quantum circuits with explanations, from a coin flip to a hydrogen molecule, and a simulator to run them on your own computer. All you need is [Node.js](https://nodejs.org) 20 or newer and git.
 
 ```sh
 git clone https://github.com/quberanetwork/circuits

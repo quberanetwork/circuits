@@ -1,7 +1,7 @@
 {
   "name": "qubera-circuits",
   "version": "0.1.0",
-  "description": "Quantum circuits with their explanation, and a simulator to run them",
+  "description": "Quantum circuits with explanations, and a simulator to run them",
   "license": "MIT",
   "type": "module",
   "main": "./cli.js",
