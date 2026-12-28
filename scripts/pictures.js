@@ -3,11 +3,10 @@
 
 import { writeFileSync } from "node:fs";
 import { angleText, symbols } from "../src/draw.js";
-import { label, probabilities } from "../src/simulator.js";
 import { LIBRARY } from "./library.js";
 
 // The picture brings its own background, so it reads the same on a light and on a dark page.
-const COLOURS = { ground: "#1E1710", wire: "#8A6D3B", edge: "#E7C87D", fill: "#2F2519", text: "#FFF4D6", quiet: "#C9A968", bar: "#E0B955" };
+const COLOURS = { ground: "#1E1710", wire: "#8A6D3B", edge: "#E7C87D", fill: "#2F2519", text: "#FFF4D6", quiet: "#C9A968" };
 const FONT = `font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"`;
 const ROW = 58;
 const BOX = 40;
@@ -119,25 +118,7 @@ function picture(name) {
       if (item.error) text(cx, y(item.q[0]) + BOX / 2 + 14, "error", 11.5, c.quiet, 400);
     }
   }
-  // The outcomes, as bars, when there are few of them.
-  const chance = [...probabilities(spec)].map((p, i) => [label(i, spec.qubits), p]).filter(([, p]) => p > 1e-6);
-  let width = end + 14;
-  if (chance.length <= 8) {
-    const start = end + 40;
-    const longest = 130;
-    const line = Math.min(34, (height - 24) / chance.length);
-    const top = height / 2 - (line * chance.length) / 2 + line / 2;
-    const keys = spec.qubits * 9.2 + 12;
-    chance.forEach(([key, p], i) => {
-      const cy = top + i * line;
-      out.push(`<text x="${start}" y="${cy + 5}" font-size="14.5" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" fill="${c.text}">${key}</text>`);
-      const w = Math.max(3, longest * p);
-      out.push(`<path d="${plate(start + keys, cy - 8, Math.max(w, 9), 16, w > 12 ? 4 : 2)}" fill="${c.bar}"/>`);
-      out.push(`<text x="${start + keys + Math.max(w, 9) + 9}" y="${cy + 4.5}" font-size="13" fill="${c.quiet}">${p > 0.9995 ? "100%" : `${(100 * p).toFixed(p < 0.1 ? 1 : 0)}%`}</text>`);
-    });
-    width = start + keys + longest + 52;
-  }
-  const wide = Math.ceil(width) + 2 * SPACE;
+  const wide = Math.ceil(end) + 2 * SPACE;
   const high = height + SPACE;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" viewBox="0 0 ${wide} ${high}" fill="none" ${FONT}>\n<rect width="${wide}" height="${high}" rx="12" fill="${c.ground}"/>\n<g transform="translate(${SPACE} ${SPACE / 2})">\n${out.join("\n")}\n</g>\n</svg>\n`;
 }

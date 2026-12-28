@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="208" viewBox="0 0 820 208" fill="none" font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<rect width="820" height="208" rx="12" fill="#1E1710"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="559" height="208" viewBox="0 0 559 208" fill="none" font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="559" height="208" rx="12" fill="#1E1710"/>
 <g transform="translate(24 12)">
 <text x="32" y="39" text-anchor="end" font-size="14" fill="#C9A968">q0</text>
 <path d="M44 34H510.4" stroke="#8A6D3B" stroke-width="1.5"/>
@@ -29,11 +29,5 @@
 <circle cx="468.4" cy="92" r="5.5" fill="#E7C87D"/>
 <circle cx="468.4" cy="150" r="5.5" fill="#E7C87D"/>
 <circle cx="468.4" cy="34" r="12" fill="#2F2519" stroke="#E7C87D" stroke-width="1.5"/><path d="M456.4 34H480.4M468.4 22V46" stroke="#E7C87D" stroke-width="1.5"/>
-<text x="550.4" y="80" font-size="14.5" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" fill="#FFF4D6">110</text>
-<path d="M594 67H618.5L622.5 71V79L618.5 83H594L590 79V71Z" fill="#E0B955"/>
-<text x="631.5" y="79.5" font-size="13" fill="#C9A968">25%</text>
-<text x="550.4" y="114" font-size="14.5" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" fill="#FFF4D6">111</text>
-<path d="M594 101H683.5000000000001L687.5000000000001 105V113L683.5000000000001 117H594L590 113V105Z" fill="#E0B955"/>
-<text x="696.5000000000001" y="113.5" font-size="13" fill="#C9A968">75%</text>
 </g>
 </svg>
