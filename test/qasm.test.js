@@ -51,7 +51,10 @@ test("a gate that the Task API does not have does what OpenQASM says it does", (
   // Qubit 0 decides whether the matrix works on qubit 1. Qubit 0 is the last bit of a position.
   const controlled = (m) => [0, 1, 2, 3].map((to) => [0, 1, 2, 3].map((from) =>
     (to & 1) !== (from & 1) ? [0, 0] : from & 1 ? m[to >> 1][from >> 1] : [Number(to === from), 0]));
-  const [a, b, c] = [0.7, -1.9, 2.6];
+  const [a, b, c, d] = [0.7, -1.9, 2.6, 1.3];
+  const rx = (t) => [[[cos(t / 2), 0], [0, -sin(t / 2)]], [[0, -sin(t / 2)], [cos(t / 2), 0]]];
+  /** A gate that only moves outcomes: `to` says where each of them goes. */
+  const moves = (qubits, to) => real(Array.from({ length: 1 << qubits }, (_, x) => Array.from({ length: 1 << qubits }, (_, from) => Number(x === to(from)))));
   const gates = {
     id: real([[1, 0], [0, 1]]),
     [`p(${a})`]: turn(a), [`u1(${a})`]: turn(a), [`u2(${a}, ${b})`]: u(PI / 2, a, b),
@@ -60,7 +63,13 @@ test("a gate that the Task API does not have does what OpenQASM says it does", (
     cy: controlled([[[0, 0], [0, -1]], [[0, 1], [0, 0]]]), ch: controlled(h),
     [`cp(${a})`]: controlled(turn(a)), [`cu1(${a})`]: controlled(turn(a)), [`crz(${a})`]: controlled(rz(a)),
     [`rzz(${a})`]: [0, 1, 2, 3].map((to) => [0, 1, 2, 3].map((from) => (to !== from ? [0, 0] : i(to === 0 || to === 3 ? -a / 2 : a / 2)))),
-    ccx: real(Array.from({ length: 8 }, (_, to) => Array.from({ length: 8 }, (_, from) => Number(to === ((from & 3) === 3 ? from ^ 4 : from))))),
+    [`phase(${a})`]: turn(a), [`u0(${a})`]: real([[1, 0], [0, 1]]), [`cphase(${a})`]: controlled(turn(a)),
+    [`crx(${a})`]: controlled(rx(a)), [`cry(${a})`]: controlled(u(a, 0, 0)), csx: controlled([[[0.5, 0.5], [0.5, -0.5]], [[0.5, -0.5], [0.5, 0.5]]]),
+    [`cu3(${a}, ${b}, ${c})`]: controlled(u(a, b, c)),
+    [`cu(${a}, ${b}, ${c}, ${d})`]: controlled(u(a, b, c).map((row) => row.map((x) => times(x, i(d))))),
+    [`rxx(${a})`]: [0, 1, 2, 3].map((to) => [0, 1, 2, 3].map((from) => (to === from ? [cos(a / 2), 0] : to === 3 - from ? [0, -sin(a / 2)] : [0, 0]))),
+    ccx: moves(3, (x) => ((x & 3) === 3 ? x ^ 4 : x)), c3x: moves(4, (x) => ((x & 7) === 7 ? x ^ 8 : x)), c4x: moves(5, (x) => ((x & 15) === 15 ? x ^ 16 : x)),
+    cswap: moves(3, (x) => (x === 3 ? 5 : x === 5 ? 3 : x)),
   };
   for (const [gate, wanted] of Object.entries(gates)) {
     const qubits = Math.log2(wanted.length);

@@ -23,9 +23,30 @@ const toffoli = (a, b, c) => [
   op("h", [c]), op("cx", [b, c]), op("tdg", [c]), op("cx", [a, c]), op("t", [c]), op("cx", [b, c]), op("tdg", [c]),
   op("cx", [a, c]), op("t", [b]), op("t", [c]), op("h", [c]), op("cx", [a, b]), op("t", [a]), op("tdg", [b]), op("cx", [a, b]),
 ];
+/** Turns the state by `angle` when every qubit in `q` is 1: a turn for each group of qubits that holds an odd number of ones. */
+const allOnes = (angle, q) => {
+  const gates = [];
+  for (let group = 1; group < 1 << q.length; group++) {
+    const rest = q.filter((_, i) => (group >> i) & 1);
+    const last = rest.pop();
+    const meet = rest.map((x) => op("cx", [x, last]));
+    gates.push(...meet, op("rz", [last], (rest.length % 2 ? -angle : angle) / 2 ** (q.length - 1)), ...meet);
+  }
+  return gates;
+};
 const general = (theta, phi, lambda, q) => [op("rz", [q], lambda), op("ry", [q], theta), op("rz", [q], phi)];
 
-/** Gates that other programs write often, as gates of the Task API. `n` is qubits, `p` is angles. */
+/** `general` on qubit b when qubit a is 1. */
+const controlledGeneral = (theta, phi, lambda, a, b) => [
+  op("rz", [a], (lambda + phi) / 2), op("rz", [b], (lambda - phi) / 2), op("cx", [a, b]),
+  ...general(-theta / 2, 0, -(phi + lambda) / 2, b), op("cx", [a, b]), ...general(theta / 2, phi, 0, b),
+];
+/** `gates` between two H gates on each qubit in `q`. */
+const between = (q, gates) => [...q.map((x) => op("h", [x])), ...gates, ...q.map((x) => op("h", [x]))];
+/** Turns qubit c by an eighth at a time, with a cx from each qubit in `from` in between. */
+const eighths = (from, c) => from.flatMap((x, i) => [op(i % 2 ? "tdg" : "t", [c]), op("cx", [x, c])]);
+
+/** The other gates in the standard files of OpenQASM and Qiskit, as gates of the Task API. `n` is qubits, `p` is angles. */
 const TRANSLATED = {
   id: { n: 1, p: 0, to: () => [] },
   p: { n: 1, p: 1, to: ([l], [q]) => [op("rz", [q], l)] },
@@ -41,8 +62,26 @@ const TRANSLATED = {
   cu1: { n: 2, p: 1, to: ([l], [a, b]) => controlledPhase(l, a, b) },
   crz: { n: 2, p: 1, to: ([l], [a, b]) => [op("rz", [b], l / 2), op("cx", [a, b]), op("rz", [b], -l / 2), op("cx", [a, b])] },
   rzz: { n: 2, p: 1, to: ([l], [a, b]) => [op("cx", [a, b]), op("rz", [b], l), op("cx", [a, b])] },
+  crx: { n: 2, p: 1, to: ([l], [a, b]) => between([b], TRANSLATED.crz.to([l], [a, b])) },
+  cry: { n: 2, p: 1, to: ([l], [a, b]) => [op("ry", [b], l / 2), op("cx", [a, b]), op("ry", [b], -l / 2), op("cx", [a, b])] },
+  csx: { n: 2, p: 0, to: (_, [a, b]) => between([b], controlledPhase(h, a, b)) },
+  cu3: { n: 2, p: 3, to: ([t, f, l], [a, b]) => controlledGeneral(t, f, l, a, b) },
+  cu: { n: 2, p: 4, to: ([t, f, l, g], [a, b]) => [op("rz", [a], g), ...controlledGeneral(t, f, l, a, b)] },
+  rxx: { n: 2, p: 1, to: ([l], q) => between(q, TRANSLATED.rzz.to([l], q)) },
   ccx: { n: 3, p: 0, to: (_, [a, b, c]) => toffoli(a, b, c) },
+  cswap: { n: 3, p: 0, to: (_, [a, b, c]) => [op("cx", [c, b]), ...toffoli(a, b, c), op("cx", [c, b])] },
+  rccx: { n: 3, p: 0, to: (_, [a, b, c]) => between([c], [...eighths([b, a, b], c), op("tdg", [c])]) },
+  rc3x: { n: 4, p: 0, to: (_, [a, b, c, d]) => {
+    const end = between([d], [...eighths([c], d), op("tdg", [d])]);
+    return [...end, op("cx", [a, d]), ...eighths([b, a, b], d), op("tdg", [d]), ...end];
+  } },
+  c3x: { n: 4, p: 0, to: (_, q) => between([q[3]], allOnes(Math.PI, q)) },
+  c3sqrtx: { n: 4, p: 0, to: (_, q) => between([q[3]], allOnes(h, q)) },
+  c4x: { n: 5, p: 0, to: (_, q) => between([q[4]], allOnes(Math.PI, q)) },
+  u0: { n: 1, p: 1, to: () => [] },
 };
+TRANSLATED.phase = TRANSLATED.p;
+TRANSLATED.cphase = TRANSLATED.cp;
 
 /** The value of an angle such as `-3*pi/4`. `names` holds the angles of the own gate it stands in. */
 function value(text, names = {}) {
