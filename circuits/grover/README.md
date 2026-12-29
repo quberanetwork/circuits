@@ -33,4 +33,4 @@ For eight answers that is π/4 × √8 ≈ 2.2, so this circuit does two rounds.
 
 For a million answers it is π/4 × √1,000,000 ≈ 785 rounds, while trying them one by one takes about 500,000 tries on average. After 1,570 rounds the right answer is almost never found. The formula is in [search.js](../../src/search.js), and [grover.test.js](../../test/grover.test.js) checks it by going through all million answers.
 
-**Try:** in `circuits/scripts/library.js`, change both `x(1)` on the `const mark` line to `x(2)`. Then `node circuits/scripts/library.js grover` writes the new `circuit.json`, and 011 comes out in about 95% of the runs.
+**Try:** in `circuits/scripts/library.js`, change both `x(1)` calls on the `const mark` line to `x(2)`. Then `node circuits/scripts/library.js grover` writes the new `circuit.json`, and 011 comes out in about 95% of the runs.
