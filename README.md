@@ -84,12 +84,6 @@ node circuits export bell > bell.qasm
 
 <h2></h2>
 
-### On Qubera
-
-[Qubera](https://qubera.network) is a decentralized compute network. The `circuit.json` files here use the format of its quantum simulator, and `node circuits check mine.json` checks your own circuit against it.
-
-<h2></h2>
-
 ### License
 
 © 2026 Qubera. Licensed under the [GNU General Public License](LICENSE), version 3 or later.

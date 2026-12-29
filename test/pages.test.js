@@ -61,7 +61,6 @@ test("the first page shows what its commands print", () => {
   const found = examples(text);
   assert.equal(found.length, 3);
   for (const { command, output } of found) assert.equal(run(command, cwd).trimEnd(), output, command);
-  assert.ok(text.includes("`node circuits check mine.json`"));
   assert.equal(run("node circuits check mine.json", cwd), "Valid: 3 qubits, 3 gates.\n");
   assert.ok(text.includes("\nnode circuits export bell > bell.qasm\n"));
   writeFileSync(join(cwd, "bell.qasm"), run("node circuits export bell", cwd));
