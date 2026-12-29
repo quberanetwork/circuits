@@ -68,5 +68,5 @@ test("qubit 0 is the rightmost character", () => {
 
 test("a circuit that is too large for this simulator is refused before it takes any memory", () => {
   const circuit = [{ g: "h", q: [0] }];
-  assert.throws(() => simulate({ qubits: MAX_QUBITS + 1, circuit }), /27 qubits, and this simulator takes up to 26/);
+  assert.throws(() => simulate({ qubits: MAX_QUBITS + 1, circuit }), /27 qubits\. The limit is 26/);
 });

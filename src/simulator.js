@@ -80,7 +80,7 @@ export function amplitudes(spec) {
   const wrong = problems(spec);
   if (wrong.length) throw new TypeError(wrong.map((w) => `${w.path}: ${w.message}`).join("\n"));
   if (spec.qubits > MAX_QUBITS)
-    throw new RangeError(`This circuit has ${spec.qubits} qubits, and this simulator takes up to ${MAX_QUBITS}`);
+    throw new RangeError(`This circuit has ${spec.qubits} qubits. The limit is ${MAX_QUBITS}.`);
   const re = new Float64Array(2 ** spec.qubits);
   const im = new Float64Array(2 ** spec.qubits);
   re[0] = 1;

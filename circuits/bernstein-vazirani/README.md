@@ -13,6 +13,6 @@ The hidden number is 10110.
 
 **How to read it:** the first character is qubit 5, a helper. The other five are the hidden number.
 
-**Why:** after the first H gates the circuit holds all 32 possible questions, each with an [arrow](../interference). Each 1 in the hidden number is a CX gate, from its qubit to the helper. The helper has opposite arrows for 0 and 1. A flip swaps them and reverses the arrow of the question. An odd number of flips leaves it reversed, and the last H gates turn that pattern into the number.
+**Why:** after the first H gates the circuit holds all 32 possible questions, each with an [arrow](../interference). Each 1 in the hidden number is a CX gate. When a question has a 1 there too, the gate flips the helper. An X and an H gate prepare the helper, so that each flip reverses the arrow of that question. An even count leaves the arrow as it was, an odd count reverses it. The last H gates turn that pattern into the number.
 
-**Try:** in `circuit.json`, add `{ "g": "cx", "q": [0, 5] }` after the other CX gates. The hidden number is now 10111.
+**Try:** in [`circuit.json`](circuit.json), add `{ "g": "cx", "q": [0, 5] }` after the other CX gates. The hidden number is now 10111.

@@ -14,4 +14,4 @@ Leave out `--seed 1` and you get a new draw every time.
 
 **Why:** on a quantum computer the outcome is random by nature. This simulator calculates its random numbers from the seed, so the same seed gives the same counts.
 
-**Try:** in `circuit.json`, set `qubits` to 8 and add an H gate for each of the qubits 1 to 7. Then `node circuits run coin --shots 1` gives a random number from 0 to 255, in binary.
+**Try:** in [`circuit.json`](circuit.json), set `qubits` to 8 and add an H gate for each of the qubits 1 to 7. Then `node circuits run coin --shots 1` runs it once and gives a random number from 0 to 255, in binary.

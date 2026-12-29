@@ -17,8 +17,8 @@ The energy is -1.137 hartree.
 The exact answer is -1.137.
 ```
 
-**How to read it:** the energy is in hartree, a unit used in quantum chemistry. Exact means exact for this model. In the same model, two separate hydrogen atoms have -0.933, so it takes 0.204 to pull the molecule apart.
+**How to read it:** the character on the left is qubit 2, which picks the measurement. The other two are the result. The energy is in hartree, a unit used in quantum chemistry. Exact means exact for this model. In the same model, two separate hydrogen atoms have -0.933, so it takes 0.204 to pull the molecule apart.
 
-**Why:** the first three gates make the state with the lowest energy. Estimating that energy takes two kinds of measurement, and qubit 2 is a coin that picks one in each of the 100,000 runs. [readings.js](../../src/readings.js) weights the results and adds them up. The weights are for two atoms 0.0735 nanometres apart. They were calculated with STO-3G, a standard set of simple shapes for electron clouds.
+**Why:** the first three gates make the state with the lowest energy. Part of that energy can be read directly, and part only after an H gate on both qubits. Qubit 2 is a coin that picks one of the two in each of the 100,000 runs: 0 is direct, 1 is after the H gates. [readings.js](../../src/readings.js) multiplies each result by a fixed number and adds everything up. The numbers are for two atoms 0.0735 nanometres apart. They were calculated with STO-3G, a standard set of simple shapes for electron clouds.
 
-**Try:** in `circuit.json`, change the angle -0.223536998 to 0, and the energy rises to about -1.117. Trying many angles and keeping the lowest energy is a method called VQE.
+**Try:** in [`circuit.json`](circuit.json), change the angle -0.223536998 to 0, and the energy rises to about -1.117. Trying many angles and keeping the lowest energy is a method called VQE.

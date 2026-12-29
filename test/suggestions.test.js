@@ -60,6 +60,12 @@ test("ghz: the chain goes on to 20 qubits", () => {
   assert.deepEqual(Object.keys(run(spec)).sort(), ["0".repeat(20), "1".repeat(20)]);
 });
 
+test("ghz: the gates after a flip pass it on", () => {
+  const spec = copy("ghz");
+  spec.circuit.splice(4, 0, { g: "x", q: [3] });
+  assert.deepEqual(Object.keys(run(spec)).sort(), ["00111", "11000"]);
+});
+
 test("chsh: the eight outcomes in the list are the wins, together 85% of the runs", () => {
   const counts = run(copy("chsh"));
   const wins = Object.keys(counts).filter(([b, a, second, first]) => (first === second) === !(a === "1" && b === "1"));
@@ -111,6 +117,12 @@ test("bernstein-vazirani: other CX gates hide another number", () => {
 test("phase-estimation: an angle between two numbers gives the nearest one in about 68% of the runs", async () => {
   const { readAngle } = await import("../scripts/library.js");
   near(share(run({ qubits: 5, circuit: readAngle(1 / 3) }, 100_000), (key) => key.slice(1) === "0101"), 0.68, 0.01);
+});
+
+test("phase-estimation: every number of sixteenths is read exactly", async () => {
+  const { readAngle } = await import("../scripts/library.js");
+  for (let n = 0; n < 16; n++)
+    assert.deepEqual(Object.keys(run({ qubits: 5, circuit: readAngle(n / 16) })), [`1${n.toString(2).padStart(4, "0")}`]);
 });
 
 test("maxcut: without the last Compare and Mix the right answers still lead, with wrong ones next to them", () => {

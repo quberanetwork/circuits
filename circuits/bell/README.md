@@ -12,4 +12,4 @@ $ node circuits run bell --seed 1
 
 **Why:** the H gate makes qubit 0 a fair coin. The next gate, CX, flips qubit 1 when qubit 0 is 1. From then on the two qubits share one state, made of 00 and 11 in equal parts. One coin toss, written down twice, looks the same. The [CHSH test](../chsh) shows the difference.
 
-**Try:** in `circuit.json`, add `{ "g": "x", "q": [1] }` at the end of the list. This gate flips qubit 1, so the two now always differ and you get 01 and 10.
+**Try:** in [`circuit.json`](circuit.json), add `{ "g": "x", "q": [1] }` at the end of the list. This gate flips qubit 1, so the two now always differ and you get 01 and 10.

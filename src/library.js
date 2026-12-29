@@ -20,7 +20,7 @@ export const CIRCUITS = {
   "bit-flip-code": "One error, found and repaired",
   "bernstein-vazirani": "Five hidden bits, found with one question",
   grover: "One of eight answers, found in two rounds 95% of the time",
-  "phase-estimation": "How far a gate turns, read as a number",
+  "phase-estimation": "A gate's angle, read as a number",
   maxcut: "Six people at a round table, in two teams",
   ising: "Eight small magnets in a sideways field",
   hydrogen: "Energy of a hydrogen molecule",

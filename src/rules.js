@@ -77,7 +77,7 @@ export function problems(spec) {
     if (!Array.isArray(op.q) || op.q.length !== gate.qubits) say(`${path}.q`, `${op.g} needs ${many(gate.qubits, "qubit")}`);
     else if (op.q.some((q) => !whole(q, 0, (spec.qubits ?? 1) - 1)))
       say(`${path}.q`, `must be qubit numbers from 0 to ${(spec.qubits ?? 1) - 1}`);
-    else if (new Set(op.q).size !== op.q.length) say(`${path}.q`, `${op.g} needs two different qubits`);
+    else if (new Set(op.q).size !== op.q.length) say(`${path}.q`, `${op.g} needs 2 different qubits`);
     const angles = op.a ?? [];
     if (!Array.isArray(angles) || angles.length !== gate.angles)
       say(`${path}.a`, gate.angles ? `${op.g} needs ${many(gate.angles, "angle")}` : `${op.g} has no angle`);

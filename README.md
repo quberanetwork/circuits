@@ -34,7 +34,7 @@ The first ones are the easiest. Every page ends with a change to try.
 | [bit-flip-code](circuits/bit-flip-code) | One error, found and repaired |
 | [bernstein-vazirani](circuits/bernstein-vazirani) | Five hidden bits, found with one question |
 | [grover](circuits/grover) | One of eight answers, found in two rounds 95% of the time |
-| [phase-estimation](circuits/phase-estimation) | How far a gate turns, read as a number |
+| [phase-estimation](circuits/phase-estimation) | A gate's angle, read as a number |
 | [maxcut](circuits/maxcut) | Six people at a round table, in two teams |
 | [ising](circuits/ising) | Eight small magnets in a sideways field |
 | [hydrogen](circuits/hydrogen) | Energy of a hydrogen molecule |
@@ -73,7 +73,7 @@ $ node circuits run mine.json --seed 1
 111  131  ━━━━━
 ```
 
-In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
+In the drawing, the dot and the plus are the cx gate. In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
 
 OpenQASM is a common file format for quantum circuits. The simulator reads versions 2 and 3: put the measurements at the end, and leave out loops and conditions. [Qiskit](https://github.com/Qiskit/qiskit) and other programs use this format too. This command writes the Bell circuit in OpenQASM 3:
 

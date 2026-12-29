@@ -19,8 +19,8 @@ Qubit 2 is 1 in 74.8% of runs.
 Qubit 0 started with 75.0%.
 ```
 
-**How to read it:** qubit 2 is the character on the left. Qubits 0 and 1 are fair coins by then: the state has left qubit 0.
+**How to read it:** qubit 2 is the character on the left. The state has moved there, and qubits 0 and 1 are left as fair coins.
 
-**Why:** qubits 1 and 2 form a Bell pair. The next two gates connect qubits 0 and 1. The last two use their values to correct the state on qubit 2. In 2012 physicists did this [over 143 kilometres](https://arxiv.org/abs/1205.3909). They measured on La Palma, sent the outcome to Tenerife and corrected the state there.
+**Why:** qubits 1 and 2 form a Bell pair. A CX gate links qubits 0 and 1, and an H gate follows on qubit 0. The last two gates use qubits 0 and 1 to correct the state on qubit 2. In 2012 physicists did this [over 143 kilometres](https://arxiv.org/abs/1205.3909). They measured on La Palma, sent the outcome to Tenerife and corrected the state there.
 
-**Try:** in `circuit.json`, change the angle of the first gate. Both percentages change with it.
+**Try:** in [`circuit.json`](circuit.json), change the angle of the first gate. Both percentages change with it.

@@ -92,7 +92,7 @@ test("the example in src/index.js runs in your own program", () => {
 
 test("every page names the file to change", () => {
   for (const name of Object.keys(CIRCUITS))
-    assert.match(page(`circuits/${name}/README.md`), /^\*\*Try:\*\* in `(circuit\.json|circuits\/scripts\/library\.js)`, /m, name);
+    assert.match(page(`circuits/${name}/README.md`), /^\*\*Try:\*\* in \[`(circuit\.json`\]\(circuit\.json|circuits\/scripts\/library\.js`\]\(\.\.\/\.\.\/scripts\/library\.js)\), /m, name);
 });
 
 test("the first page lists every circuit", () => {
