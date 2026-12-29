@@ -86,4 +86,4 @@ node circuits export bell > bell.qasm
 
 ### License
 
-© 2026 Qubera. Licensed under the [GNU General Public License](LICENSE), version 3 or later.
+© 2026 Qubera. Licensed under the [GNU Affero General Public License](LICENSE), version 3 or later.

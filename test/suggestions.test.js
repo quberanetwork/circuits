@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Qubera
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Every page ends with something to try. These tests do it, and see what the page says you will see.
 
