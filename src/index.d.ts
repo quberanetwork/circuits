@@ -34,7 +34,7 @@ export declare function amplitudes(circuit: Circuit): { re: Float64Array; im: Fl
 /** After how many rounds a quantum search has to stop, with one right answer among this many. */
 export declare function whenToStop(answers: number): number;
 /** The chance that the right answer comes out after a number of rounds. */
-export declare function chanceAfter(rounds: number, answers: number): number;
+export declare function chance(rounds: number, answers: number): number;
 
 /** Everything that is wrong with a circuit. An empty list means that the Task API accepts it. */
 export declare function problems(circuit: unknown): { path: string; message: string }[];

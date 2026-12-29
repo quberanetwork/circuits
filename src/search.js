@@ -3,21 +3,21 @@
 
 const { PI, asin, floor, sin, sqrt } = Math;
 
-// Every round brings a quantum search closer to
-// the right answer, and later past it. Pi tells
-// after how many rounds it has to stop.
+// Pi tells a quantum search when to
+// stop: after π/4 × √answers rounds.
 export function whenToStop(answers) {
-  return floor((PI / 4) * sqrt(answers));
+  return floor(PI / 4 * sqrt(answers));
 }
 
-// The chance that the right answer comes out.
-// It goes up until then, and down after that.
-export function chanceAfter(rounds, answers) {
-  const turn = asin(1 / sqrt(answers));
-  return sin((2 * rounds + 1) * turn) ** 2;
+// The chance of the right answer grows
+// until that round, and then shrinks.
+export function chance(rounds, answers) {
+  const angle = asin(1 / sqrt(answers));
+  const turns = 2 * rounds + 1;
+  return sin(turns * angle) ** 2;
 }
 
 // One right answer among a million:
-//   whenToStop(1_000_000)          785 rounds
-//   chanceAfter(785, 1_000_000)    99.999996%
-//   chanceAfter(1570, 1_000_000)   0.000035%
+//   whenToStop(1_000_000)    785 rounds
+//   chance(785, 1_000_000)   99.999996%
+//   chance(1570, 1_000_000)  0.000035%
