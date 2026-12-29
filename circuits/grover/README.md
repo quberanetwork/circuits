@@ -27,10 +27,10 @@ $ node circuits run grover --seed 1
 For eight answers it is π/4 × √8 ≈ 2.2, so this circuit does two rounds. This is how often 101 comes out in 1,000 runs:
 
 ```text
-1 round   ━━━━━━━━━━━━━━━━━     790
-2 rounds  ━━━━━━━━━━━━━━━━━━━━  952
-3 rounds  ━━━━━━━               319
-4 rounds  ━                       9
+1 round   790  ━━━━━━━━━━━━
+2 rounds  952  ━━━━━━━━━━━━━━
+3 rounds  319  ━━━━━
+4 rounds    9  ━
 ```
 
 For a million answers it is π/4 × √1,000,000 ≈ 785 rounds, while trying them one by one takes about 500,000 tries on average. After 1,570 rounds the right answer is almost never found. [grover.test.js](../../test/grover.test.js) checks the counts and both round numbers, 785 and 1,570.

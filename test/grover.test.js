@@ -56,6 +56,6 @@ test("the circuit in this repository is the start and two of these rounds", () =
 
 test("the page of this search shows the same counts", () => {
   const page = readFileSync(new URL("../circuits/grover/README.md", import.meta.url), "utf8");
-  const shown = [...page.matchAll(/^(\d) rounds? +━+ +(\d+)$/gm)].map(([, rounds, times]) => [Number(rounds), Number(times)]);
+  const shown = [...page.matchAll(/^(\d) rounds? +(\d+) +━+$/gm)].map(([, rounds, times]) => [Number(rounds), Number(times)]);
   assert.deepEqual(shown, [1, 2, 3, 4].map((rounds) => [rounds, simulate(search(rounds)).counts["101"]]));
 });
