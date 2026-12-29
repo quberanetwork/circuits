@@ -75,7 +75,7 @@ $ node circuits run mine.json --seed 1
 
 In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
 
-The simulator also reads OpenQASM, the common file format for quantum circuits, in versions 2 and 3. Put the measurements at the end, and leave out loops and conditions. [Qiskit](https://github.com/Qiskit/qiskit) and other programs use this format too. This command writes the Bell circuit in OpenQASM 3:
+OpenQASM is the common file format for quantum circuits. The simulator reads versions 2 and 3: put the measurements at the end, and leave out loops and conditions. [Qiskit](https://github.com/Qiskit/qiskit) and other programs use this format too. This command writes the Bell circuit in OpenQASM 3:
 
 ```text
 node circuits export bell > bell.qasm
