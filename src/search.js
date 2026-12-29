@@ -3,14 +3,14 @@
 
 const { PI, asin, floor, sin, sqrt } = Math;
 
-// Pi tells a quantum search when to
-// stop: after π/4 × √answers rounds.
+// Pi tells a quantum search to stop
+// after about π/4 × √answers rounds.
 export function whenToStop(answers) {
   return floor(PI / 4 * sqrt(answers));
 }
 
 // The chance of the right answer grows
-// until that round, and then shrinks.
+// until about that round, then shrinks.
 export function chance(rounds, answers) {
   const angle = asin(1 / sqrt(answers));
   const turns = 2 * rounds + 1;
