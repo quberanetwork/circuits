@@ -141,9 +141,9 @@ test("what it cannot read is refused with the line", () => {
   refuse("qubit q; rx(pi/) q;", /cannot read the angle/);
   refuse("qubit q; rx(1/0) q;", /cannot read the angle/);
   refuse("qubit[2] q; cx q[0];", /cx needs 2 qubits/);
-  refuse("qubit[2] q; if (c == 1) x q[0];", /line 1: if is not supported/);
-  refuse("qubit[2] q;\nfor int i in [0:1] { h q[i]; }", /line 2: for is not supported/);
-  refuse("qubit[2] q; ctrl @ x q[0], q[1];", /line 1: ctrl @ is not supported/);
+  refuse("qubit[2] q; if (c == 1) x q[0];", /line 1: "if" is not supported/);
+  refuse("qubit[2] q;\nfor int i in [0:1] { h q[i]; }", /line 2: "for" is not supported/);
+  refuse("qubit[2] q; ctrl @ x q[0], q[1];", /line 1: "ctrl @" is not supported/);
   refuse("qubit[2] q; cx q[0], q[0];", /cx needs different qubits/);
   refuse("gate a x { a x; } qubit q; a q;", /too many gates/);
   refuse("gate a x { h y; } qubit q; a q;", /uses y, which it does not have/);

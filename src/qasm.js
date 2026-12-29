@@ -288,7 +288,7 @@ export function fromQasm(text) {
     const { text: words } = statement;
     let m;
     if (IGNORED.test(words) || declare(words)) continue;
-    if ((m = words.match(PROGRAM))) stop(`${m[0]} is not supported. A file can hold gates, with the measurements at the end`);
+    if ((m = words.match(PROGRAM))) stop(`"${m[0]}" is not supported. A file can hold gates, with the measurements at the end`);
     if ((m = words.match(OWN_GATE))) {
       const list = (part) => split(part ?? "").map((x) => x.trim());
       const body = m[4].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith("barrier")).map(gate);

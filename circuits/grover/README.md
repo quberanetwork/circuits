@@ -20,7 +20,7 @@ $ node circuits run grover --seed 1
 
 **Why:** at the start all eight answers have the same weight, which physicists call an amplitude. The square of a weight is the chance of that answer. *Mark* changes the sign of the right one. *Lift* mirrors every weight around the average (twice the average, minus the weight), so at first the marked one grows and the others shrink.
 
-**When to stop:** together the weights act like a compass needle, with the right answer at north. Every round turns the needle by the same angle, first towards north and then past it. The needle starts about a quarter turn away, or π/2. With N answers, each round turns it by about 2/√N. That makes about π/4 × √N rounds.
+**When to stop:** picture all the weights together as one compass needle. When it points north, the right answer comes out every time. Every round turns the needle by the same angle, first towards north and then past it. The needle starts about a quarter turn away, or π/2. With N answers, each round turns it by about 2/√N. That makes about π/4 × √N rounds.
 
 For eight answers that is π/4 × √8 ≈ 2.2, so this circuit does two rounds. This is how often 101 comes out in 1,000 runs:
 

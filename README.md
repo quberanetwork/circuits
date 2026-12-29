@@ -21,7 +21,7 @@ With `--seed 1` you get the same counts as on the page.
 
 ### The circuits
 
-The first ones are the easiest. Every page ends with a change to try, and says what to edit and what to run.
+The first ones are the easiest. Every page ends with a change to try.
 
 | Circuit | What it shows |
 |:--|:--|
@@ -51,7 +51,8 @@ Your circuit is a list of gates in a JSON file. Save this as `mine.json`, next t
   "circuit": [
     { "g": "h", "q": [0] },
     { "g": "cx", "q": [0, 1] },
-    { "g": "ry", "q": [2], "a": [1.0472] }
+    { "g": "ry", "q": [2],
+      "a": [1.0472] }
   ]
 }
 ```
@@ -74,7 +75,7 @@ $ node circuits run mine.json --seed 1
 
 In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
 
-OpenQASM, the common file format for quantum circuits, works too. The file has to be a list of gates with the measurements at the end, in version 2 or 3. [Qiskit](https://github.com/Qiskit/qiskit) and other programs read and write this format. This command writes the Bell pair in OpenQASM 3:
+The simulator also reads OpenQASM, the common file format for quantum circuits, in versions 2 and 3. Put the measurements at the end, and leave out loops and conditions. [Qiskit](https://github.com/Qiskit/qiskit) and other programs use this format too. This command writes the Bell circuit in OpenQASM 3:
 
 ```text
 node circuits export bell > bell.qasm

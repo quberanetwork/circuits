@@ -20,8 +20,8 @@ The score is 2.83.
 The classical limit is 2.
 ```
 
-**How to read it:** the first two characters are the questions, and the last two are the answers. The eight outcomes in the list are the wins, together 85% of the 10,000 runs. For the score, subtract the share of losses from the share of wins for each pair of questions, and add up the four results. Always winning gives 4 and guessing gives about 0. The plan that wins 75% gives 2, which physicists call the classical limit.
+**How to read it:** the first two characters are the questions, and the last two are the answers. The eight outcomes in the list are the wins, together 85% of the 10,000 runs. For each pair of questions, take the win rate minus the loss rate. Add the four differences to get the score. Always winning gives 4 and guessing gives about 0. The plan that wins 75% gives 2, which physicists call the classical limit.
 
-**Why:** qubits 0 and 1 are the Bell pair, one for each player. Qubits 2 and 3 are coins that choose the questions. Each question sets the angle at which its player measures. At the same angle this pair always agrees, and the further the angles are apart, the more often it differs. For three pairs of questions they are 45 degrees apart, which gives the same answer in 85% of the runs. For the fourth they are 135 degrees apart, which gives different answers in 85%.
+**Why:** qubits 0 and 1 are the Bell pair, one for each player. Qubits 2 and 3 are coins that choose the questions. Each question sets the angle at which its player measures. At the same angle this pair always agrees, and 180 degrees apart it never does. For three pairs of questions the angles are 45 degrees apart, which gives the same answer in 85% of the runs. For the fourth they are 135 degrees apart, which gives different answers in 85%.
 
 **Try:** in `circuit.json`, remove the second gate, the CX that connects the players. The score drops to about 0, the same as guessing.
