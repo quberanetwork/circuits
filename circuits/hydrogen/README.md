@@ -6,14 +6,15 @@ In a hydrogen molecule, two atoms share two electrons. This circuit puts two qub
 
 ```text
 $ node circuits run hydrogen --seed 1
-001  ━━━━━━━━━━━━━━━━━━━━  49482
-010  ━                       623
-100  ━━━━                   9690
-101  ━━━━━━                15128
-110  ━━━━━━                15351
-111  ━━━━                   9726
+001  49482  ━━━━━━━━━━━━━━
+010    623  ━
+100   9690  ━━━
+101  15128  ━━━━
+110  15351  ━━━━
+111   9726  ━━━
 
-The energy is -1.137 hartree. The exact answer of this model is -1.137.
+The energy is -1.137 hartree.
+The exact answer is -1.137.
 ```
 
 **Result:** six outcomes that together give the energy in hartree, a unit for the energy of molecules. The simulated answer lies within a few thousandths of the exact one.

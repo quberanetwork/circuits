@@ -6,8 +6,8 @@ The H gate from the coin circuit comes twice, with a small turn in between, and 
 
 ```text
 $ node circuits run interference --seed 1
-0  ━━━━━━━━━━━━━━━━━━━━  738
-1  ━━━━━━━               262
+0  738  ━━━━━━━━━━━━━━
+1  262  ━━━━━
 ```
 
 **Result:** 0 in about 75% of the runs.

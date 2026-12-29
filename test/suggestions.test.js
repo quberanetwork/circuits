@@ -72,7 +72,7 @@ test("teleportation: qubit 2 follows the angle of the first gate", () => {
 test("bit-flip-code: qubit 0 stays right with the error on any qubit, or without one", () => {
   const spec = copy("bit-flip-code");
   const place = spec.circuit.findIndex((step) => step.g === "x");
-  const says = { 0: "the error was on qubit 0", 1: "the error was on qubit 1", 2: "the error was on qubit 2" };
+  const says = { 0: "The error was on qubit 0.", 1: "The error was on qubit 1.", 2: "The error was on qubit 2." };
   for (const q of [0, 1, 2]) {
     spec.circuit[place].q = [q];
     const counts = run(spec);
@@ -82,7 +82,7 @@ test("bit-flip-code: qubit 0 stays right with the error on any qubit, or without
   spec.circuit.splice(place, 1);
   const counts = run(spec);
   near(share(counts, (key) => key[2] === "1"), 0.75, 0.02);
-  assert.ok(READINGS["bit-flip-code"](counts, spec).includes("all three qubits agreed"));
+  assert.ok(READINGS["bit-flip-code"](counts, spec).includes("All three qubits agreed."));
 });
 
 test("bernstein-vazirani: other CX gates hide another number", () => {
@@ -134,13 +134,13 @@ test("a change in circuit.json shows in the next run, and the generator writes o
   const generator = join(folder, "circuits", "scripts", "library.js");
   writeFileSync(generator, readFileSync(generator, "utf8").replace("5 / 16", "1 / 3"));
   assert.match(node("circuits/scripts/library.js", "phase-estimation"), /^phase-estimation: 5 qubits, 61 gates\n$/);
-  assert.match(node("circuits", "run", "phase-estimation", "--seed", "1"), /Qubits 3 to 0 read 0101 most often, which is 5\./);
+  assert.match(node("circuits", "run", "phase-estimation", "--seed", "1"), /0101 is 5, so 5\/16 of a turn\./);
   assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), spec);
   const line = readFileSync(generator, "utf8").match(/^ *const mark .*$/m)[0];
   assert.equal(line.split("x(1)").length, 3);
   writeFileSync(generator, readFileSync(generator, "utf8").replace(line, line.replaceAll("x(1)", "x(2)")));
   node("circuits/scripts/library.js", "grover");
-  assert.match(node("circuits", "run", "grover", "--seed", "1"), /^011 .+ 9[3-6]\d$/m);
+  assert.match(node("circuits", "run", "grover", "--seed", "1"), /^011  9[3-6]\d  ━+$/m);
   writeFileSync(generator, readFileSync(generator, "utf8").replace("zz(-2 * step, q, q + 1)", "zz(0, q, q + 1)"));
   node("circuits/scripts/library.js", "ising");
   assert.match(node("circuits", "run", "ising", "--seed", "1"), /The average direction is -0\.4\d\./);

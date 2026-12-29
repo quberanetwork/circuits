@@ -6,16 +6,17 @@ Qubit 0 starts in a state that gives 1 in 75% of the runs. At the end qubit 2 is
 
 ```text
 $ node circuits run teleportation --seed 1
-000  ━━━━━                  49
-001  ━━━━━━━                68
-010  ━━━━━━━━               75
-011  ━━━━━━                 60
-100  ━━━━━━━━━━━━━━━━━━━   192
-101  ━━━━━━━━━━━━━━━━━     168
-110  ━━━━━━━━━━━━━━━━━━━━  197
-111  ━━━━━━━━━━━━━━━━━━━   191
+000   49  ━━━
+001   68  ━━━━━
+010   75  ━━━━━
+011   60  ━━━━
+100  192  ━━━━━━━━━━━━━━
+101  168  ━━━━━━━━━━━━
+110  197  ━━━━━━━━━━━━━━
+111  191  ━━━━━━━━━━━━━━
 
-Qubit 2 is 1 in 74.8% of the runs. Qubit 0 started with 75.0%.
+Qubit 2 is 1 in 74.8% of runs.
+Qubit 0 started with 75.0%.
 ```
 
 **Result:** qubit 2, on the left, is 1 in about 75% of the runs. Qubits 0 and 1 are two fair coins by then.

@@ -6,9 +6,9 @@ One gate turns a qubit by an angle, and this circuit reads that angle as a numbe
 
 ```text
 $ node circuits run phase-estimation --seed 1
-10101  ━━━━━━━━━━━━━━━━━━━━  1000
+10101  1000  ━━━━━━━━━━━━━━
 
-Qubits 3 to 0 read 0101 most often, which is 5. That is 5/16 of a turn.
+0101 is 5, so 5/16 of a turn.
 ```
 
 **Result:** the same outcome in every run. The first character is qubit 4, on which the gate works. The other four read 0101, which is 5, so the gate makes 5/16 of a turn.

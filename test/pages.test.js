@@ -67,8 +67,14 @@ test("the first page shows what its commands print", () => {
   assert.equal(run("node circuits check bell.qasm", cwd), "Valid: 2 qubits, 2 gates.\n");
 });
 
+test("a phone shows every row and every line below it: at most 30 characters", () => {
+  const cwd = folder();
+  for (const name of Object.keys(CIRCUITS))
+    for (const line of run(`node circuits run ${name} --seed 1`, cwd).split("\n")) assert.ok(line.length <= 30, `${name}: ${line}`);
+});
+
 test("the commands also work inside the repository, after cd circuits", () => {
-  assert.match(run("node circuits run bell --seed 1", root), /^00 .+ 503\n11 .+ 497\n$/);
+  assert.match(run("node circuits run bell --seed 1", root), /^00  503  ━+\n11  497  ━+\n$/);
 });
 
 test("the example in src/index.js runs in your own program", () => {

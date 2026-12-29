@@ -6,17 +6,18 @@ Eight magnets stand in a row and all point up, in a field that pulls them sidewa
 
 ```text
 $ node circuits run ising --seed 1
-00000000  ━━━━━━━━━━━━━━━━━━━━  924
-00000001  ━━━━━━━━━━━━          532
-10000000  ━━━━━━━━━━━           526
-00000011  ━━━━━━━━━             416
-11000000  ━━━━━━━━              384
-10000001  ━━━━━━                274
-00000111  ━━━━━━                260
-10000011  ━━━━━                 222
+00000000  924  ━━━━━━━━━━━━━━
+00000001  532  ━━━━━━━━
+10000000  526  ━━━━━━━━
+00000011  416  ━━━━━━
+11000000  384  ━━━━━━
+10000001  274  ━━━━
+00000111  260  ━━━━
+10000011  222  ━━━
 and 202 other outcomes
 
-The average direction is 0.24. It started at 1, with every magnet up.
+The average direction is 0.24.
+It started at 1.
 ```
 
 **Result:** in an outcome, 0 is up and 1 is down. Up counts as 1 and down as -1, so the average direction starts at 1. At the end it is about 0.24.

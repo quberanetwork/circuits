@@ -6,10 +6,11 @@ Qubit 0 gives 1 in 75% of the runs, and three qubits carry that state together. 
 
 ```text
 $ node circuits run bit-flip-code --seed 1
-110  ━━━━━━━               252
-111  ━━━━━━━━━━━━━━━━━━━━  748
+110  252  ━━━━━
+111  748  ━━━━━━━━━━━━━━
 
-Qubits 2 and 1 read 11, so the error was on qubit 0. Qubit 0 is 1 in 74.8% of the runs.
+The error was on qubit 0.
+Qubit 0 is 1 in 74.8% of runs.
 ```
 
 **Result:** qubits 2 and 1 always read 11, so the error was on qubit 0. After the repair qubit 0 gives 1 in about 75% of the runs, as it did before the error.

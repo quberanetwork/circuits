@@ -65,8 +65,9 @@ const commands = {
     });
     const result = simulate(spec);
     if (options.json) return console.log(resultText(result));
-    const { lines, hidden } = bars(result.counts, { most: 8 });
-    for (const { key, bar, count } of lines) console.log(`${key}  ${gold(bar)}  ${count}`);
+    // The count stands before the bar, and the bars are short, so a row fits on a phone.
+    const { lines, hidden } = bars(result.counts, { most: 8, width: 14 });
+    for (const { key, bar, count } of lines) console.log(`${key}  ${count}  ${gold(bar)}`);
     if (hidden) console.log(`and ${plural(hidden, "other outcome")}`);
     const reading = READINGS[circuit.name];
     if (reading) console.log(`\n${reading(result.counts, spec)}`);

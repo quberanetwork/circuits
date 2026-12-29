@@ -89,7 +89,7 @@ export function bars(counts, { most = 16, width = 20 } = {}) {
   const digits = String(highest).length;
   const lines = rows.map(([key, n]) => {
     const length = Math.max(1, Math.round((n / highest) * width));
-    return { key, bar: "━".repeat(length).padEnd(width), count: String(n).padStart(digits), share: n / total };
+    return { key, bar: "━".repeat(length), count: String(n).padStart(digits), share: n / total };
   });
   return { lines, hidden: all - rows.length };
 }

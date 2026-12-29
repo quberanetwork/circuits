@@ -6,8 +6,8 @@ A qubit is the bit of a quantum computer, and a gate is a step that changes it. 
 
 ```text
 $ node circuits run coin --seed 1
-0  ━━━━━━━━━━━━━━━━━━━━  503
-1  ━━━━━━━━━━━━━━━━━━━━  497
+0  503  ━━━━━━━━━━━━━━
+1  497  ━━━━━━━━━━━━━━
 ```
 
 **Result:** about as many zeros as ones. Run `node circuits run coin` for a new draw every time.

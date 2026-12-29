@@ -6,7 +6,7 @@ The number 10110 is hidden in the middle of the circuit, and you find it by aski
 
 ```text
 $ node circuits run bernstein-vazirani --seed 1
-110110  ━━━━━━━━━━━━━━━━━━━━  1000
+110110  1000  ━━━━━━━━━━━━━━
 
 The hidden number is 10110.
 ```

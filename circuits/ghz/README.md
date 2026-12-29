@@ -6,8 +6,8 @@ The Bell pair, with five qubits. Physicists call this a GHZ state, after Greenbe
 
 ```text
 $ node circuits run ghz --seed 1
-00000  ━━━━━━━━━━━━━━━━━━━━  503
-11111  ━━━━━━━━━━━━━━━━━━━━  497
+00000  503  ━━━━━━━━━━━━━━
+11111  497  ━━━━━━━━━━━━━━
 ```
 
 **Result:** all zeros in about half of the runs, and all ones in the other half.

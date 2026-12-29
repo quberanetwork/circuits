@@ -6,10 +6,11 @@ Six people sit at a round table. Divide them into two teams, so that neighbours 
 
 ```text
 $ node circuits run maxcut --seed 1
-010101  ━━━━━━━━━━━━━━━━━━━━  503
-101010  ━━━━━━━━━━━━━━━━━━━━  497
+010101  503  ━━━━━━━━━━━━━━
+101010  497  ━━━━━━━━━━━━━━
 
-One team is 1, 3, 5 and the other is 0, 2, 4. Pairs of neighbours in different teams: 6 of 6.
+Teams: 1, 3, 5 and 0, 2, 4.
+Neighbours apart: 6 of 6.
 ```
 
 **Result:** the two right answers, each in about half of the runs.

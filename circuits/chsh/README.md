@@ -6,17 +6,18 @@ Two players in separate rooms each get a question at the same moment. Questions 
 
 ```text
 $ node circuits run chsh --seed 1
-0011  ━━━━━━━━━━━━━━━━━━━━  1129
-1110  ━━━━━━━━━━━━━━━━━━━   1090
-0100  ━━━━━━━━━━━━━━━━━━━   1082
-1011  ━━━━━━━━━━━━━━━━━━━   1073
-1101  ━━━━━━━━━━━━━━━━━━━   1070
-0111  ━━━━━━━━━━━━━━━━━━━   1052
-0000  ━━━━━━━━━━━━━━━━━━    1023
-1000  ━━━━━━━━━━━━━━━━━━    1021
+0011  1129  ━━━━━━━━━━━━━━
+1110  1090  ━━━━━━━━━━━━━━
+0100  1082  ━━━━━━━━━━━━━
+1011  1073  ━━━━━━━━━━━━━
+1101  1070  ━━━━━━━━━━━━━
+0111  1052  ━━━━━━━━━━━━━
+0000  1023  ━━━━━━━━━━━━━
+1000  1021  ━━━━━━━━━━━━━
 and 8 other outcomes
 
-The score is 2.83. The classical limit is 2.
+The score is 2.83.
+The classical limit is 2.
 ```
 
 **Result:** eight outcomes that come out often and eight that are rare. The first two characters are the questions, and the last two are the answers. Put the runs with the same questions together. Each group gets a number: the share in which the answers agree, minus the share in which they differ. The score adds the numbers for the questions 00, 01 and 10, and subtracts the one for 11.

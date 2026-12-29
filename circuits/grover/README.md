@@ -6,14 +6,14 @@ One of eight answers is the right one, and the circuit recognises it. Trying the
 
 ```text
 $ node circuits run grover --seed 1
-000  ━                       7
-001  ━                       6
-010  ━                       8
-011  ━                       6
-100  ━                       6
-101  ━━━━━━━━━━━━━━━━━━━━  952
-110  ━                       6
-111  ━                       9
+000    7  ━
+001    6  ━
+010    8  ━
+011    6  ━
+100    6  ━
+101  952  ━━━━━━━━━━━━━━
+110    6  ━
+111    9  ━
 
 101 came out most often.
 ```

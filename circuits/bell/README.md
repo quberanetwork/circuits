@@ -6,8 +6,8 @@ Each of these two qubits is as random as a coin, and they always give the same a
 
 ```text
 $ node circuits run bell --seed 1
-00  ━━━━━━━━━━━━━━━━━━━━  503
-11  ━━━━━━━━━━━━━━━━━━━━  497
+00  503  ━━━━━━━━━━━━━━
+11  497  ━━━━━━━━━━━━━━
 ```
 
 **Result:** 00 in about half of the runs, and 11 in the other half.

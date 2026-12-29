@@ -11,8 +11,8 @@ The two qubits agree in all 1,000 runs:
 
 ```text
 $ node circuits run bell --seed 1
-00  ━━━━━━━━━━━━━━━━━━━━  503
-11  ━━━━━━━━━━━━━━━━━━━━  497
+00  503  ━━━━━━━━━━━━━━
+11  497  ━━━━━━━━━━━━━━
 ```
 
 `--seed 1` gives you the same counts as on the page.
@@ -66,10 +66,10 @@ q1 ─────────────⊕──
 q2 ──Ry(1.047)─────
 
 $ node circuits run mine.json --seed 1
-000  ━━━━━━━━━━━━━━━━━━━━  401
-011  ━━━━━━━━━━━━━━━━━     337
-100  ━━━━━━━               131
-111  ━━━━━━━               131
+000  401  ━━━━━━━━━━━━━━
+011  337  ━━━━━━━━━━━━
+100  131  ━━━━━
+111  131  ━━━━━
 ```
 
 In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
