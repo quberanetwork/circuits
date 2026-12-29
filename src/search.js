@@ -18,6 +18,6 @@ export function chance(rounds, answers) {
 }
 
 // One right answer among a million:
-//   whenToStop(1_000_000)    785 rounds
-//   chance(785, 1_000_000)   99.999996%
-//   chance(1570, 1_000_000)  0.000035%
+// whenToStop(1_000_000)    785 rounds
+// chance(785, 1_000_000)   99.999996%
+// chance(1570, 1_000_000)  0.000035%
