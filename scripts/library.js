@@ -8,6 +8,7 @@
 import { realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { format } from "../src/format.js";
+import { whenToStop } from "../src/search.js";
 
 const { PI } = Math;
 const one = (g) => (q, a) => (a === undefined ? { g, q: [q] } : { g, q: [q], a: [a] });
@@ -40,7 +41,8 @@ function search() {
   const mark = [x(1), ...ccz(0, 1, 2), x(1)]; // 101
   const all = (gate) => range(3).map((q) => gate(q));
   const lift = [...all(h), ...all(x), ...ccz(0, 1, 2), ...all(x), ...all(h)];
-  return [...all(h), ...mark, ...lift, ...mark, ...lift];
+  const rounds = range(whenToStop(8)); // three qubits have eight answers, which takes two rounds
+  return [...all(h), ...rounds.flatMap(() => [...mark, ...lift])];
 }
 
 export function readAngle(part = 5 / 16) {

@@ -15,4 +15,5 @@ export { CIRCUITS, load } from "./library.js";
 export { fromQasm, toQasm } from "./qasm.js";
 export { READINGS } from "./readings.js";
 export { GATES, LIMITS, METHODS, problems } from "./rules.js";
+export { chanceAfter, whenToStop } from "./search.js";
 export { amplitudes, MAX_QUBITS, probabilities, simulate } from "./simulator.js";

@@ -31,6 +31,11 @@ export declare function probabilities(circuit: Circuit): Float64Array;
 /** The state after the last gate. */
 export declare function amplitudes(circuit: Circuit): { re: Float64Array; im: Float64Array };
 
+/** After how many rounds a quantum search has to stop, with one right answer among this many. */
+export declare function whenToStop(answers: number): number;
+/** The chance that the right answer comes out after a number of rounds. */
+export declare function chanceAfter(rounds: number, answers: number): number;
+
 /** Everything that is wrong with a circuit. An empty list means that the Task API accepts it. */
 export declare function problems(circuit: unknown): { path: string; message: string }[];
 export declare const GATES: Record<Gate["g"], { qubits: 1 | 2; angles: 0 | 1 }>;
