@@ -13,9 +13,32 @@ const start = spec.circuit.slice(0, 3);
 const round = spec.circuit.slice(3, 43);
 const search = (rounds) => ({ ...spec, seed: 1, circuit: [...start, ...Array(rounds).fill(round).flat()] });
 
-test("two rounds find the answer 952 times out of 1,000, and four rounds find it 9 times", () => {
+// When to stop: a quarter of pi, times the square root of the number of possible answers.
+const stop = (answers) => (Math.PI / 4) * Math.sqrt(answers);
+
+test("eight answers: pi says 2.2 rounds, two find the answer 952 times out of 1,000 and four find it 9 times", () => {
+  assert.equal(stop(8).toFixed(2), "2.22");
   const found = [0, 1, 2, 3, 4, 5].map((rounds) => simulate(search(rounds)).counts["101"]);
   assert.deepEqual(found, [126, 790, 952, 319, 9, 542]);
+});
+
+test("a million answers: pi says 785 rounds, which is the best moment, and after 1,570 the answer is lost", () => {
+  const answers = 1_000_000;
+  const right = 123_456;
+  const state = new Float64Array(answers).fill(1 / Math.sqrt(answers));
+  const chance = [state[right] ** 2];
+  for (let rounds = 1; rounds <= 1570; rounds++) {
+    state[right] = -state[right]; // mark the right answer
+    let sum = 0;
+    for (let i = 0; i < answers; i++) sum += state[i];
+    const average = sum / answers;
+    for (let i = 0; i < answers; i++) state[i] = 2 * average - state[i]; // mirror every value around the average
+    chance.push(state[right] ** 2);
+  }
+  assert.equal(Math.round(stop(answers)), 785);
+  assert.equal(chance.indexOf(Math.max(...chance)), 785);
+  assert.ok(chance[785] > 0.9999999);
+  assert.ok(chance[1570] < 0.000001);
 });
 
 test("every round turns the state by the same angle, so the chance goes up and down like a wave", () => {
