@@ -15,8 +15,7 @@
 <path id="wires" d="M32 20H154M32 78H154M122 20V78" stroke-linecap="round"/>
 <g id="letters"><g transform="translate(70 25.7) translate(-5.75 0) scale(0.016)"><use href="#l72"/></g></g>
 </defs>
-<clipPath id="card"><rect width="198" height="142" rx="12"/></clipPath>
-<g clip-path="url(#card)"><rect width="198" height="142" fill="url(#ground)"/><pattern id="dots-0" width="8" height="14" patternUnits="userSpaceOnUse"><path d="M2 3.5h0M6 10.5h0" stroke="#E2C68B" stroke-width="1" stroke-linecap="round"/></pattern><path d="M27.72 184.6C59.4 149.1 71.28 28.4 118.8 34.08S174.24 110.76 207.9 88.04" stroke="url(#dots-0)" stroke-width="48.28"/><pattern id="dots-1" width="8" height="14" patternUnits="userSpaceOnUse"><path d="M2 3.5h0M6 10.5h0" stroke="#E2C68B" stroke-width="1.8" stroke-linecap="round"/></pattern><path d="M27.72 184.6C59.4 149.1 71.28 28.4 118.8 34.08S174.24 110.76 207.9 88.04" stroke="url(#dots-1)" stroke-width="34.76"/><pattern id="dots-2" width="8" height="14" patternUnits="userSpaceOnUse"><path d="M2 3.5h0M6 10.5h0" stroke="#E2C68B" stroke-width="2.6" stroke-linecap="round"/></pattern><path d="M27.72 184.6C59.4 149.1 71.28 28.4 118.8 34.08S174.24 110.76 207.9 88.04" stroke="url(#dots-2)" stroke-width="21.24"/><path d="M27.72 157.62C59.4 122.12 71.28 1.42 118.8 7.1S174.24 83.78 207.9 61.06M27.72 213C59.4 177.5 71.28 56.8 118.8 62.48S174.24 139.16 207.9 116.44" stroke="#E2C68B" stroke-width=".7"/></g>
+<rect width="198" height="142" rx="12" fill="url(#ground)"/>
 <g transform="translate(22 22)">
 <use href="#wires" stroke="#9A6E27" stroke-width="2.4"/><use href="#wires" stroke="#D3A650" stroke-width="1.3"/><use href="#wires" x="-.35" y="-.45" stroke="#FCEFC4" stroke-width=".5"/>
 <path d="M59 0L81 0L90 9L90 31L81 40L59 40L50 31L50 9ZM116 20a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM109 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#5B3C10" fill-opacity=".42" filter="url(#soft)" transform="translate(3 4)"/>

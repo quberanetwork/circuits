@@ -102,20 +102,6 @@ function parts(item) {
   return { low: Math.min(...item.q), high: Math.max(...item.q), width };
 }
 
-/** A wave of dots behind the drawing. The dots are largest in the middle of the wave. */
-function wave(w, h) {
-  const curve = (up) => {
-    const at = (x, y) => `${round(w * x)} ${round(h * (y + up))}`;
-    return `M${at(0.14, 1.3)}C${at(0.3, 1.05)} ${at(0.36, 0.2)} ${at(0.6, 0.24)}S${at(0.88, 0.78)} ${at(1.05, 0.62)}`;
-  };
-  const wide = Math.min(74, h * 0.34);
-  const bands = [[1, 0.5], [0.72, 0.9], [0.44, 1.3]].map(
-    ([part, r], i) =>
-      `<pattern id="dots-${i}" width="8" height="14" patternUnits="userSpaceOnUse"><path d="M2 3.5h0M6 10.5h0" stroke="#E2C68B" stroke-width="${2 * r}" stroke-linecap="round"/></pattern><path d="${curve(0)}" stroke="url(#dots-${i})" stroke-width="${round(wide * part)}"/>`,
-  );
-  return `${bands.join("")}<path d="${curve(round((wide * -0.56) / h))}${curve(round((wide * 0.58) / h))}" stroke="#E2C68B" stroke-width=".7"/>`;
-}
-
 export function picture(name) {
   const { qubits, circuit } = LIBRARY[name];
   const free = new Array(qubits).fill(0);
@@ -209,8 +195,7 @@ ${[...plates.values(), ...shapes].join("\n")}
 <path id="wires" d="${wires.join("")}" stroke-linecap="round"/>
 <g id="letters">${letters.join("")}</g>
 </defs>
-<clipPath id="card"><rect width="${w}" height="${h}" rx="12"/></clipPath>
-<g clip-path="url(#card)"><rect width="${w}" height="${h}" fill="url(#ground)"/>${wave(w, h)}</g>
+<rect width="${w}" height="${h}" rx="12" fill="url(#ground)"/>
 <g transform="translate(${SPACE} ${SPACE})">
 <use href="#wires" stroke="#9A6E27" stroke-width="2.4"/><use href="#wires" stroke="#D3A650" stroke-width="1.3"/><use href="#wires" x="-.35" y="-.45" stroke="#FCEFC4" stroke-width=".5"/>
 <path d="${shade.join("")}" fill="#5B3C10" fill-opacity=".42" filter="url(#soft)" transform="translate(3 4)"/>
