@@ -5,6 +5,7 @@
 // often the right answer, 101, comes out.
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { load, probabilities, simulate } from "../src/index.js";
 
@@ -51,4 +52,10 @@ test("every round turns the state by the same angle, so the chance goes up and d
 
 test("the circuit in this repository is the start and two of these rounds", () => {
   assert.deepEqual(search(2).circuit, spec.circuit);
+});
+
+test("the page of this search shows the same counts", () => {
+  const page = readFileSync(new URL("../circuits/grover/README.md", import.meta.url), "utf8");
+  const shown = [...page.matchAll(/^(\d) rounds? +━+ +(\d+)$/gm)].map(([, rounds, times]) => [Number(rounds), Number(times)]);
+  assert.deepEqual(shown, [1, 2, 3, 4].map((rounds) => [rounds, simulate(search(rounds)).counts["101"]]));
 });
