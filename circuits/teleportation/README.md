@@ -19,8 +19,8 @@ Qubit 2 is 1 in 74.8% of runs.
 Qubit 0 started with 75.0%.
 ```
 
-**Result:** qubit 2, on the left, is 1 in about 75% of the runs. Qubits 0 and 1 are two fair coins by then.
+**How to read it:** qubit 2 is the character on the left. Qubits 0 and 1 are fair coins by then: the state has left qubit 0.
 
-**Why:** qubits 1 and 2 form a Bell pair. Qubits 0 and 1 then interact, and each of them controls one of the last two gates, which correct qubit 2. In a laboratory two people do this over a distance: one measures and sends two ordinary bits, and the other corrects. The state moves from qubit 0 to qubit 2.
+**Why:** qubits 1 and 2 form a Bell pair. The next two gates connect qubits 0 and 1. Now each of the four possible values of qubits 0 and 1 goes with its own version of the state on qubit 2. The last two gates turn every version into the right one. In 2012 physicists did this [over 143 kilometres](https://arxiv.org/abs/1205.3909). They measured on La Palma, sent the outcome to Tenerife and corrected the state there.
 
-**Try:** in `circuit.json`, change the angle of the first gate. Qubit 2 follows.
+**Try:** in `circuit.json`, change the angle of the first gate. Both percentages change with it.

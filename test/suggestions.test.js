@@ -11,7 +11,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { LIBRARY } from "../scripts/library.js";
-import { READINGS, simulate } from "../src/index.js";
+import { amplitudes, probabilities, READINGS, simulate } from "../src/index.js";
 import { direction, energy, score } from "../src/readings.js";
 
 const { PI } = Math;
@@ -41,6 +41,12 @@ test("interference: an angle of 0 always gives 0, and π always gives 1", () => 
   assert.deepEqual(run(spec), { 1: 10_000 });
 });
 
+test("interference: the arrows for 0 add up to 0.866, and the arrows for 1 leave 0.5", () => {
+  const { re, im } = amplitudes(copy("interference"));
+  near(Math.hypot(re[0], im[0]), 0.866, 0.0005);
+  near(Math.hypot(re[1], im[1]), 0.5, 0.0005);
+});
+
 test("bell: with an X gate at the end the two qubits always differ", () => {
   const spec = copy("bell");
   spec.circuit.push({ g: "x", q: [1] });
@@ -52,6 +58,14 @@ test("ghz: the chain goes on to 20 qubits", () => {
   spec.qubits = 20;
   for (let q = 4; q < 19; q++) spec.circuit.push({ g: "cx", q: [q, q + 1] });
   assert.deepEqual(Object.keys(run(spec)).sort(), ["0".repeat(20), "1".repeat(20)]);
+});
+
+test("chsh: the eight outcomes in the list are the wins, together 85% of the runs", () => {
+  const counts = run(copy("chsh"));
+  const wins = Object.keys(counts).filter(([b, a, second, first]) => (first === second) === !(a === "1" && b === "1"));
+  const list = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 8);
+  assert.deepEqual(wins.sort(), list.sort());
+  near(share(counts, (key) => wins.includes(key)), 0.85, 0.01);
 });
 
 test("chsh: without the second gate the score drops to about 0", () => {
@@ -89,6 +103,9 @@ test("bernstein-vazirani: other CX gates hide another number", () => {
   const spec = copy("bernstein-vazirani");
   spec.circuit = spec.circuit.filter((step) => !(step.g === "cx" && step.q[0] === 2));
   assert.deepEqual(Object.keys(run(spec)), ["110010"]);
+  const more = copy("bernstein-vazirani");
+  more.circuit.splice(more.circuit.findLastIndex((step) => step.g === "cx") + 1, 0, { g: "cx", q: [0, 5] });
+  assert.deepEqual(Object.keys(run(more)), ["110111"]);
 });
 
 test("phase-estimation: an angle between two numbers gives the nearest one in about 68% of the runs", async () => {
@@ -101,7 +118,18 @@ test("maxcut: without the last Compare and Mix the right answers still lead, wit
   spec.circuit = spec.circuit.slice(0, -24);
   const counts = Object.entries(run(spec)).sort((a, b) => b[1] - a[1]);
   assert.deepEqual(counts.slice(0, 2).map(([key]) => key).sort(), ["010101", "101010"]);
+  near((counts[0][1] + counts[1][1]) / 10_000, 0.24, 0.02);
   assert.ok(counts.length > 10);
+});
+
+test("ising: the circuit gives 0.246 on average, and twenty slices give 0.241", async () => {
+  const { magnets } = await import("../scripts/library.js");
+  const average = (circuit) => {
+    const chances = probabilities({ qubits: 8, circuit });
+    return direction(Object.fromEntries(Array.from(chances, (chance, i) => [i.toString(2).padStart(8, "0"), chance])));
+  };
+  near(average(magnets()), 0.246, 0.0005);
+  near(average(magnets(20)), 0.241, 0.0005);
 });
 
 test("ising: magnets that do not feel each other turn to about -0.42", () => {

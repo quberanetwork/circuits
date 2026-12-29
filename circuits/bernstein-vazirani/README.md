@@ -11,8 +11,8 @@ $ node circuits run bernstein-vazirani --seed 1
 The hidden number is 10110.
 ```
 
-**Result:** the same outcome in every run. The first character belongs to the helper, qubit 5, and the other five are the hidden number.
+**How to read it:** the first character is qubit 5, a helper. The other five are the hidden number.
 
-**Why:** the H gates put all 32 possible questions into the circuit at the same time. The three CX gates hide the number: there is one for every 1, between its qubit and the helper. They change the sign of some of the questions, and the last H gates turn that pattern of signs into the number itself.
+**Why:** the H gates put all 32 possible questions into the circuit at the same time, each with an arrow as in [interference](../interference). The three CX gates hide the number: there is one for every 1, between its qubit and the helper. The helper has opposite arrows for 0 and 1, so flipping it reverses the arrow of the question. An odd count leaves the arrow reversed, and the last H gates turn that pattern into the number itself.
 
-**Try:** in `circuit.json`, move, add or remove a CX gate. The outcome shows your own number.
+**Try:** in `circuit.json`, add `{ "g": "cx", "q": [0, 5] }` after the other CX gates. The hidden number is now 10111.

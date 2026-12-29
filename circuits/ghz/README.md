@@ -1,6 +1,6 @@
 # Five that agree
 
-The Bell pair, with five qubits. Physicists call this a GHZ state, after Greenberger, Horne and Zeilinger.
+All five qubits agree every time, like the two in a [Bell pair](../bell). Physicists call this a GHZ state, after Greenberger, Horne and Zeilinger.
 
 ![Five qubits: an H gate, then a chain of four CX gates](circuit.svg)
 
@@ -10,8 +10,6 @@ $ node circuits run ghz --seed 1
 11111  497  ━━━━━━━━━━━━━━
 ```
 
-**Result:** all zeros in about half of the runs, and all ones in the other half.
+**Why:** each CX gate links the next qubit to the chain. When noise flips a qubit halfway, the answer becomes a mix such as 00111. The longer the chain, the harder it is to keep noise out. In 2025 physicists made this state with [120 qubits](https://arxiv.org/abs/2510.09520).
 
-**Why:** each CX gate passes the value of one qubit on to the next. When noise flips a qubit halfway along the chain, the answer is a mix of zeros and ones, such as 00111. That makes this circuit a common first test for a new quantum computer.
-
-**Try:** in `circuit.json`, set `qubits` higher and add a CX gate for each new qubit. This simulator holds 26 qubits, and each extra qubit doubles the memory it needs.
+**Try:** in `circuit.json`, set `qubits` higher and add a CX gate for each new qubit. Each extra qubit doubles the memory it needs. At 26 qubits, the most this simulator takes, that is about 1 GB.

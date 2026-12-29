@@ -69,12 +69,12 @@ function ring() {
   return [...range(6).map((q) => h(q)), ...layer(first, third), ...layer(second, second), ...layer(third, first)];
 }
 
-function magnets() {
-  const step = 0.1; // ten steps of 0.1 make time 1
+export function magnets(slices = 10) {
+  const step = 1 / slices; // the slices together make time 1
   const field = (time) => range(8).map((q) => rx(q, -2 * time));
   const neighbours = range(7).flatMap((q) => zz(-2 * step, q, q + 1));
   const steps = [...field(step / 2)];
-  for (const n of range(10)) steps.push(...neighbours, ...field(n < 9 ? step : step / 2));
+  for (const n of range(slices)) steps.push(...neighbours, ...field(n < slices - 1 ? step : step / 2));
   return steps;
 }
 

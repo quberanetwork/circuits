@@ -7,7 +7,7 @@ git clone https://github.com/quberanetwork/circuits
 node circuits run bell --seed 1
 ```
 
-The two qubits agree in all 1,000 runs:
+Each row shows an outcome and its count in 1,000 runs. The two qubits agree every time:
 
 ```text
 $ node circuits run bell --seed 1
@@ -15,13 +15,13 @@ $ node circuits run bell --seed 1
 11  497  ━━━━━━━━━━━━━━
 ```
 
-`--seed 1` gives you the same counts as on the page.
+With `--seed 1` you get the same counts as on the page.
 
 <h2></h2>
 
 ### The circuits
 
-The first ones are the easiest. Every page ends with a change to try: edit the file it names and run the same command again.
+The first ones are the easiest. Every page ends with a change to try, and says what to edit and what to run.
 
 | Circuit | What it shows |
 |:--|:--|
@@ -29,12 +29,12 @@ The first ones are the easiest. Every page ends with a change to try: edit the f
 | [interference](circuits/interference) | Two ways to one answer that add up or cancel out |
 | [bell](circuits/bell) | Two qubits that always agree |
 | [ghz](circuits/ghz) | Five qubits that all agree |
-| [chsh](circuits/chsh) | Test that shows entanglement |
-| [teleportation](circuits/teleportation) | State of one qubit moves to another |
+| [chsh](circuits/chsh) | A game you win more often with a Bell pair |
+| [teleportation](circuits/teleportation) | One qubit's state moves to another |
 | [bit-flip-code](circuits/bit-flip-code) | One error, found and repaired |
 | [bernstein-vazirani](circuits/bernstein-vazirani) | Five hidden bits, found with one question |
-| [grover](circuits/grover) | One right answer out of eight, found in two rounds |
-| [phase-estimation](circuits/phase-estimation) | Angle of a gate, read as a number |
+| [grover](circuits/grover) | One of eight answers, found in two rounds 95% of the time |
+| [phase-estimation](circuits/phase-estimation) | How far a gate turns, read as a number |
 | [maxcut](circuits/maxcut) | Six people at a round table, in two teams |
 | [ising](circuits/ising) | Eight small magnets in a sideways field |
 | [hydrogen](circuits/hydrogen) | Energy of a hydrogen molecule |
@@ -43,7 +43,7 @@ The first ones are the easiest. Every page ends with a change to try: edit the f
 
 ### Your own circuit
 
-Your circuit is a list of gates in a JSON file. Save this as `mine.json`:
+Your circuit is a list of gates in a JSON file. Save this as `mine.json`, next to the folder `circuits`:
 
 ```text
 {
@@ -74,13 +74,13 @@ $ node circuits run mine.json --seed 1
 
 In an outcome, qubit 0 is the rightmost character. The simulator runs circuits of up to 26 qubits.
 
-OpenQASM files work too, in version 2 and 3, with the measurements at the end. [Qiskit](https://github.com/Qiskit/qiskit) and other quantum programs read and write this format. This command writes the Bell pair in version 3:
+OpenQASM, the common file format for quantum circuits, works too. The file has to be a list of gates with the measurements at the end, in version 2 or 3. [Qiskit](https://github.com/Qiskit/qiskit) and other programs read and write this format. This command writes the Bell pair in OpenQASM 3:
 
 ```text
 node circuits export bell > bell.qasm
 ```
 
-`node circuits` lists every command and option.
+`node circuits` lists the commands and options.
 
 <h2></h2>
 

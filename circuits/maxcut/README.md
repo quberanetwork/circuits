@@ -13,8 +13,6 @@ Teams: 1, 3, 5 and 0, 2, 4.
 Neighbours apart: 6 of 6.
 ```
 
-**Result:** the two right answers, each in about half of the runs.
+**Why:** the circuit starts with all 64 divisions at once, and every division has an [arrow](../interference). *Compare* turns an arrow further for every pair of neighbours in different teams. *Mix* lets the arrows add up or cancel out. After three rounds only the two right divisions are left. An ordinary computer worked out the angles of *Compare* and *Mix* first. The whole method is called QAOA.
 
-**Why:** the circuit starts with all 64 divisions at once. *Compare* turns each of them by an angle that depends on how many neighbours are in different teams. *Mix* lets the divisions run into each other, so that the right ones add up and the others cancel out. The angles were calculated on an ordinary computer first. The method is called QAOA, and people study it for planning, delivery routes and networks.
-
-**Try:** in `circuit.json`, remove the last 24 gates, which are the third *Compare* and *Mix*. Most runs now give another division, and the two right ones are still the most common.
+**Try:** in `circuit.json`, remove the last 24 gates, which are the third *Compare* and *Mix*. The two right divisions drop to about 24% of the runs, and they are still the most common.
