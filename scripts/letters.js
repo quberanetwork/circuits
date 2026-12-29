@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: OFL-1.1
 
 // The letters in the drawings of the circuits, as shapes, so they look the same on every computer. They come from the
-// font Geist, SemiBold. Its license is in geist-license.txt. Only π is our own. Each one has a width and a path, for a size of
-// 1,000.
+// font Geist, SemiBold, and its license is in geist-license.txt. Only π is our own. Each letter has a width and a path,
+// for a size of 1,000.
 
 export const LETTERS = {
   A: [709, "M19 0 275 -710H434L690 0H554L495 -168H214L155 0ZM252 -279H457L355 -579Z"],

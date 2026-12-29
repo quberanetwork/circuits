@@ -46,6 +46,10 @@ const SHORT = {
   hydrogen: [...gates("hydrogen", 0, 4), { control: 2, block: "H", from: 0, to: 0 }, { control: 2, block: "H", from: 1, to: 1 }],
 };
 
+/** Where the two lines of text on a plate stand, and the size of the second. It is larger on a low plate, for phones. */
+const LOW = { first: -2, second: 12.8, size: 13.5 };
+const TALL = { first: -0.5, second: 12.5, size: 12 };
+
 const long = (text, size) => [...text].reduce((sum, letter) => sum + LETTERS[letter][0], 0) * (size / 1000);
 const round = (n) => Number(n.toFixed(2));
 const shape = (points) => `M${points.map((point) => point.map(round).join(" ")).join("L")}Z`;
@@ -91,10 +95,10 @@ function parts(item) {
     const low = Math.min(item.from, item.control ?? item.from);
     const high = Math.max(item.to, item.control ?? item.to);
     const upright = item.to - item.from > 3;
-    const width = upright ? 44 : Math.max(PLATE, long(item.block, 16) + 20, long(item.small ?? "", 12) + 18);
+    const width = upright ? 44 : Math.max(PLATE, long(item.block, 16) + 20, long(item.small ?? "", (item.from === item.to ? LOW : TALL).size) + 18);
     return { low, high, width, upright };
   }
-  const width = item.q.length === 2 ? 28 : Math.max(PLATE, item.a?.length ? long(angleText(item.a[0]), 12) + 18 : 0);
+  const width = item.q.length === 2 ? 28 : Math.max(PLATE, item.a?.length ? long(angleText(item.a[0]), LOW.size) + 18 : 0);
   return { low: Math.min(...item.q), high: Math.max(...item.q), width };
 }
 
@@ -159,8 +163,9 @@ export function picture(name) {
       text(letters, x + 6.4, center + all / 2, main, size, " rotate(-90)");
       if (small) text(letters, x + 6.4, center + all / 2 - long(main, size) - gap, small, 14, " rotate(-90)");
     } else {
-      text(letters, x, small ? center - 0.5 : center + 5.7, main, small ? 15 : 16);
-      if (small) text(letters, x, center + 12.5, small, 12);
+      const { first, second, size } = from === to ? LOW : TALL;
+      text(letters, x, center + (small ? first : 5.7), main, small ? 15 : 16);
+      if (small) text(letters, x, center + second, small, size);
     }
   };
 
