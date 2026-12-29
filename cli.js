@@ -6,12 +6,12 @@ import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { bars, CIRCUITS, draw, load, problems, READINGS, resultText, simulate, toQasm } from "./src/index.js";
 
-const HELP = `Quantum circuits with their explanation, and a simulator to run them.
+const HELP = `Quantum circuits with explanations, and a simulator to run them.
 
   list               every circuit in this repository
   show <circuit>     draw a circuit
   run <circuit>      simulate a circuit and count the outcomes
-  check <circuit>    check a circuit against the format of Qubera
+  check <circuit>    check that a circuit is valid
   export <circuit>   write a circuit as OpenQASM 3
 
 For <circuit>, give a name from the list or your own .json or .qasm file.
@@ -28,12 +28,12 @@ const plural = (n, word) => `${number(n)} ${word}${n === 1 ? "" : "s"}`;
 
 function option(value, name) {
   if (value === undefined) return undefined;
-  if (!/^\d+$/.test(value)) throw new Error(`--${name} needs a whole number`);
+  if (!/^\d+$/.test(value)) throw new Error(`${name}: must be a whole number`);
   return Number(value);
 }
 
 function open(name) {
-  if (!name) throw new Error("Which circuit? The command list shows them all.");
+  if (!name) throw new Error("Which circuit? Run node circuits list to see the names.");
   return load(name);
 }
 
@@ -95,8 +95,8 @@ try {
   });
   const [command, name] = positionals;
   if (values.version) console.log(JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8")).version);
-  else if (values.help || !command) console.log(HELP);
-  else if (!Object.hasOwn(commands, command)) throw new Error(`There is no command ${command}. Try --help.`);
+  else if (values.help || !command || command === "help") console.log(HELP);
+  else if (!Object.hasOwn(commands, command)) throw new Error(`There is no command ${command}. Run node circuits to see them all.`);
   else commands[command](name, { json: values.json, shots: option(values.shots, "shots"), seed: option(values.seed, "seed") });
 } catch (error) {
   console.error(error.message);

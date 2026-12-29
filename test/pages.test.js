@@ -73,6 +73,12 @@ test("a phone shows every row and every line below it: at most 30 characters", (
     for (const line of run(`node circuits run ${name} --seed 1`, cwd).split("\n")) assert.ok(line.length <= 30, `${name}: ${line}`);
 });
 
+test("help shows the same list as no command at all", () => {
+  const cwd = folder();
+  assert.match(run("node circuits", cwd), /run <circuit>/);
+  for (const words of ["help", "--help"]) assert.equal(run(`node circuits ${words}`, cwd), run("node circuits", cwd));
+});
+
 test("the commands also work inside the repository, after cd circuits", () => {
   assert.match(run("node circuits run bell --seed 1", root), /^00  503  ━+\n11  497  ━+\n$/);
 });
@@ -104,10 +110,10 @@ test("circuit.json holds what scripts/library.js writes", () => {
 test("a mistake gives one clear line and exit code 1", () => {
   const cwd = folder();
   for (const [command, reason] of [
-    ["node circuits run nothing", /no circuit or file with the name nothing/],
+    ["node circuits run nothing", /no circuit or file called nothing/],
     ["node circuits run", /Which circuit/],
     ["node circuits fly", /no command fly/],
-    ["node circuits run bell --shots many", /--shots needs a whole number/],
+    ["node circuits run bell --shots many", /shots: must be a whole number/],
     ["node circuits run bell --shots 0", /shots: must be a whole number from 1/],
   ])
     assert.throws(() => run(command, cwd), (error) => error.status === 1 && reason.test(error.stderr) && !/ {4}at /.test(error.stderr));

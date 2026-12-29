@@ -176,5 +176,5 @@ test("a change in circuit.json shows in the next run, and the generator writes o
 
 test("too few runs for a score or an energy give a sentence, not a number", () => {
   assert.match(READINGS.chsh({ "0000": 1 }), /The score needs all four pairs/);
-  assert.match(READINGS.hydrogen({ "001": 3 }), /The energy needs both measurements/);
+  assert.match(READINGS.hydrogen({ "001": 3 }), /The energy needs both kinds of measurement/);
 });

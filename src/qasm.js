@@ -254,7 +254,7 @@ export function fromQasm(text) {
     } else if (Object.hasOwn(TRANSLATED, name)) {
       count(TRANSLATED[name].n, TRANSLATED[name].p);
       circuit.push(...TRANSLATED[name].to(a, q));
-    } else stop(`the gate ${name} is not one of the gates this program reads`);
+    } else stop(`unknown gate ${name}`);
   };
   /** Takes `rx(pi/2) q[0]` apart. */
   const gate = (statement) => {
@@ -288,7 +288,7 @@ export function fromQasm(text) {
     const { text: words } = statement;
     let m;
     if (IGNORED.test(words) || declare(words)) continue;
-    if ((m = words.match(PROGRAM))) stop(`this program does not read ${m[0]}`);
+    if ((m = words.match(PROGRAM))) stop(`${m[0]} is not supported. A file can hold gates, with the measurements at the end`);
     if ((m = words.match(OWN_GATE))) {
       const list = (part) => split(part ?? "").map((x) => x.trim());
       const body = m[4].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith("barrier")).map(gate);
@@ -302,7 +302,7 @@ export function fromQasm(text) {
       if (lists.some((l) => l.length !== times && l.length !== 1)) stop("these registers have different sizes");
       for (let i = 0; i < times; i++) {
         const q = lists.map((l) => l[l.length === 1 ? 0 : i]);
-        if (q.some((x) => measured.has(x))) stop("a gate after a measurement");
+        if (q.some((x) => measured.has(x))) stop("a gate comes after a measurement. Measure at the end");
         add(name, a, q);
       }
     }

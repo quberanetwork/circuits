@@ -134,16 +134,16 @@ test("an own gate becomes the gates it consists of", () => {
 
 test("what it cannot read is refused with the line", () => {
   const refuse = (text, reason) => assert.throws(() => fromQasm(text), reason);
-  refuse("qubit[2] q;\nfoo q[0];", /line 2: the gate foo/);
+  refuse("qubit[2] q;\nfoo q[0];", /line 2: unknown gate foo/);
   refuse("qubit[2] q;\n\nh q[5];", /line 3: q\[5\] does not exist/);
   refuse("qubit[2] q;\nh r[0];", /line 2: no qubits with the name r\[0\]/);
-  refuse("qreg q[1]; creg c[1];\nmeasure q[0] -> c[0];\nh q[0];", /line 3: a gate after a measurement/);
+  refuse("qreg q[1]; creg c[1];\nmeasure q[0] -> c[0];\nh q[0];", /line 3: a gate comes after a measurement/);
   refuse("qubit q; rx(pi/) q;", /cannot read the angle/);
   refuse("qubit q; rx(1/0) q;", /cannot read the angle/);
   refuse("qubit[2] q; cx q[0];", /cx needs 2 qubits/);
-  refuse("qubit[2] q; if (c == 1) x q[0];", /line 1: this program does not read if/);
-  refuse("qubit[2] q;\nfor int i in [0:1] { h q[i]; }", /line 2: this program does not read for/);
-  refuse("qubit[2] q; ctrl @ x q[0], q[1];", /line 1: this program does not read ctrl @/);
+  refuse("qubit[2] q; if (c == 1) x q[0];", /line 1: if is not supported/);
+  refuse("qubit[2] q;\nfor int i in [0:1] { h q[i]; }", /line 2: for is not supported/);
+  refuse("qubit[2] q; ctrl @ x q[0], q[1];", /line 1: ctrl @ is not supported/);
   refuse("qubit[2] q; cx q[0], q[0];", /cx needs different qubits/);
   refuse("gate a x { a x; } qubit q; a q;", /too many gates/);
   refuse("gate a x { h y; } qubit q; a q;", /uses y, which it does not have/);

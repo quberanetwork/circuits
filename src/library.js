@@ -31,7 +31,7 @@ export function load(nameOrFile) {
   if (Object.hasOwn(CIRCUITS, nameOrFile))
     return { name: nameOrFile, about: CIRCUITS[nameOrFile], ...read(join(FOLDER, nameOrFile, "circuit.json")) };
   if (!existsSync(nameOrFile))
-    throw new Error(`There is no circuit or file with the name ${nameOrFile}. The command list shows every circuit.`);
+    throw new Error(`There is no circuit or file called ${nameOrFile}. Run node circuits list to see the circuits.`);
   return { name: nameOrFile, about: "", ...read(nameOrFile) };
 }
 

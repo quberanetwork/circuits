@@ -77,6 +77,6 @@ export const READINGS = {
   ising: (counts) => `The average direction is ${direction(counts).toFixed(2)}.\nIt started at 1.`,
   hydrogen: (counts) =>
     Number.isNaN(energy(counts))
-      ? "The energy needs both measurements. Run it with more shots."
+      ? "The energy needs both kinds of measurement. Run it with more shots."
       : `The energy is ${energy(counts).toFixed(3)} hartree.\nThe exact answer is -1.137.`,
 };
