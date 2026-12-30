@@ -216,7 +216,7 @@ export function fromQasm(text) {
   const find = (name, kind = "qubits") => {
     const wire = kind === "qubits" && name.trim().match(/^\$(\d+)$/);
     if (wire) {
-      // Qubits of a machine have a number and no register: Qiskit writes them after it fits a circuit to a machine.
+      // Qubits of real hardware have a number and no register: Qiskit writes them after it fits a circuit to that hardware.
       if (registers.qubits.size) return stop(`${name.trim()} next to qubits with a name`);
       total.qubits = Math.max(total.qubits, Number(wire[1]) + 1);
       return [Number(wire[1])];
@@ -271,7 +271,7 @@ export function fromQasm(text) {
     const bits = find(declare(to) ?? to, "bits");
     if (bits.length !== q.length) stop("these registers have different sizes");
     q.forEach((qubit, i) => {
-      if (places.some((place) => place.qubit === qubit || place.bit === bits[i])) stop("a qubit or bit is measured twice");
+      if (places.some((place) => place.qubit === qubit || place.bit === bits[i])) stop("measure each qubit only once, into its own bit");
       places.push({ qubit, bit: bits[i] });
     });
   };
@@ -288,7 +288,7 @@ export function fromQasm(text) {
     const { text: words } = statement;
     let m;
     if (IGNORED.test(words) || declare(words)) continue;
-    if ((m = words.match(PROGRAM))) stop(`"${m[0]}" is not supported. A file can hold gates, with the measurements at the end.`);
+    if ((m = words.match(PROGRAM))) stop(`"${m[0]}" is not supported. Use only gates, with the measurements at the end.`);
     if ((m = words.match(OWN_GATE))) {
       const list = (part) => split(part ?? "").map((x) => x.trim());
       const body = m[4].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith("barrier")).map(gate);
@@ -302,7 +302,7 @@ export function fromQasm(text) {
       if (lists.some((l) => l.length !== times && l.length !== 1)) stop("these registers have different sizes");
       for (let i = 0; i < times; i++) {
         const q = lists.map((l) => l[l.length === 1 ? 0 : i]);
-        if (q.some((x) => measured.has(x))) stop("a gate comes after a measurement. Measure at the end.");
+        if (q.some((x) => measured.has(x))) stop("this gate comes after a measurement. Measure at the end.");
         add(name, a, q);
       }
     }

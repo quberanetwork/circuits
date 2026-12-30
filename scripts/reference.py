@@ -62,7 +62,7 @@ names = ",\n".join(f"    {json.dumps(name)}: {json.dumps(values, separators=(','
 )
 
 # OpenQASM as Qiskit writes it, to test that this repository reads it: every common gate, in versions 2 and 3. Some
-# programs are fitted to a machine first, which moves the qubits to other places.
+# programs are fitted to real hardware first, which moves the qubits to other places.
 def random_program(rng, qubits, gates):
     circuit = QuantumCircuit(qubits)
     names = ONE + ["sxdg", "id", "ch", "cy", "ccx"] + TURN + ["p", "u"] + TWO + ["cp", "crz", "rzz"]

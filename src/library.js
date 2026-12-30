@@ -11,19 +11,19 @@ import { fromQasm } from "./qasm.js";
 const FOLDER = fileURLToPath(new URL("../circuits", import.meta.url));
 
 export const CIRCUITS = {
-  coin: "One qubit as a fair coin",
-  interference: "Two ways to one answer that add up or cancel out",
+  "random-bit": "One qubit that gives 0 or 1 at random",
+  interference: "Two paths to the same outcome add up or cancel out",
   bell: "Two qubits that always agree",
   ghz: "Five qubits that all agree",
-  chsh: "A game you win more often with a Bell pair",
+  chsh: "Shows that two qubits are entangled",
   teleportation: "One qubit's state moves to another",
-  "bit-flip-code": "One error, found and repaired",
+  "bit-flip-code": "One bit flip, found and repaired",
   "bernstein-vazirani": "Five hidden bits, found with one question",
   grover: "One of eight answers, found in two rounds 95% of the time",
-  "phase-estimation": "A gate's angle, read as a number",
+  "phase-estimation": "Reads the angle of a gate as a number",
   maxcut: "Six people at a round table, in two teams",
   ising: "Eight small magnets in a sideways field",
-  hydrogen: "Energy of a hydrogen molecule",
+  hydrogen: "Works out the energy of a hydrogen molecule",
 };
 
 /** Reads a circuit by its name in this repository, or from a .json or .qasm file. */

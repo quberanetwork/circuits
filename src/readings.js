@@ -1,24 +1,26 @@
 // SPDX-FileCopyrightText: 2026 Qubera
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// What the counts of a circuit mean. Every function gets the counts and the circuit, and gives one or two short lines.
+// What the counts of a circuit mean. Every function gets the counts and the circuit, and gives one or two short sentences.
 
-/** The average of f over the runs that `where` picks, or NaN when it picks none. Both get a function that gives the value of a qubit. */
+/** The average of f over the measurements that `where` picks, or NaN when it picks none. Both get a function that gives the value of a qubit. */
 function average(counts, f, where = () => true) {
-  let runs = 0;
+  let measurements = 0;
   let sum = 0;
   for (const [key, n] of Object.entries(counts)) {
     const bit = (q) => Number(key[key.length - 1 - q]);
     if (!where(bit)) continue;
-    runs += n;
+    measurements += n;
     sum += n * f(bit);
   }
-  return sum / runs;
+  return sum / measurements;
 }
 
 /** 1 when a qubit is 0 and -1 when it is 1, which is how physicists count. */
 const sign = (bit) => 1 - 2 * bit;
 const percent = (share) => `${(100 * share).toFixed(1)}%`;
+/** The word before a percentage: a 75.0% chance, but an 80.0% chance and an 11.0% chance. */
+const article = (percentage) => (/^(8|1[18]\.)/.test(percentage) ? "an" : "a");
 const mostSeen = (counts) => Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
 
 /** How often qubits 0 and 1 agree minus how often they differ, for the setting that qubits 2 and 3 choose. */
@@ -53,12 +55,14 @@ export const READINGS = {
     Number.isNaN(score(counts))
       ? "The score needs all four pairs of questions. Run it with more shots."
       : `The score is ${score(counts).toFixed(2)}.\nThe classical limit is 2.`,
-  teleportation: (counts, { circuit }) =>
-    `Qubit 2 is 1 in ${percent(average(counts, (bit) => bit(2)))} of runs.\nQubit 0 started with ${percent(Math.sin(circuit[0].a[0] / 2) ** 2)}.`,
+  teleportation: (counts, { circuit }) => {
+    const start = percent(Math.sin(circuit[0].a[0] / 2) ** 2);
+    return `In ${percent(average(counts, (bit) => bit(2)))} of the measurements,\nqubit 2 read 1.\nThe first gate gave qubit 0\n${article(start)} ${start} chance of 1.`;
+  },
   "bit-flip-code": (counts) => {
     const read = mostSeen(counts).slice(0, 2);
     const error = { "00": "All three qubits agreed.", "01": "The error was on qubit 1.", 10: "The error was on qubit 2.", 11: "The error was on qubit 0." };
-    return `${error[read]}\nQubit 0 is 1 in ${percent(average(counts, (bit) => bit(0)))} of runs.`;
+    return `${error[read]}\nIn ${percent(average(counts, (bit) => bit(0)))} of the measurements,\nqubit 0 read 1.`;
   },
   "bernstein-vazirani": (counts) => `The hidden number is ${mostSeen(counts).slice(1)}.`,
   grover: (counts) => `${mostSeen(counts)} came out most often.`,
@@ -72,7 +76,7 @@ export const READINGS = {
     const people = [0, 1, 2, 3, 4, 5];
     const team = (value) => people.filter((q) => key[5 - q] === value).join(", ");
     const pairs = people.filter((q) => key[5 - q] !== key[5 - ((q + 1) % 6)]).length;
-    return `Teams: ${team("0")} and ${team("1")}.\nNeighbours apart: ${pairs} of 6.`;
+    return `Teams: ${team("0")} and ${team("1")}.\nNeighbors apart: ${pairs} of 6.`;
   },
   ising: (counts) => `The average direction is ${direction(counts).toFixed(2)}.\nIt started at 1.`,
   hydrogen: (counts) =>

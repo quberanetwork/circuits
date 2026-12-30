@@ -16,13 +16,13 @@ const HELP = `Quantum circuits with explanations, and a simulator to run them.
 
 For <circuit>, give a name from the list or your own .json or .qasm file.
 
-  --shots <number>   how many times it runs, from 1 to 100,000
+  --shots <number>   how many measurements, from 1 to 100,000
   --seed <number>    the same number gives the same counts again
   --json             print the counts as JSON
   --version          print the version`;
 
-const colour = process.stdout.isTTY && !process.env.NO_COLOR;
-const gold = (text) => (colour ? `\x1b[38;5;179m${text}\x1b[0m` : text);
+const color = process.stdout.isTTY && !process.env.NO_COLOR;
+const gold = (text) => (color ? `\x1b[38;5;179m${text}\x1b[0m` : text);
 const number = (n) => n.toLocaleString("en-US");
 const plural = (n, word) => `${number(n)} ${word}${n === 1 ? "" : "s"}`;
 

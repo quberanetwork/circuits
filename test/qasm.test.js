@@ -104,7 +104,7 @@ test("an outcome reads like the bits of the program", () => {
   for (const text of ["bit[2] c; c[1] = measure q[0]; c[0] = measure q[1];", "creg c[2]; measure q[1] -> c[0]; measure q[0] -> c[1];"])
     assert.deepEqual(one(text), [{ g: "x", q: [1] }], text);
   const refuse = (text, reason) => assert.throws(() => one(text), reason, text);
-  refuse("creg c[2]; measure q[0] -> c[0]; measure q[1] -> c[0];", /line 2: a qubit or bit is measured twice/);
+  refuse("creg c[2]; measure q[0] -> c[0]; measure q[1] -> c[0];", /line 2: measure each qubit only once, into its own bit/);
   refuse("bit[3] c; c = measure q;", /line 2: these registers have different sizes/);
   refuse("c = measure q;", /line 2: no bits with the name c/);
   refuse("bit[2] c; c[2] = measure q[0];", /line 2: c\[2\] does not exist/);
@@ -112,7 +112,7 @@ test("an outcome reads like the bits of the program", () => {
   assert.throws(() => fromQasm("qubit[3] q; bit[2] c; c[0] = measure q[2]; c[1] = measure q[0];"), /some qubits have no bit/);
 });
 
-test("the numbered qubits of a machine are read", () => {
+test("the numbered qubits of real hardware are read", () => {
   const { qubits, circuit } = fromQasm("bit[2] c; h $1; cx $1, $3; c[0] = measure $1; c[1] = measure $3;");
   assert.equal(qubits, 4);
   assert.deepEqual(circuit, [{ g: "h", q: [1] }, { g: "cx", q: [1, 3] }]);
@@ -137,7 +137,7 @@ test("what it cannot read is refused with the line", () => {
   refuse("qubit[2] q;\nfoo q[0];", /line 2: unknown gate foo/);
   refuse("qubit[2] q;\n\nh q[5];", /line 3: q\[5\] does not exist/);
   refuse("qubit[2] q;\nh r[0];", /line 2: no qubits with the name r\[0\]/);
-  refuse("qreg q[1]; creg c[1];\nmeasure q[0] -> c[0];\nh q[0];", /line 3: a gate comes after a measurement/);
+  refuse("qreg q[1]; creg c[1];\nmeasure q[0] -> c[0];\nh q[0];", /line 3: this gate comes after a measurement/);
   refuse("qubit q; rx(pi/) q;", /cannot read the angle/);
   refuse("qubit q; rx(1/0) q;", /cannot read the angle/);
   refuse("qubit[2] q; cx q[0];", /cx needs 2 qubits/);

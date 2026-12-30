@@ -1,13 +1,13 @@
 # Circuits
 
-Thirteen quantum circuits with explanations, from a coin flip to a hydrogen molecule, and a simulator to run them on your own computer. You need [Node.js](https://nodejs.org) 20 or newer and git.
+Thirteen quantum circuits with explanations, from a random bit to a hydrogen molecule, and a simulator to run them on your own computer. You need [Node.js](https://nodejs.org) 20 or newer and git.
 
 ```text
 git clone https://github.com/quberanetwork/circuits
 node circuits run bell --seed 1
 ```
 
-Each row shows an outcome and its count in 1,000 runs. The two qubits agree every time:
+Each row shows an outcome and its count in 1,000 measurements. The two qubits agree every time:
 
 ```text
 $ node circuits run bell --seed 1
@@ -23,27 +23,27 @@ With `--seed 1` you get the same counts as on the page.
 
 The first ones are the easiest. Every page ends with a change to try.
 
-| Circuit | What it shows |
+| Circuit | Description |
 |:--|:--|
-| [coin](circuits/coin) | One qubit as a fair coin |
-| [interference](circuits/interference) | Two ways to one answer that add up or cancel out |
+| [random-bit](circuits/random-bit) | One qubit that gives 0 or 1 at random |
+| [interference](circuits/interference) | Two paths to the same outcome add up or cancel out |
 | [bell](circuits/bell) | Two qubits that always agree |
 | [ghz](circuits/ghz) | Five qubits that all agree |
-| [chsh](circuits/chsh) | A game you win more often with a Bell pair |
+| [chsh](circuits/chsh) | Shows that two qubits are entangled |
 | [teleportation](circuits/teleportation) | One qubit's state moves to another |
-| [bit-flip-code](circuits/bit-flip-code) | One error, found and repaired |
+| [bit-flip-code](circuits/bit-flip-code) | One bit flip, found and repaired |
 | [bernstein-vazirani](circuits/bernstein-vazirani) | Five hidden bits, found with one question |
 | [grover](circuits/grover) | One of eight answers, found in two rounds 95% of the time |
-| [phase-estimation](circuits/phase-estimation) | A gate's angle, read as a number |
+| [phase-estimation](circuits/phase-estimation) | Reads the angle of a gate as a number |
 | [maxcut](circuits/maxcut) | Six people at a round table, in two teams |
 | [ising](circuits/ising) | Eight small magnets in a sideways field |
-| [hydrogen](circuits/hydrogen) | Energy of a hydrogen molecule |
+| [hydrogen](circuits/hydrogen) | Works out the energy of a hydrogen molecule |
 
 <h2></h2>
 
 ### Your own circuit
 
-Your circuit is a list of gates in a JSON file. Save this as `mine.json`, next to the folder `circuits`:
+Your circuit is a list of gates in a JSON file. Save this as `mine.json` next to the folder `circuits`, not inside it:
 
 ```text
 {

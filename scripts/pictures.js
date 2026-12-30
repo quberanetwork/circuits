@@ -35,7 +35,7 @@ const SHORT = {
     block("Read", 0, 3),
   ],
   maxcut: [...gates("maxcut", 0, 6), ...[1, 2, 3].flatMap(() => [block("Compare", 0, 5), block("Mix", 0, 5)])],
-  ising: [block("Field", 0, 7, "half"), block("Neighbours", 0, 7), block("Field", 0, 7), block("Neighbours", 0, 7), { dots: true }, block("Neighbours", 0, 7), block("Field", 0, 7, "half")],
+  ising: [block("Field", 0, 7, "half"), block("Neighbors", 0, 7), block("Field", 0, 7), block("Neighbors", 0, 7), { dots: true }, block("Neighbors", 0, 7), block("Field", 0, 7, "half")],
   chsh: [
     ...gates("chsh", 0, 4),
     { control: 2, block: "Ry", from: 0, to: 0, small: "-π/2" },

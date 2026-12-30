@@ -28,7 +28,7 @@ test("every gate is in the random circuits", async () => {
   assert.deepEqual([...used].sort(), Object.keys(GATES).sort());
 });
 
-test("the counts add up to the number of runs, and follow the chances", () => {
+test("the counts add up to the number of measurements, and follow the chances", () => {
   for (const name of Object.keys(CIRCUITS)) {
     const { spec } = load(name);
     const { counts, bitOrder, schema } = simulate({ ...spec, shots: 100_000, seed: 7 });
@@ -57,7 +57,7 @@ test("the same seed gives the same counts, and another seed gives others", () =>
   assert.notDeepEqual(simulate({ ...spec, seed: 5 }), simulate({ ...spec, seed: 6 }));
 });
 
-test("one run gives one outcome", () => {
+test("one measurement gives one outcome", () => {
   const { counts } = simulate({ qubits: 1, shots: 1, circuit: [{ g: "h", q: [0] }] });
   assert.deepEqual(Object.values(counts), [1]);
 });

@@ -124,26 +124,26 @@ export function simulate(spec) {
   const chance = probabilities(spec);
   const { qubits, shots = 1000, seed = Math.floor(Math.random() * 2 ** 31) } = spec;
   const random = randomNumbers(seed);
-  const draws = Float64Array.from({ length: shots }, random).sort();
+  const numbers = Float64Array.from({ length: shots }, random).sort();
   const counts = {};
   let total = 0;
-  let drawn = 0;
+  let counted = 0;
   let last = 0;
-  for (let i = 0; i < chance.length && drawn < shots; i++) {
+  for (let i = 0; i < chance.length && counted < shots; i++) {
     if (chance[i] === 0) continue;
     total += chance[i];
     last = i;
     let n = 0;
-    while (drawn < shots && draws[drawn] < total) {
+    while (counted < shots && numbers[counted] < total) {
       n++;
-      drawn++;
+      counted++;
     }
     if (n) counts[label(i, qubits)] = n;
   }
   // The chances add up to 1 except for the last few bits of a number. What is left belongs to the last outcome.
-  if (drawn < shots) {
+  if (counted < shots) {
     const key = label(last, qubits);
-    counts[key] = (counts[key] ?? 0) + shots - drawn;
+    counts[key] = (counts[key] ?? 0) + shots - counted;
   }
   return { bitOrder: "q0-rightmost", counts, schema: "sim.counts.v0" };
 }

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Qubera
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Every page ends with something to try. These tests do it, and see what the page says you will see.
+// Every page ends with something to try. These tests do it, and see what the page says you see.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -25,8 +25,8 @@ const share = (counts, where) => {
 };
 const near = (value, wanted, room) => assert.ok(Math.abs(value - wanted) < room, `${value} is not near ${wanted}`);
 
-test("coin: eight qubits give a random number from 0 to 255", () => {
-  const spec = { ...copy("coin"), qubits: 8 };
+test("random-bit: eight qubits give a random number from 0 to 255", () => {
+  const spec = { ...copy("random-bit"), qubits: 8 };
   for (const q of [1, 2, 3, 4, 5, 6, 7]) spec.circuit.push({ g: "h", q: [q] });
   const [[key]] = Object.entries(run(spec, 1));
   assert.match(key, /^[01]{8}$/);
@@ -66,12 +66,12 @@ test("ghz: the gates after a flip pass it on", () => {
   assert.deepEqual(Object.keys(run(spec)).sort(), ["00111", "11000"]);
 });
 
-test("chsh: the eight outcomes in the list are the wins, together 85% of the runs", () => {
+test("chsh: the eight outcomes in the list are the right ones, together 85% of the measurements", () => {
   const counts = run(copy("chsh"));
-  const wins = Object.keys(counts).filter(([b, a, second, first]) => (first === second) === !(a === "1" && b === "1"));
+  const right = Object.keys(counts).filter(([b, a, second, first]) => (first === second) === !(a === "1" && b === "1"));
   const list = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 8);
-  assert.deepEqual(wins.sort(), list.sort());
-  near(share(counts, (key) => wins.includes(key)), 0.85, 0.01);
+  assert.deepEqual(right.sort(), list.sort());
+  near(share(counts, (key) => right.includes(key)), 0.85, 0.01);
 });
 
 test("chsh: without the second gate the score drops to about 0", () => {
@@ -86,6 +86,10 @@ test("teleportation: qubit 2 follows the angle of the first gate", () => {
   for (const angle of [0, 1, 2, PI]) {
     spec.circuit[0].a = [angle];
     near(share(run(spec), (key) => key[0] === "1"), Math.sin(angle / 2) ** 2, 0.02);
+  }
+  for (const [angle, words] of [[2 * PI / 3, "a 75.0%"], [2.35, "an 85.1%"], [0.68, "an 11.1%"], [0.88, "an 18.1%"], [1.98, "a 69.9%"]]) {
+    spec.circuit[0].a = [angle];
+    assert.ok(READINGS.teleportation(run(spec), spec).endsWith(`gave qubit 0\n${words} chance of 1.`), words);
   }
 });
 
@@ -114,7 +118,7 @@ test("bernstein-vazirani: other CX gates hide another number", () => {
   assert.deepEqual(Object.keys(run(more)), ["110111"]);
 });
 
-test("phase-estimation: an angle between two numbers gives the nearest one in about 68% of the runs", async () => {
+test("phase-estimation: an angle between two numbers gives the nearest one in about 68% of the measurements", async () => {
   const { readAngle } = await import("../scripts/library.js");
   near(share(run({ qubits: 5, circuit: readAngle(1 / 3) }, 100_000), (key) => key.slice(1) === "0101"), 0.68, 0.01);
 });
@@ -186,7 +190,7 @@ test("a change in circuit.json shows in the next run, and the generator writes o
   assert.match(node("circuits", "run", "ising", "--seed", "1"), /The average direction is -0\.4\d\./);
 });
 
-test("too few runs for a score or an energy give a sentence, not a number", () => {
+test("too few measurements for a score or an energy give a sentence, not a number", () => {
   assert.match(READINGS.chsh({ "0000": 1 }), /The score needs all four pairs/);
   assert.match(READINGS.hydrogen({ "001": 3 }), /The energy needs both kinds of measurement/);
 });

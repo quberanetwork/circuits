@@ -29,7 +29,7 @@ const cphase = (angle, a, b) => [rz(a, angle / 2), cx(a, b), rz(b, -angle / 2), 
 const cry = (angle, a, b) => [ry(b, angle / 2), cx(a, b), ry(b, -angle / 2), cx(a, b)];
 /** An H gate on qubit b when a is 1. */
 const ch = (a, b) => [ry(b, -PI / 4), cz(a, b), ry(b, PI / 4)];
-/** The energy between two neighbours: turns the state by whether a and b are equal. */
+/** The energy between two neighbors: turns the state by whether a and b are equal. */
 const zz = (angle, a, b) => [cx(a, b), rz(b, angle), cx(a, b)];
 
 function hiddenNumber() {
@@ -72,14 +72,14 @@ function ring() {
 export function magnets(slices = 10) {
   const step = 1 / slices; // the slices together make time 1
   const field = (time) => range(8).map((q) => rx(q, -2 * time));
-  const neighbours = range(7).flatMap((q) => zz(-2 * step, q, q + 1));
+  const neighbors = range(7).flatMap((q) => zz(-2 * step, q, q + 1));
   const steps = [...field(step / 2)];
-  for (const n of range(slices)) steps.push(...neighbours, ...field(n < slices - 1 ? step : step / 2));
+  for (const n of range(slices)) steps.push(...neighbors, ...field(n < slices - 1 ? step : step / 2));
   return steps;
 }
 
 export const LIBRARY = {
-  coin: { qubits: 1, circuit: [h(0)] },
+  "random-bit": { qubits: 1, circuit: [h(0)] },
   interference: { qubits: 1, circuit: [h(0), rz(0, PI / 3), h(0)] },
   bell: { qubits: 2, circuit: [h(0), cx(0, 1)] },
   ghz: { qubits: 5, circuit: [h(0), cx(0, 1), cx(1, 2), cx(2, 3), cx(3, 4)] },
